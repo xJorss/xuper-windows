@@ -3,8 +3,6 @@
 Cliente de escritorio **portable** para el catálogo XuperTV, empaquetado para Windows 10/11.
 No requiere instalar nada: Node.js y FFmpeg van embebidos en la carpeta.
 
-![Reproductor de XuperTV](docs/screenshots/reproductor-02.png)
-
 ---
 
 ## Índice
@@ -16,9 +14,7 @@ No requiere instalar nada: Node.js y FFmpeg van embebidos en la carpeta.
 - [Atajos de teclado](#atajos-de-teclado)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Cómo funciona](#cómo-funciona)
-- [API local](#api-local)
 - [Configuración](#configuración)
-- [Solución de problemas](#solución-de-problemas)
 - [Desarrollo](#desarrollo)
 - [Aviso](#aviso)
 
@@ -27,13 +23,9 @@ No requiere instalar nada: Node.js y FFmpeg van embebidos en la carpeta.
 ## Qué es
 
 XuperTV para Windows es un envoltorio de escritorio sobre el catálogo web de XuperTV.
-Al abrir la aplicación se levanta un **servidor HTTP local** (`127.0.0.1:8910`) que:
-
-1. Sirve la interfaz web (`app/`) y expone una pequeña API en JSON.
-2. Hace de puente con el portal: crea una sesión anónima, pide catálogo, detalle,
-   búsqueda, canales en vivo y radios.
-3. Enruta los streams a través de un **relay FFmpeg** local (`127.0.0.1:8787`) cuando el
-   origen entrega MPEG-TS o HEVC, para que el navegador pueda reproducirlo sin pantalla negra.
+Al abrir la aplicación se levanta un servidor HTTP local que sirve la interfaz y hace de
+puente con el portal: crea la sesión anónima, pide el catálogo y enruta los streams por un
+relay FFmpeg local cuando el origen entrega MPEG-TS o HEVC.
 
 La ventana que ves es el navegador instalado (Brave, Edge o Chrome) lanzado en modo
 `--app` con un perfil propio, así que no comparte pestañas, cookies ni sesión con tu
@@ -111,7 +103,7 @@ xuper-windows/
 ├── INICIAR-XUPERTV.bat      # lanzador con consola
 ├── icon.ico                 # icono de la ventana
 ├── LEEME-WINDOWS.txt        # guía rápida para el usuario final
-├── app/                     # interfaz web (se sirve en 127.0.0.1:8910)
+├── app/                     # interfaz web
 │   ├── index.html
 │   ├── css/netflix.css
 │   ├── js/netflix.js        # lógica de la UI y el reproductor
@@ -121,74 +113,39 @@ xuper-windows/
 │   ├── images/              # iconos y logos
 │   └── config/api.js        # configuración del cliente
 ├── server/                  # backend Node.js
-│   ├── server.js            # HTTP en 8910 + API + estáticos
+│   ├── server.js            # servidor HTTP local
 │   ├── magis.js             # cliente del portal (sesión, catálogo, resolución)
 │   ├── proxy.js             # proxy de medios y subtítulos
-│   ├── ffmpeg-relay.js      # relay FFmpeg en 8787 (TS/HEVC → fMP4)
+│   ├── ffmpeg-relay.js      # relay FFmpeg (TS/HEVC → fMP4)
 │   └── ts-indexer.js        # indexador de segmentos MPEG-TS
-├── runtime/                 # binarios embebidos (Git LFS)
-│   ├── node.exe             # Node.js v24.18.0
-│   └── ffmpeg.exe           # FFmpeg 8.1.2
-└── docs/screenshots/        # capturas para este README
+└── runtime/                 # binarios embebidos (Git LFS)
+    ├── node.exe             # Node.js v24.18.0
+    └── ffmpeg.exe           # FFmpeg 8.1.2
 ```
 
 ## Cómo funciona
 
 ```
-┌──────────────────┐        HTTP         ┌──────────────────────┐
-│  Navegador       │ ──────────────────► │  server.js  :8910    │
-│  (modo --app)    │ ◄────────────────── │  UI + API JSON       │
+┌──────────────────┐                     ┌──────────────────────┐
+│  Navegador       │ ◄──── interfaz ──── │  server.js           │
+│  (modo --app)    │                     │  servidor local      │
 └──────────────────┘                     └───────────┬──────────┘
          │                                          │
-         │ video                                    │ magis.js
+         │ video                                    │ sesión y catálogo
          ▼                                          ▼
 ┌──────────────────┐                     ┌──────────────────────┐
 │ ffmpeg-relay     │ ◄── stream crudo ── │  Portal XuperTV      │
-│ :8787 (fMP4)     │                     │  (HTTPS, sesión anon)│
+│ fMP4             │                     │  (sesión anónima)    │
 └──────────────────┘                     └──────────────────────┘
 ```
 
-1. `server.js` arranca el proxy y escucha en `127.0.0.1:8910`.
-2. `magis.js` obtiene una sesión anónima (`v3/snToken` → `v8/active`), la guarda en
-   `server/session.json` y la reutiliza mientras sea válida (6 h).
-3. La UI pide `/home`, `/search`, `/detail`, `/liveChannels` y pinta el catálogo.
-4. Al reproducir, `/resolve` devuelve la URL del stream. Si es TS o HEVC, se registra
-   en el relay y `ffmpeg-relay.js` remuxea (o transcodifica) a MP4 fragmentado.
-5. El reproductor pide `/info` al relay para conocer la duración real del contenido.
-
-### Puertos
-
-| Puerto | Servicio | Alcance |
-|---|---|---|
-| `8910` | UI + API | solo `127.0.0.1` |
-| `8787` | Relay FFmpeg | solo `127.0.0.1` |
-| aleatorio | Proxy de medios (`proxy.js`) | solo `127.0.0.1` |
-
-## API local
-
-Todos los endpoints devuelven JSON y aceptan `GET`. Escuchan únicamente en loopback.
-
-| Endpoint | Parámetros | Devuelve |
-|---|---|---|
-| `/ping` | — | estado, versión, puerto del proxy y del relay |
-| `/keepAlive` | — | latido con timestamp |
-| `/prewarm` | — | fuerza la creación/renovación de sesión |
-| `/home` | `root` = `featured`\|`movies`\|`series`\|`anime`\|`kids`\|`free` | filas del catálogo |
-| `/search` | `value` | resultados de búsqueda |
-| `/detail` | `contentId` | ficha, temporadas y episodios |
-| `/liveChannels` | `columnId`, `pageNum`, `pageSize`, `all` | canales en vivo |
-| `/liveCategories` | — | categorías de TV |
-| `/radios` | — | emisoras |
-| `/resolve` | `contentId`, `seriesContentId`, `trackIndex`, `audioTrack` | URL reproducible |
-| `/resolveLive` | `channelCode` o `streamUrl` | URL de canal en vivo |
-| `/proxySubtitle` | `url` | subtítulo proxeado |
-| `/fetchM3u` | `url` | lista M3U parseada |
-| `/abortMedia` | — | corta la reproducción en curso |
+El servidor escucha únicamente en `127.0.0.1`, así que nada queda expuesto a la red
+local. El relay FFmpeg solo entra en juego cuando el origen entrega MPEG-TS o HEVC;
+el resto de contenido se reproduce directamente.
 
 ## Configuración
 
-- **`app/config/api.js`** — modo del cliente (`portal`), timeout (30 s) y versión de
-  sesión. El resto de rutas se resuelven contra `127.0.0.1:8910`.
+- **`app/config/api.js`** — modo del cliente, timeout (30 s) y versión de sesión.
 - **`server/magis.js`** — hosts del portal, versión de APK, cabeceras y claves de
   cifrado del cuerpo de las peticiones. Es el único archivo que hay que tocar si el
   portal cambia de dominio o de versión.
@@ -196,29 +153,11 @@ Todos los endpoints devuelven JSON y aceptan `GET`. Escuchan únicamente en loop
   la primera vez que arrancas la app.
 - **`server/session.json`** — sesión activa. **No se versiona.**
 
-## Solución de problemas
-
-| Síntoma | Causa probable | Solución |
-|---|---|---|
-| La ventana no abre | El puerto 8910 está ocupado | Cierra otros `node.exe` o reinicia |
-| Ventana en blanco | El servidor no arrancó | Ejecuta `INICIAR-XUPERTV.bat` y lee la consola |
-| "Cargando…" eterno | Sin conexión o portal caído | Comprueba Internet; borra `server/session.json` |
-| Video en negro con audio | HEVC no soportado | El relay debería transcodificar; verifica `runtime/ffmpeg.exe` |
-| La barra de progreso miente | Duración no sondeada aún | Espera unos segundos: `/info` la corrige |
-| Se corta al buscar en la barra | El relay solo sirve un stream a la vez | Espera a que termine la nueva petición |
-| Error de LFS al clonar | Git LFS no instalado | `git lfs install && git lfs pull` |
-
-Los registros del servidor salen por consola. Para verlos, arranca con
-`INICIAR-XUPERTV.bat`.
-
 ## Desarrollo
 
 ```bash
 # arrancar el servidor en primer plano
 runtime\node.exe server\server.js
-
-# abrir la UI en el navegador normal (sin modo --app)
-# http://127.0.0.1:8910/?service=http://127.0.0.1:8910
 ```
 
 No hay dependencias de npm: solo módulos nativos de Node. Para tocar la interfaz,
