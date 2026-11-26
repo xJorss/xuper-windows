@@ -87,7 +87,9 @@ precalientan las seis secciones del catálogo.
 |---|---|
 | `XuperTV.vbs` | Arranque silencioso, sin ventana de consola. **Recomendado.** |
 | `INICIAR-XUPERTV.bat` | Arranque con consola visible, útil para depurar. |
-| `XuperTV.lnk` | Acceso directo con el icono de la app. |
+
+Para tenerlo a mano, crea un acceso directo a `XuperTV.vbs` en el escritorio y asígnale
+`icon.ico` como icono.
 
 ## Atajos de teclado
 
@@ -107,7 +109,6 @@ precalientan las seis secciones del catálogo.
 xuper-windows/
 ├── XuperTV.vbs              # lanzador silencioso (recomendado)
 ├── INICIAR-XUPERTV.bat      # lanzador con consola
-├── XuperTV.lnk              # acceso directo
 ├── icon.ico                 # icono de la ventana
 ├── LEEME-WINDOWS.txt        # guía rápida para el usuario final
 ├── app/                     # interfaz web (se sirve en 127.0.0.1:8910)

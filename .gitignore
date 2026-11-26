@@ -7,6 +7,9 @@
 /server/server.pid
 /server/seeds.json
 
+# Acceso directo: contiene rutas absolutas de la máquina de origen
+/XuperTV.lnk
+
 # Credenciales y configuración privada
 .env
 .env.*
