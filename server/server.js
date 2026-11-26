@@ -637,11 +637,14 @@ proxy.start((err, proxyPort) => {
     server.listen(PORT, HOST, () => {
         log(`[server] XuperTV para Windows listo en: ${APP_ORIGIN}`);
 
+        // El precalentado arranca con retraso a proposito: el portal serializa las
+        // peticiones (450 ms entre llamadas), asi que lanzar seis raices al instante
+        // encolaba la primera peticion real del usuario detras de ellas.
         setTimeout(() => {
             ['featured', 'movies', 'series', 'anime', 'kids', 'free'].forEach(root => {
                 magis.home(root, () => {});
             });
-        }, 50);
+        }, 4000);
 
         // La descarga automatica de semillas desde un repositorio de terceros se
         // elimino: era una via de inyeccion de sesiones ajenas. magis.mintSession()
