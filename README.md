@@ -118,6 +118,8 @@ xuper-windows/
 │   ├── proxy.js             # proxy de medios y subtítulos
 │   ├── ffmpeg-relay.js      # relay FFmpeg (TS/HEVC → fMP4)
 │   └── ts-indexer.js        # indexador de segmentos MPEG-TS
+├── tools/
+│   └── smoke-test.js        # prueba de humo del servidor
 └── runtime/                 # binarios embebidos (Git LFS)
     ├── node.exe             # Node.js v24.18.0
     └── ffmpeg.exe           # FFmpeg 8.1.2
@@ -158,11 +160,25 @@ el resto de contenido se reproduce directamente.
 ```bash
 # arrancar el servidor en primer plano
 runtime\node.exe server\server.js
+
+# prueba de humo (levanta el servidor, comprueba 16 puntos y lo apaga)
+runtime\node.exe tools\smoke-test.js
 ```
 
 No hay dependencias de npm: solo módulos nativos de Node. Para tocar la interfaz,
 edita `app/js/netflix.js` y `app/css/netflix.css`; recarga la ventana con `Ctrl+R`
 (o vuelve a abrirla).
+
+El servidor escucha solo en `127.0.0.1`, restringe CORS a su propio origen y bloquea
+destinos de red privada en los proxies de subtítulos y listas M3U. Los endpoints que
+cambian estado (`/prewarm`, `/abortMedia`) exigen un token efímero que se genera en
+cada arranque y se incrusta en `index.html`.
+
+Los registros se escriben en `%LOCALAPPDATA%\XuperTV\app.log` (rotación a 2 MB), además
+de la consola.
+
+> `server/magis.js` se distribuye minificado y sin código fuente: si el portal cambia de
+> dominio o de versión, es el único archivo que hay que tocar a mano.
 
 Los binarios de `runtime/` se gestionan con Git LFS:
 

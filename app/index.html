@@ -4,7 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Xuper TV Freedz</title>
+  <meta name="xuper-token" content="__XUPER_TOKEN__">
+  <title>XuperTV</title>
   <link rel="icon" type="image/x-icon" href="images/icon.ico">
   <link rel="icon" type="image/png" href="images/icon.png">
   <link rel="shortcut icon" href="images/icon.png">
@@ -18,7 +19,7 @@
        ======================================================== -->
   <nav class="nf-navbar" id="nf-navbar">
     <div class="nf-nav-left">
-      <a class="nf-logo" href="#" id="nf-nav-logo">
+      <a class="nf-logo" id="nf-nav-logo" role="button" tabindex="0" aria-label="Inicio">
         <img src="images/icon.png" alt="XuperTV NF">
         <span class="nf-logo-text">XuperTV</span>
       </a>
@@ -210,7 +211,7 @@
        ======================================================== -->
   <div class="nf-modal-backdrop" id="nf-modal-backdrop">
     <div class="nf-modal">
-      <button class="nf-modal-close nf-focusable" id="nf-modal-close" tabindex="0" title="Cerrar (Atrás / ESC)">✕</button>
+      <button class="nf-modal-close nf-focusable" id="nf-modal-close" tabindex="0" title="Cerrar (Atrás / ESC)" aria-label="Cerrar">✕</button>
       <div class="nf-modal-hero" id="nf-modal-hero">
         <div class="nf-modal-hero-grad">
           <h2 class="nf-modal-title" id="nf-modal-title">Título</h2>
@@ -260,7 +261,7 @@
     <div class="nf-options-card">
       <div class="nf-options-header">
         <h3>Ajustes de Reproducción</h3>
-        <button class="nf-modal-close nf-focusable" style="position:static;" id="nf-options-close" tabindex="0" title="Cerrar Ajustes">✕</button>
+        <button class="nf-modal-close nf-focusable" style="position:static;" id="nf-options-close" tabindex="0" title="Cerrar Ajustes" aria-label="Cerrar ajustes">✕</button>
       </div>
 
       <div class="nf-opt-group">
@@ -313,7 +314,7 @@
       <div class="nf-live-drawer-header">
         <div class="nf-live-drawer-title">📺 Guía de Canales</div>
         <button class="nf-modal-close" style="position:static; width:30px; height:30px;"
-          id="nf-live-drawer-close">✕</button>
+          id="nf-live-drawer-close" aria-label="Cerrar guía de canales">✕</button>
       </div>
       <div class="nf-live-drawer-list" id="nf-live-drawer-list"></div>
     </div>
@@ -336,7 +337,7 @@
         </div>
         <div class="nf-player-buttons-row">
           <div class="nf-player-left-btns">
-            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-playpause" tabindex="0" style="font-size:24px;">▶</button>
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-playpause" tabindex="0" style="font-size:24px;" title="Reproducir / Pausar (Espacio)" aria-label="Reproducir o pausar">▶</button>
             <button class="nf-quick-jump-pill nf-focusable" id="nf-btn-back5m" tabindex="0" title="Retroceder 5 minutos">-5m</button>
             <button class="nf-quick-jump-pill nf-focusable" id="nf-btn-back10" tabindex="0" title="Retroceder 10 segundos">↺ 10s</button>
             <button class="nf-quick-jump-pill nf-focusable" id="nf-btn-fwd10" tabindex="0" title="Adelantar 10 segundos">↻ 10s</button>
@@ -356,11 +357,11 @@
             <button class="nf-ctrl-pill nf-focusable" id="nf-btn-prev-ch" tabindex="0" title="Canal Anterior" style="display:none;">◀ Canal</button>
             <button class="nf-ctrl-pill nf-focusable" id="nf-btn-next-ch" tabindex="0" title="Canal Siguiente" style="display:none;">Canal ▶</button>
 
-            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-nextep" tabindex="0" title="Siguiente Episodio"
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-nextep" tabindex="0" title="Siguiente Episodio" aria-label="Siguiente episodio"
               style="font-size:18px; display:none;">⏭</button>
             <button class="nf-ctrl-pill nf-focusable" id="nf-btn-options" tabindex="0" title="Ajustes de Audio y Subtítulos"><span>🌐</span> <span>Audio y Subtítulos</span></button>
-            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-pip" tabindex="0" title="Ventana Flotante (P)" style="font-size:18px;">⧉</button>
-            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-fullscreen" tabindex="0" title="Pantalla Completa (F)"
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-pip" tabindex="0" title="Ventana Flotante (P)" aria-label="Ventana flotante" style="font-size:18px;">⧉</button>
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-fullscreen" tabindex="0" title="Pantalla Completa (F)" aria-label="Pantalla completa"
               style="font-size:18px;">⛶</button>
           </div>
         </div>
@@ -388,7 +389,7 @@
       </div>
     </div>
     <div class="nf-radio-bar-ctrls">
-      <button class="nf-ctrl-btn nf-focusable" id="nf-radio-playpause" tabindex="0" title="Reproducir / Pausar (Enter / Espacio)" style="font-size: 24px;">⏸</button>
+      <button class="nf-ctrl-btn nf-focusable" id="nf-radio-playpause" tabindex="0" title="Reproducir / Pausar (Enter / Espacio)" aria-label="Reproducir o pausar radio" style="font-size: 24px;">⏸</button>
       <div class="nf-radio-vol-wrapper nf-focusable" id="nf-radio-vol-wrapper" tabindex="0" role="slider" aria-label="Volumen" title="Volumen: Clic o flechas para ajustar">
         <div class="nf-radio-vol-track">
           <div class="nf-radio-vol-progress" id="nf-radio-vol-progress" style="width: 100%;"></div>
@@ -402,6 +403,7 @@
   </div>
 
   <script src="js/webOSTV.js"></script>
+  <!-- hls.js: bundle minificado, sin numero de version visible en el archivo -->
   <script src="js/hls.min.js"></script>
   <script src="js/netflix.js"></script>
 </body>

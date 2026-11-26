@@ -34,6 +34,17 @@ For intento = 1 To 40
     WScript.Sleep 250
 Next
 
+' Si el servidor no responde, avisar en vez de abrir una ventana en blanco
+If Not listo Then
+    Dim strLog
+    strLog = WshShell.ExpandEnvironmentStrings("%LOCALAPPDATA%") & "\XuperTV\app.log"
+    If IsNumeric(serverPid) Then WshShell.Run "taskkill /f /pid " & CLng(serverPid), 0, True
+    MsgBox "No se pudo iniciar el servidor de XuperTV." & vbCrLf & vbCrLf & _
+           "Ejecuta INICIAR-XUPERTV.bat para ver el error en consola." & vbCrLf & _
+           "Registro: " & strLog, 16, "XuperTV"
+    WScript.Quit 1
+End If
+
 strLocalAppData = WshShell.ExpandEnvironmentStrings("%LOCALAPPDATA%")
 strProfile = strLocalAppData & "\XuperTV\BrowserProfile"
 If Not fso.FolderExists(strLocalAppData & "\XuperTV") Then fso.CreateFolder strLocalAppData & "\XuperTV"

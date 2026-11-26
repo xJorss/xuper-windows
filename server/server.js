@@ -1,9 +1,14 @@
 'use strict';
 
 const http = require('http');
-const url = require('url');
+const https = require('https');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
+const dns = require('dns');
+const net = require('net');
+const zlib = require('zlib');
+const crypto = require('crypto');
 const magis = require('./magis');
 const proxy = require('./proxy');
 const relay = require('./ffmpeg-relay');
@@ -11,11 +16,48 @@ const relay = require('./ffmpeg-relay');
 const PORT = 8910;
 const HOST = '127.0.0.1';
 const APP_DIR = path.resolve(__dirname, '../app');
+const APP_ORIGIN = `http://${HOST}:${PORT}`;
 
-// Guardar nuestro PID para que el lanzador apague SOLO este servidor (no otros node.exe del usuario).
-try { fs.writeFileSync(path.join(__dirname, 'server.pid'), String(process.pid)); } catch (_) {}
-process.on('exit', () => { try { fs.unlinkSync(path.join(__dirname, 'server.pid')); } catch (_) {} });
+// Token efimero por arranque: protege los endpoints que cambian estado frente a
+// peticiones disparadas desde cualquier pagina web abierta en el navegador.
+const LOCAL_TOKEN = crypto.randomBytes(16).toString('hex');
 
+// El relay comparte el token para proteger /abort.
+relay.setAuthToken(LOCAL_TOKEN);
+
+const MAX_LIVE_PAGES = 60;           // tope de paginacion del catalogo en vivo
+const LIVE_PRELOAD_PAGES = 15;       // paginas precargadas en segundo plano
+const MAX_PROXY_BYTES = 4 * 1024 * 1024;
+const PROXY_TIMEOUT_MS = 12000;
+const GZIP_MIN_BYTES = 1024;
+
+// ---------------------------------------------------------------------------
+// Registro en archivo (stdout queda oculto cuando arranca XuperTV.vbs)
+// ---------------------------------------------------------------------------
+const LOG_DIR = path.join(process.env.LOCALAPPDATA || os.tmpdir(), 'XuperTV');
+const LOG_FILE = path.join(LOG_DIR, 'app.log');
+const LOG_MAX_BYTES = 2 * 1024 * 1024;
+
+function rotateLog() {
+    try {
+        const st = fs.statSync(LOG_FILE);
+        if (st.size > LOG_MAX_BYTES) fs.renameSync(LOG_FILE, LOG_FILE + '.1');
+    } catch (_) { /* no existe todavia */ }
+}
+
+function log() {
+    const line = new Date().toISOString() + ' ' + Array.prototype.join.call(arguments, ' ');
+    try { console.log(line); } catch (_) {}
+    try {
+        fs.mkdirSync(LOG_DIR, { recursive: true });
+        rotateLog();
+        fs.appendFileSync(LOG_FILE, line + '\n');
+    } catch (_) { /* disco lleno o sin permisos: no es fatal */ }
+}
+
+// ---------------------------------------------------------------------------
+// Utilidades HTTP
+// ---------------------------------------------------------------------------
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
@@ -34,90 +76,317 @@ const MIME_TYPES = {
     '.vtt': 'text/vtt; charset=utf-8'
 };
 
-const liveAllChannelsCache = {};
-const LIVE_ALL_CACHE_TTL = 15 * 60 * 1000; // 15 minutos en memoria
+const COMPRESSIBLE = /^(text\/|application\/(json|javascript|xml))/;
 
-function sendJson(res, statusCode, obj) {
-    const json = JSON.stringify(obj);
-    res.writeHead(statusCode, {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Content-Length': Buffer.byteLength(json),
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Headers': '*',
-        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Cache-Control': 'no-cache, no-store'
-    });
-    res.end(json);
+function setCors(res) {
+    // Solo el propio origen de la app. Sin '*': una web cualquiera ya no puede
+    // leer las respuestas de esta API local.
+    res.setHeader('Access-Control-Allow-Origin', APP_ORIGIN);
+    res.setHeader('Vary', 'Origin');
 }
 
-function serveStatic(req, res, pathname) {
-    let safePath = path.normalize(decodeURIComponent(pathname)).replace(/^(\.\.[\/\\])+/, '');
-    if (safePath === '/' || safePath === '\\' || safePath === '') {
-        safePath = '/index.html';
+function wantsGzip(req) {
+    const ae = String(req.headers['accept-encoding'] || '');
+    return /\bgzip\b/.test(ae);
+}
+
+function sendBuffer(req, res, statusCode, contentType, buffer, extraHeaders) {
+    const headers = Object.assign({
+        'Content-Type': contentType,
+        'Cache-Control': 'no-cache, no-store'
+    }, extraHeaders || {});
+
+    setCors(res);
+
+    const compressible = COMPRESSIBLE.test(contentType);
+    if (compressible && buffer.length >= GZIP_MIN_BYTES && wantsGzip(req)) {
+        zlib.gzip(buffer, (err, gz) => {
+            if (err || res.headersSent) {
+                if (!res.headersSent) {
+                    headers['Content-Length'] = buffer.length;
+                    res.writeHead(statusCode, headers);
+                    res.end(buffer);
+                }
+                return;
+            }
+            headers['Content-Encoding'] = 'gzip';
+            headers['Content-Length'] = gz.length;
+            res.writeHead(statusCode, headers);
+            res.end(gz);
+        });
+        return;
     }
 
-    const filePath = path.join(APP_DIR, safePath);
+    headers['Content-Length'] = buffer.length;
+    res.writeHead(statusCode, headers);
+    res.end(buffer);
+}
+
+function sendJson(req, res, statusCode, obj) {
+    const json = JSON.stringify(obj);
+    sendBuffer(req, res, statusCode, 'application/json; charset=utf-8', Buffer.from(json, 'utf8'));
+}
+
+function sendError(req, res, statusCode, message) {
+    sendJson(req, res, statusCode, { returnValue: false, errorText: message });
+}
+
+// ---------------------------------------------------------------------------
+// Guardas de red: bloquea loopback, rangos privados y metadatos de nube.
+// Sin esto /proxySubtitle y /fetchM3u servian como pivote hacia la LAN.
+// ---------------------------------------------------------------------------
+function isPrivateAddress(ip) {
+    if (net.isIPv4(ip)) {
+        const p = ip.split('.').map(Number);
+        if (p[0] === 10) return true;
+        if (p[0] === 127) return true;
+        if (p[0] === 0) return true;
+        if (p[0] === 169 && p[1] === 254) return true;            // link-local / metadatos
+        if (p[0] === 172 && p[1] >= 16 && p[1] <= 31) return true;
+        if (p[0] === 192 && p[1] === 168) return true;
+        if (p[0] === 100 && p[1] >= 64 && p[1] <= 127) return true; // CGNAT
+        if (p[0] === 192 && p[1] === 0 && p[2] === 0) return true;
+        if (p[0] >= 224) return true;                              // multicast / reservado
+        return false;
+    }
+    if (net.isIPv6(ip)) {
+        const v = ip.toLowerCase();
+        if (v === '::1' || v === '::') return true;
+        if (v.startsWith('fe80') || v.startsWith('fc') || v.startsWith('fd')) return true;
+        if (v.startsWith('::ffff:')) return isPrivateAddress(v.slice(7));
+        return false;
+    }
+    return true; // desconocido: se rechaza
+}
+
+// Resuelve el host y valida que el destino sea publico. cb(err, parsedUrl)
+function assertPublicUrl(rawUrl, cb) {
+    let parsed;
+    try {
+        parsed = new URL(rawUrl);
+    } catch (_) {
+        return cb(new Error('URL invalida'));
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        return cb(new Error('solo se permiten URLs http/https'));
+    }
+    const hostname = parsed.hostname.replace(/^\[|\]$/g, '');
+    if (net.isIP(hostname)) {
+        if (isPrivateAddress(hostname)) return cb(new Error('destino no permitido'));
+        return cb(null, parsed);
+    }
+    dns.lookup(hostname, { all: true }, (err, addresses) => {
+        if (err || !addresses || !addresses.length) return cb(new Error('no se pudo resolver el host'));
+        for (const a of addresses) {
+            if (isPrivateAddress(a.address)) return cb(new Error('destino no permitido'));
+        }
+        cb(null, parsed);
+    });
+}
+
+function fetchLimited(parsed, res, req) {
+    const client = parsed.protocol === 'https:' ? https : http;
+    let finished = false;
+
+    const finish = () => { finished = true; };
+
+    const upstream = client.get(parsed, {
+        headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+            'Accept': '*/*'
+        },
+        timeout: PROXY_TIMEOUT_MS
+    }, (upRes) => {
+        if (finished) { upRes.destroy(); return; }
+        const declared = Number(upRes.headers['content-length'] || 0);
+        if (declared > MAX_PROXY_BYTES) {
+            finish();
+            upRes.destroy();
+            return sendError(req, res, 502, 'respuesta demasiado grande');
+        }
+
+        setCors(res);
+        res.writeHead(upRes.statusCode || 200, {
+            'Content-Type': upRes.headers['content-type'] || 'text/plain; charset=utf-8',
+            'Access-Control-Allow-Origin': APP_ORIGIN,
+            'Cache-Control': 'no-cache, no-store'
+        });
+
+        let total = 0;
+        upRes.on('data', (chunk) => {
+            total += chunk.length;
+            if (total > MAX_PROXY_BYTES) {
+                finish();
+                upRes.destroy();
+                res.destroy();
+                return;
+            }
+            res.write(chunk);
+        });
+        upRes.on('end', () => { if (!finished) { finish(); res.end(); } });
+        upRes.on('error', () => { if (!finished) { finish(); res.destroy(); } });
+    });
+
+    upstream.on('timeout', () => {
+        finish();
+        upstream.destroy();
+        if (!res.headersSent) sendError(req, res, 504, 'el origen no respondio a tiempo');
+        else res.destroy();
+    });
+    upstream.on('error', (err) => {
+        if (finished) return;
+        finish();
+        if (!res.headersSent) sendError(req, res, 502, 'no se pudo contactar el origen');
+        else res.destroy();
+    });
+    res.on('close', () => { finish(); try { upstream.destroy(); } catch (_) {} });
+}
+
+// ---------------------------------------------------------------------------
+// Archivos estaticos
+// ---------------------------------------------------------------------------
+function serveStatic(req, res, pathname) {
+    let decoded;
+    try {
+        decoded = decodeURIComponent(pathname);
+    } catch (_) {
+        return sendError(req, res, 400, 'ruta malformada');
+    }
+
+    if (decoded === '/' || decoded === '\\' || decoded === '') decoded = '/index.html';
+
+    // path.resolve + comprobacion de prefijo: el unico metodo robusto.
+    const filePath = path.resolve(APP_DIR, '.' + decoded);
+    if (filePath !== APP_DIR && !filePath.startsWith(APP_DIR + path.sep)) {
+        return sendError(req, res, 403, 'acceso denegado');
+    }
 
     fs.stat(filePath, (err, stats) => {
         if (err || !stats.isFile()) {
-            res.writeHead(404, { 'Content-Type': 'text/plain' });
-            return res.end('File Not Found');
+            return sendBuffer(req, res, 404, 'text/plain; charset=utf-8', Buffer.from('File Not Found'));
         }
 
         const ext = path.extname(filePath).toLowerCase();
         const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+
+        // El token viaja incrustado en el HTML: nunca se sirve el archivo crudo.
+        if (ext === '.html') {
+            return fs.readFile(filePath, 'utf8', (readErr, html) => {
+                if (readErr) {
+                    return sendBuffer(req, res, 500, 'text/plain; charset=utf-8', Buffer.from('Read Error'));
+                }
+                const out = html.split('__XUPER_TOKEN__').join(LOCAL_TOKEN);
+                sendBuffer(req, res, 200, contentType, Buffer.from(out, 'utf8'));
+            });
+        }
+
+        if (COMPRESSIBLE.test(contentType) && stats.size >= GZIP_MIN_BYTES && wantsGzip(req)) {
+            return fs.readFile(filePath, (readErr, data) => {
+                if (readErr) {
+                    return sendBuffer(req, res, 500, 'text/plain; charset=utf-8', Buffer.from('Read Error'));
+                }
+                zlib.gzip(data, (gzErr, gz) => {
+                    if (gzErr) {
+                        return sendBuffer(req, res, 200, contentType, data, { 'Cache-Control': 'public, max-age=3600' });
+                    }
+                    setCors(res);
+                    res.writeHead(200, {
+                        'Content-Type': contentType,
+                        'Content-Encoding': 'gzip',
+                        'Content-Length': gz.length,
+                        'Cache-Control': 'public, max-age=3600'
+                    });
+                    res.end(gz);
+                });
+            });
+        }
+
+        setCors(res);
         res.writeHead(200, {
             'Content-Type': contentType,
             'Content-Length': stats.size,
-            'Access-Control-Allow-Origin': '*'
+            'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600'
         });
-
-        fs.createReadStream(filePath).pipe(res);
+        const stream = fs.createReadStream(filePath);
+        stream.on('error', () => { try { res.destroy(); } catch (_) {} });
+        stream.pipe(res);
     });
 }
 
-// Start proxy first
+// ---------------------------------------------------------------------------
+// Cache de canales en vivo
+// ---------------------------------------------------------------------------
+const liveAllChannelsCache = {};
+const LIVE_ALL_CACHE_TTL = 15 * 60 * 1000;
+
+function tokenOk(req, query) {
+    const provided = req.headers['x-xuper-token'] || (query && query.token) || '';
+    const a = Buffer.from(String(provided));
+    const b = Buffer.from(LOCAL_TOKEN);
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+// ---------------------------------------------------------------------------
+// Proxy y relay arrancan primero
+// ---------------------------------------------------------------------------
 proxy.start((err, proxyPort) => {
-    if (err) {
-        console.error('[server] Error iniciando proxy:', err);
-    } else {
-        console.log(`[server] Proxy local activo en puerto ${proxyPort}`);
-    }
+    if (err) log('[server] Error iniciando proxy:', err.message);
+    else log(`[server] Proxy local activo en puerto ${proxyPort}`);
 
     const server = http.createServer((req, res) => {
+        try {
+            handleRequest(req, res);
+        } catch (e) {
+            log('[server] Excepcion no controlada en peticion:', e && e.stack || e);
+            if (!res.headersSent) sendError(req, res, 500, 'error interno');
+            else { try { res.destroy(); } catch (_) {} }
+        }
+    });
+
+    server.on('clientError', (err, socket) => {
+        // Un cliente que manda basura no debe tumbar el proceso.
+        try {
+            if (socket.writable) socket.end('HTTP/1.1 400 Bad Request\r\n\r\n');
+            else socket.destroy();
+        } catch (_) { try { socket.destroy(); } catch (__) {} }
+    });
+
+    server.requestTimeout = 60000;
+    server.headersTimeout = 30000;
+    server.keepAliveTimeout = 15000;
+
+    function handleRequest(req, res) {
         if (req.method === 'OPTIONS') {
             res.writeHead(204, {
-                'Access-Control-Allow-Origin': '*',
-                'Access-Control-Allow-Headers': '*',
-                'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
+                'Access-Control-Allow-Origin': APP_ORIGIN,
+                'Access-Control-Allow-Headers': 'Content-Type, X-Xuper-Token',
+                'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+                'Vary': 'Origin'
             });
             return res.end();
         }
 
-        const parsedUrl = url.parse(req.url, true);
+        // URL API estandar (url.parse esta deprecado y no normaliza igual).
+        let parsedUrl;
+        try {
+            parsedUrl = new URL(req.url, APP_ORIGIN);
+        } catch (_) {
+            return sendError(req, res, 400, 'URL invalida');
+        }
         const pathname = parsedUrl.pathname || '/';
-        const query = parsedUrl.query || {};
+        const query = {};
+        parsedUrl.searchParams.forEach((v, k) => { query[k] = v; });
 
-        // Favicon for window and taskbar
         if (pathname === '/favicon.ico') {
             const icoPath = path.join(APP_DIR, 'images/icon.ico');
             return fs.readFile(icoPath, (err, data) => {
-                if (err) {
-                    res.writeHead(404);
-                    return res.end();
-                }
-                res.writeHead(200, {
-                    'Content-Type': 'image/x-icon',
-                    'Content-Length': data.length,
-                    'Cache-Control': 'public, max-age=86400'
-                });
-                res.end(data);
+                if (err) return sendBuffer(req, res, 404, 'text/plain; charset=utf-8', Buffer.from(''));
+                sendBuffer(req, res, 200, 'image/x-icon', data, { 'Cache-Control': 'public, max-age=86400' });
             });
         }
 
-        // API endpoints
         if (pathname === '/ping') {
-            return sendJson(res, 200, {
+            return sendJson(req, res, 200, {
                 returnValue: true,
                 service: 'com.webosflux.xuptertv.fidelity.service',
                 version: '1.6.10',
@@ -129,7 +398,7 @@ proxy.start((err, proxyPort) => {
         }
 
         if (pathname === '/keepAlive' || pathname === '/heartbeat') {
-            return sendJson(res, 200, {
+            return sendJson(req, res, 200, {
                 returnValue: true,
                 alive: true,
                 proxyPort: proxy.port(),
@@ -138,34 +407,36 @@ proxy.start((err, proxyPort) => {
         }
 
         if (pathname === '/prewarm') {
-            return magis.ensureSession((err, session) => {
-                if (err) return sendJson(res, 500, { returnValue: false, errorText: err.message });
-                sendJson(res, 200, { returnValue: true, sn: session.sn, userId: session.userId });
+            if (!tokenOk(req, query)) return sendError(req, res, 403, 'token requerido');
+            return magis.ensureSession((e, session) => {
+                if (e) return sendError(req, res, 500, e.message);
+                // No se expone sn ni userId: no aportan nada al cliente.
+                sendJson(req, res, 200, { returnValue: true, ready: !!session.ready });
             });
         }
 
         if (pathname === '/home') {
             const root = query.root || 'movies';
-            return magis.home(root, (err, data) => {
-                if (err) return sendJson(res, 500, { returnValue: false, errorText: err.message });
-                sendJson(res, 200, Object.assign({ returnValue: true }, data));
+            return magis.home(root, (e, data) => {
+                if (e) return sendError(req, res, 500, e.message);
+                sendJson(req, res, 200, Object.assign({ returnValue: true }, data));
             });
         }
 
         if (pathname === '/search') {
             const val = query.value || '';
-            return magis.search(val, (err, data) => {
-                if (err) return sendJson(res, 500, { returnValue: false, errorText: err.message });
-                sendJson(res, 200, Object.assign({ returnValue: true }, data));
+            return magis.search(val, (e, data) => {
+                if (e) return sendError(req, res, 500, e.message);
+                sendJson(req, res, 200, Object.assign({ returnValue: true }, data));
             });
         }
 
         if (pathname === '/detail') {
             const contentId = query.contentId;
-            if (!contentId) return sendJson(res, 400, { returnValue: false, errorText: 'contentId requerido' });
-            return magis.detail(contentId, (err, data) => {
-                if (err) return sendJson(res, 500, { returnValue: false, errorText: err.message });
-                sendJson(res, 200, Object.assign({ returnValue: true }, data));
+            if (!contentId) return sendError(req, res, 400, 'contentId requerido');
+            return magis.detail(contentId, (e, data) => {
+                if (e) return sendError(req, res, 500, e.message);
+                sendJson(req, res, 200, Object.assign({ returnValue: true }, data));
             });
         }
 
@@ -173,83 +444,71 @@ proxy.start((err, proxyPort) => {
             const columnId = query.columnId;
             const cacheKey = columnId || 'default';
             const pageNum = parseInt(query.pageNum, 10) || 1;
-            const pageSize = parseInt(query.pageSize, 10) || 50;
+            const pageSize = Math.min(parseInt(query.pageSize, 10) || 50, 200);
             const isAll = query.all === '1' || query.all === 'true';
 
             const cached = liveAllChannelsCache[cacheKey];
             if (cached && (Date.now() - cached.at < LIVE_ALL_CACHE_TTL)) {
                 const total = cached.channels.length;
                 if (isAll) {
-                    return sendJson(res, 200, {
-                        returnValue: true,
-                        channels: cached.channels,
-                        total: total,
-                        cached: true
+                    return sendJson(req, res, 200, {
+                        returnValue: true, channels: cached.channels, total: total, cached: true
                     });
                 }
                 const start = (pageNum - 1) * pageSize;
                 const slice = cached.channels.slice(start, start + pageSize);
-                return sendJson(res, 200, {
-                    returnValue: true,
-                    channels: slice,
-                    total: total,
-                    pageNum: pageNum,
-                    hasMore: start + pageSize < total,
-                    cached: true
+                return sendJson(req, res, 200, {
+                    returnValue: true, channels: slice, total: total,
+                    pageNum: pageNum, hasMore: start + pageSize < total, cached: true
                 });
             }
 
             if (isAll) {
                 const allChannels = [];
+                let truncated = false;
                 function fetchPage(p) {
-                    magis.getLiveChannels(columnId, p, 50, (err, chs, hasMore) => {
-                        if (err && !allChannels.length) return sendJson(res, 500, { returnValue: false, errorText: err.message });
-                        if (chs && chs.length) allChannels.push(...chs);
-                        if (hasMore && p < 25) {
-                            fetchPage(p + 1);
-                        } else {
-                            liveAllChannelsCache[cacheKey] = {
-                                at: Date.now(),
-                                channels: allChannels
-                            };
-                            sendJson(res, 200, {
-                                returnValue: true,
-                                channels: allChannels,
-                                total: allChannels.length
-                            });
+                    magis.getLiveChannels(columnId, p, 50, (e, chs, hasMore) => {
+                        if (e && !allChannels.length) return sendError(req, res, 500, e.message);
+                        if (chs && chs.length) allChannels.push.apply(allChannels, chs);
+                        if (hasMore && p < MAX_LIVE_PAGES) {
+                            return fetchPage(p + 1);
                         }
+                        if (hasMore) {
+                            truncated = true;
+                            log('[server] liveChannels truncado en la pagina', p, '(tope', MAX_LIVE_PAGES + ')');
+                        }
+                        liveAllChannelsCache[cacheKey] = { at: Date.now(), channels: allChannels };
+                        sendJson(req, res, 200, {
+                            returnValue: true, channels: allChannels,
+                            total: allChannels.length, truncated: truncated
+                        });
                     });
                 }
                 return fetchPage(1);
             }
 
-            // Llamada directa y rápida a la página solicitada (300ms)
-            return magis.getLiveChannels(columnId, pageNum, pageSize, (err, channels, hasMore) => {
-                if (err) return sendJson(res, 500, { returnValue: false, errorText: err.message });
-                sendJson(res, 200, {
-                    returnValue: true,
-                    channels: channels || [],
-                    pageNum: pageNum,
-                    hasMore: !!hasMore
+            return magis.getLiveChannels(columnId, pageNum, pageSize, (e, channels, hasMore) => {
+                if (e) return sendError(req, res, 500, e.message);
+                sendJson(req, res, 200, {
+                    returnValue: true, channels: channels || [],
+                    pageNum: pageNum, hasMore: !!hasMore
                 });
 
-                // Si es la página 1, precargar silenciosamente en caché las páginas 1 a 15
                 if (pageNum === 1 && !liveAllChannelsCache[cacheKey]) {
-                    const bgList = channels ? [...channels] : [];
+                    const bgList = channels ? channels.slice() : [];
                     let bgP = 2;
                     function fetchBg() {
-                        if (bgP > 15) {
+                        if (bgP > LIVE_PRELOAD_PAGES) {
                             liveAllChannelsCache[cacheKey] = { at: Date.now(), channels: bgList };
                             return;
                         }
                         magis.getLiveChannels(columnId, bgP, 50, (bErr, bChs, bMore) => {
-                            if (!bErr && bChs && bChs.length) bgList.push(...bChs);
-                            if (bMore && bgP < 15) {
+                            if (!bErr && bChs && bChs.length) bgList.push.apply(bgList, bChs);
+                            if (bMore && bgP < LIVE_PRELOAD_PAGES) {
                                 bgP++;
-                                fetchBg();
-                            } else {
-                                liveAllChannelsCache[cacheKey] = { at: Date.now(), channels: bgList };
+                                return fetchBg();
                             }
+                            liveAllChannelsCache[cacheKey] = { at: Date.now(), channels: bgList };
                         });
                     }
                     setTimeout(fetchBg, 200);
@@ -259,33 +518,29 @@ proxy.start((err, proxyPort) => {
 
         if (pathname === '/proxySubtitle') {
             const subUrl = query.url;
-            if (!subUrl) return sendJson(res, 400, { returnValue: false, errorText: 'url requerida' });
-            const client = subUrl.startsWith('https://') ? require('https') : require('http');
-            return client.get(subUrl, (subRes) => {
-                res.writeHead(200, {
-                    'Content-Type': 'text/plain; charset=utf-8',
-                    'Access-Control-Allow-Origin': '*'
-                });
-                subRes.pipe(res);
-            }).on('error', (err) => {
-                res.writeHead(500, { 'Access-Control-Allow-Origin': '*' });
-                res.end('');
+            if (!subUrl) return sendError(req, res, 400, 'url requerida');
+            return assertPublicUrl(subUrl, (e, parsed) => {
+                if (e) return sendError(req, res, 403, e.message);
+                fetchLimited(parsed, res, req);
             });
         }
 
         if (pathname === '/liveCategories') {
-            return magis.getLiveCategories((err, categories) => {
-                if (err) return sendJson(res, 500, { returnValue: false, errorText: err.message });
-                sendJson(res, 200, { returnValue: true, categories: categories || [] });
+            return magis.getLiveCategories((e, categories) => {
+                if (e) return sendError(req, res, 500, e.message);
+                sendJson(req, res, 200, { returnValue: true, categories: categories || [] });
             });
         }
 
         if (pathname === '/fetchM3u') {
             const m3uUrl = query.url;
-            if (!m3uUrl) return sendJson(res, 400, { returnValue: false, errorText: 'url requerida' });
-            return magis.fetchM3u(m3uUrl, (err, channels) => {
-                if (err) return sendJson(res, 500, { returnValue: false, errorText: err.message });
-                sendJson(res, 200, { returnValue: true, channels: channels || [] });
+            if (!m3uUrl) return sendError(req, res, 400, 'url requerida');
+            return assertPublicUrl(m3uUrl, (e) => {
+                if (e) return sendError(req, res, 403, e.message);
+                magis.fetchM3u(m3uUrl, (e2, channels) => {
+                    if (e2) return sendError(req, res, 500, e2.message);
+                    sendJson(req, res, 200, { returnValue: true, channels: channels || [] });
+                });
             });
         }
 
@@ -294,18 +549,18 @@ proxy.start((err, proxyPort) => {
             if (fs.existsSync(localRadios)) {
                 try {
                     const st = JSON.parse(fs.readFileSync(localRadios, 'utf8'));
-                    return sendJson(res, 200, { returnValue: true, stations: st });
-                } catch(_) {}
+                    return sendJson(req, res, 200, { returnValue: true, stations: st });
+                } catch (_) {}
             }
-            return magis.fetchM3u('https://raw.githubusercontent.com/AlonDrilich/radio-playlists/main/countries/pe.m3u', (err, st) => {
-                if (err) return sendJson(res, 500, { returnValue: false, errorText: err.message });
-                sendJson(res, 200, { returnValue: true, stations: st || [] });
+            return magis.fetchM3u('https://raw.githubusercontent.com/AlonDrilich/radio-playlists/main/countries/pe.m3u', (e, st) => {
+                if (e) return sendError(req, res, 500, e.message);
+                sendJson(req, res, 200, { returnValue: true, stations: st || [] });
             });
         }
 
         if (pathname === '/resolveLive') {
             if (query.streamUrl) {
-                return sendJson(res, 200, {
+                return sendJson(req, res, 200, {
                     returnValue: true,
                     url: query.streamUrl,
                     proxyPath: query.streamUrl,
@@ -314,10 +569,10 @@ proxy.start((err, proxyPort) => {
             }
 
             const channelCode = query.channelCode;
-            if (!channelCode) return sendJson(res, 400, { returnValue: false, errorText: 'channelCode requerido' });
+            if (!channelCode) return sendError(req, res, 400, 'channelCode requerido');
 
-            return magis.resolveLive(channelCode, (err, stream) => {
-                if (err) return sendJson(res, 500, { returnValue: false, errorText: err.message });
+            return magis.resolveLive(channelCode, (e, stream) => {
+                if (e) return sendError(req, res, 500, e.message);
                 if (relay.available()) {
                     stream.proxyPath = relay.registerLive(stream);
                     stream.isRelay = true;
@@ -327,7 +582,7 @@ proxy.start((err, proxyPort) => {
                     stream.proxyPath = proxy.baseUrl() + '/media/' + token + '/stream.m3u8';
                     stream.isHls = true;
                 }
-                sendJson(res, 200, Object.assign({ returnValue: true }, stream));
+                sendJson(req, res, 200, Object.assign({ returnValue: true }, stream));
             });
         }
 
@@ -336,73 +591,71 @@ proxy.start((err, proxyPort) => {
             const seriesId = query.seriesContentId || '';
             const trackIndex = parseInt(query.trackIndex, 10) || 0;
 
-            if (!contentId) return sendJson(res, 400, { returnValue: false, errorText: 'contentId requerido' });
+            if (!contentId) return sendError(req, res, 400, 'contentId requerido');
 
-            return magis.resolve(contentId, seriesId, { trackIndex }, (err, stream) => {
-                if (err) return sendJson(res, 500, { returnValue: false, errorText: err.message });
+            return magis.resolve(contentId, seriesId, { trackIndex }, (e, stream) => {
+                if (e) return sendError(req, res, 500, e.message);
 
                 const isHevc = /hevc|h\.?265/i.test(stream.codec || '') || /hevc|h\.?265/i.test(stream.mime || '');
                 const isTs = stream.mime !== 'video/mp4' || (stream.url && stream.url.indexOf('.ts') !== -1);
 
-                // Si relay esta disponible, siempre remuxear TS/HEVC a MP4 fragmentado limpio
                 if (relay.available() && (isTs || isHevc)) {
                     const relayUrl = relay.register(stream, {
                         hevc: isHevc,
                         audio: Number(query.audioTrack) || 0
                     });
-                    console.log('[server] VOD enrutado vía FFmpeg Relay MP4:', relayUrl);
+                    log('[server] VOD enrutado via FFmpeg Relay MP4:', relayUrl);
                     stream.proxyPath = relayUrl;
                     stream.mime = 'video/mp4';
                     stream.isRelay = true;
                     stream.isHls = false;
-                    return sendJson(res, 200, Object.assign({ returnValue: true }, stream));
+                    return sendJson(req, res, 200, Object.assign({ returnValue: true }, stream));
                 }
 
-                // Fallback a virtual HLS si no hay relay
                 const token = proxy.add(stream.url, stream.headers, stream.duration);
                 const ext = isTs ? 'm3u8' : 'mp4';
                 stream.proxyPath = proxy.baseUrl() + '/media/' + token + '/stream.' + ext;
                 stream.isHls = isTs;
-                sendJson(res, 200, Object.assign({ returnValue: true }, stream));
+                sendJson(req, res, 200, Object.assign({ returnValue: true }, stream));
             });
         }
 
         if (pathname === '/abortMedia') {
-            try { relay.stop(); } catch (e) {}
-            try { proxy.killActiveStreams(); } catch (e) {}
-            return sendJson(res, 200, { returnValue: true });
+            if (!tokenOk(req, query)) return sendError(req, res, 403, 'token requerido');
+            try { relay.stopAll(); } catch (_) {}
+            try { proxy.killActiveStreams(); } catch (_) {}
+            return sendJson(req, res, 200, { returnValue: true });
         }
 
-        // Static files fallback
         serveStatic(req, res, pathname);
+    }
+
+    server.on('error', (e) => {
+        log('[server] Error del servidor:', e.message);
     });
 
     server.listen(PORT, HOST, () => {
-        console.log(`[server] XuperTV para Windows listo en: http://${HOST}:${PORT}`);
-        // Precalentar sesion y catalogo en vivo en segundo plano
+        log(`[server] XuperTV para Windows listo en: ${APP_ORIGIN}`);
+
         setTimeout(() => {
             ['featured', 'movies', 'series', 'anime', 'kids', 'free'].forEach(root => {
                 magis.home(root, () => {});
             });
         }, 50);
 
-        // Auto-actualizar semillas de sesión cada 4 horas desde GitHub
-        setInterval(() => {
-            const https = require('https');
-            https.get('https://raw.githubusercontent.com/xuper-plugin/kino-plugin-xuper/seeds/seeds.json', { timeout: 10000 }, (res) => {
-                if (res.statusCode !== 200) return;
-                let d = '';
-                res.on('data', c => d += c);
-                res.on('end', () => {
-                    try {
-                        const list = JSON.parse(d);
-                        if (Array.isArray(list) && list.length > 50) {
-                            fs.writeFileSync(path.join(__dirname, 'seeds.json'), d, 'utf8');
-                            console.log('[server] Semillas de sesión actualizadas automáticamente (' + list.length + ')');
-                        }
-                    } catch (_) {}
-                });
-            }).on('error', () => {});
-        }, 4 * 60 * 60 * 1000);
+        // La descarga automatica de semillas desde un repositorio de terceros se
+        // elimino: era una via de inyeccion de sesiones ajenas. magis.mintSession()
+        // crea y renueva la sesion propia, que es lo unico que hace falta.
     });
+});
+
+// ---------------------------------------------------------------------------
+// Red de seguridad: nada de esto debe matar la app
+// ---------------------------------------------------------------------------
+process.on('uncaughtException', (err) => {
+    log('[fatal] Excepcion no capturada:', err && err.stack || err);
+});
+
+process.on('unhandledRejection', (reason) => {
+    log('[fatal] Promesa rechazada sin manejar:', reason && reason.stack || reason);
 });

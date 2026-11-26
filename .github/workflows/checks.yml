@@ -1,0 +1,35 @@
+name: Comprobaciones
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  sintaxis:
+    name: Sintaxis JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Los binarios de runtime/ son LFS y pesan 335 MB: no hacen falta aqui.
+          lfs: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Comprobar sintaxis del servidor
+        run: |
+          for f in server/*.js; do
+            echo "-> $f"
+            node --check "$f"
+          done
+
+      - name: Comprobar sintaxis del cliente
+        run: |
+          for f in app/js/netflix.js tools/smoke-test.js; do
+            echo "-> $f"
+            node --check "$f"
+          done

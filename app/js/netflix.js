@@ -2,6 +2,23 @@
   'use strict';
 
   const API_BASE = 'http://127.0.0.1:8910';
+  const RELAY_BASE = 'http://127.0.0.1:8787';
+
+  // Token efimero que el servidor incrusta en index.html (ver server.js).
+  // Autoriza los endpoints que cambian estado y las llamadas al relay.
+  const LOCAL_TOKEN = (document.querySelector('meta[name="xuper-token"]') || {}).content || '';
+
+  // Escapa cualquier valor antes de interpolarlo en HTML. El catalogo viene de
+  // un servicio remoto: sin esto un titulo con marcado ejecutaria codigo.
+  function esc(value) {
+    if (value === null || value === undefined) return '';
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
   let catalog = {
     featured: [],
     movies: [],
@@ -295,6 +312,13 @@
 
   function setSection(sectionName) {
     currentSection = sectionName;
+
+    // El carrusel del home solo debe latir mientras el home esta visible.
+    if (billboardTimer && sectionName !== 'home') {
+      clearInterval(billboardTimer);
+      billboardTimer = null;
+    }
+
     Object.values(navItems).forEach(btn => btn && btn.classList.remove('active'));
 
     if (sectionName === 'live') {
@@ -476,12 +500,12 @@
       : (item.year || '');
 
     card.innerHTML = `
-      <img src="${poster}" alt="" onerror="this.onerror=null; this.src='images/icon.png';" loading="lazy">
+      <img src="${esc(poster)}" alt="" onerror="this.onerror=null; this.src='images/icon.png';" loading="lazy">
       <div class="nf-card-overlay">
-        <div class="nf-card-title">${item.title || item.name || 'Sin título'}</div>
+        <div class="nf-card-title">${esc(item.title || item.name || 'Sin título')}</div>
         <div class="nf-card-meta">
-          <span class="nf-score">★ ${item.score || '8.5'}</span>
-          <span>${subInfo}</span>
+          <span class="nf-score">★ ${esc(item.score || '8.5')}</span>
+          <span>${esc(subInfo)}</span>
         </div>
       </div>
       ${progressHtml}
@@ -538,12 +562,14 @@
       const btnLeft = document.createElement('button');
       btnLeft.className = 'nf-slide-arrow left nf-focusable';
       btnLeft.setAttribute('tabindex', '-1');
+      btnLeft.setAttribute('aria-label', 'Desplazar a la izquierda');
       btnLeft.innerHTML = '&#10094;';
       btnLeft.onclick = () => slider.scrollBy({ left: -600, behavior: 'smooth' });
 
       const btnRight = document.createElement('button');
       btnRight.className = 'nf-slide-arrow right nf-focusable';
       btnRight.setAttribute('tabindex', '-1');
+      btnRight.setAttribute('aria-label', 'Desplazar a la derecha');
       btnRight.innerHTML = '&#10095;';
       btnRight.onclick = () => slider.scrollBy({ left: 600, behavior: 'smooth' });
 
@@ -677,8 +703,8 @@
     card.setAttribute('tabindex', '0');
     const logo = ch.logo && ch.logo.startsWith('http') ? ch.logo : 'images/icon.png';
     card.innerHTML = `
-      <img class="nf-channel-logo" src="${logo}" alt="" onerror="this.onerror=null; this.src='images/icon.png';">
-      <div class="nf-channel-name">${ch.name || 'Canal'}</div>
+      <img class="nf-channel-logo" src="${esc(logo)}" alt="" onerror="this.onerror=null; this.src='images/icon.png';">
+      <div class="nf-channel-name">${esc(ch.name || 'Canal')}</div>
       <div class="nf-live-badge"><span class="nf-live-dot"></span> EN VIVO</div>
     `;
     card.onclick = () => {
@@ -694,7 +720,7 @@
 
   // Scroll infinito en TV en Vivo: van apareciendo más canales mientras se baja
   window.addEventListener('scroll', () => {
-    if (currentSection === 'tv' || navTV.classList.contains('active')) {
+    if (currentSection === 'live' && navItems.live && navItems.live.classList.contains('active')) {
       if (activeDisplayChannels.length > liveChannelRenderIndex) {
         const scrollY = window.scrollY || window.pageYOffset;
         const windowHeight = window.innerHeight;
@@ -706,15 +732,19 @@
     }
   }, { passive: true });
 
+  let liveSearchTimer = null;
   liveSearchInput.addEventListener('input', () => {
-    const q = liveSearchInput.value.toLowerCase().trim();
-    if (!q) {
-      displayChannelsList(liveChannels, true);
-      return;
-    }
-    // El buscador busca sobre la totalidad de canales cargados en la categoría
-    const filtered = liveChannels.filter(c => (c.name || '').toLowerCase().includes(q));
-    displayChannelsList(filtered, true);
+    // Debounce: filtrar miles de canales en cada tecla congela la lista.
+    if (liveSearchTimer) clearTimeout(liveSearchTimer);
+    liveSearchTimer = setTimeout(() => {
+      const q = liveSearchInput.value.toLowerCase().trim();
+      if (!q) {
+        displayChannelsList(liveChannels, true);
+        return;
+      }
+      const filtered = liveChannels.filter(c => (c.name || '').toLowerCase().includes(q));
+      displayChannelsList(filtered, true);
+    }, 180);
   });
 
   // DRAWER LATERAL DE CANALES (Flecha Izquierda en TV)
@@ -738,8 +768,8 @@
       const logo = ch.logo && ch.logo.startsWith('http') ? ch.logo : 'images/icon.png';
       item.innerHTML = `
         <span class="nf-drawer-channel-num">${idx + 1}</span>
-        <img class="nf-drawer-channel-logo" src="${logo}" alt="" onerror="this.onerror=null; this.src='images/icon.png';">
-        <span class="nf-drawer-channel-name">${ch.name}</span>
+        <img class="nf-drawer-channel-logo" src="${esc(logo)}" alt="" onerror="this.onerror=null; this.src='images/icon.png';">
+        <span class="nf-drawer-channel-name">${esc(ch.name)}</span>
       `;
       item.onclick = () => {
         currentLiveChannelIndex = idx;
@@ -862,9 +892,9 @@
       card.setAttribute('tabindex', '0');
       const logo = st.logo && st.logo.startsWith('http') ? st.logo : 'images/icon.png';
       card.innerHTML = `
-        <img class="nf-radio-logo" src="${logo}" alt="" onerror="this.onerror=null; this.src='images/icon.png';">
+        <img class="nf-radio-logo" src="${esc(logo)}" alt="" onerror="this.onerror=null; this.src='images/icon.png';">
         <div class="nf-radio-info">
-          <div class="nf-radio-name" title="${st.name}">${st.name}</div>
+          <div class="nf-radio-name" title="${esc(st.name)}">${esc(st.name)}</div>
           <div class="nf-radio-freq">Radio en Vivo • Perú</div>
         </div>
         <button class="nf-btn-play nf-radio-play-btn" tabindex="-1" aria-label="Reproducir">▶</button>
@@ -878,14 +908,18 @@
     });
   }
 
+  let radioSearchTimer = null;
   radioSearchInput.addEventListener('input', () => {
-    const q = radioSearchInput.value.toLowerCase().trim();
-    if (!q) {
-      renderRadios(radioStations);
-      return;
-    }
-    const filtered = radioStations.filter(s => s.name.toLowerCase().includes(q));
-    renderRadios(filtered);
+    if (radioSearchTimer) clearTimeout(radioSearchTimer);
+    radioSearchTimer = setTimeout(() => {
+      const q = radioSearchInput.value.toLowerCase().trim();
+      if (!q) {
+        renderRadios(radioStations);
+        return;
+      }
+      const filtered = radioStations.filter(s => (s.name || '').toLowerCase().includes(q));
+      renderRadios(filtered);
+    }, 180);
   });
 
   let currentRadioVolume = 1.0;
@@ -951,9 +985,11 @@
     if (radioAudio.paused) {
       radioAudio.play();
       radioPlayPause.innerHTML = '⏸';
+      radioPlayPause.setAttribute('aria-label', 'Pausar radio');
     } else {
       radioAudio.pause();
       radioPlayPause.innerHTML = '▶';
+      radioPlayPause.setAttribute('aria-label', 'Reproducir radio');
     }
   };
 
@@ -1052,11 +1088,11 @@
       const thumb = ep.picture || currentItem.backdrop || currentItem.landscape || currentItem.poster || 'images/icon.png';
 
       epRow.innerHTML = `
-        <div class="nf-ep-num">${epNum}</div>
-        <img class="nf-ep-thumb" src="${thumb}" alt="" onerror="this.onerror=null; this.src='images/icon.png';">
+        <div class="nf-ep-num">${esc(epNum)}</div>
+        <img class="nf-ep-thumb" src="${esc(thumb)}" alt="" onerror="this.onerror=null; this.src='images/icon.png';">
         <div class="nf-ep-details">
-          <div class="nf-ep-title">${ep.title || ep.name || ('Capítulo ' + epNum)}</div>
-          <div class="nf-ep-desc">${ep.description || currentItem.synopsis || ''}</div>
+          <div class="nf-ep-title">${esc(ep.title || ep.name || ('Capítulo ' + epNum))}</div>
+          <div class="nf-ep-desc">${esc(ep.description || currentItem.synopsis || '')}</div>
         </div>
         <div style="font-size: 20px; color: #fff; margin-right: 10px;">▶</div>
       `;
@@ -1282,7 +1318,7 @@
     toast.id = 'nf-next-toast';
     toast.className = 'nf-next-ep-toast';
     toast.innerHTML = `
-      <span>⏭ Siguiente capítulo: <b>${nextEp.title || ('Capítulo ' + (nextEp.number || ''))}</b></span>
+      <span>⏭ Siguiente capítulo: <b>${esc(nextEp.title || ('Capítulo ' + (nextEp.number || '')))}</b></span>
     `;
     playerView.appendChild(toast);
     setTimeout(() => toast.remove(), 4000);
@@ -1314,7 +1350,7 @@
         return;
       }
       try {
-        const info = await (await fetch('http://127.0.0.1:8787/info')).json();
+        const info = await (await fetch(RELAY_BASE + '/info')).json();
         if (info && info.duration > 60) {
           console.log('[FFmpeg Relay] Duración exacta detectada:', info.duration, 's');
           currentDuration = info.duration;
@@ -1329,11 +1365,13 @@
   // creciendo con cada fragmento (10s, 20s, 42s...). Solo es fiable la duracion que
   // sondeo FFmpeg y guardo pollProbedDuration() en currentDuration.
   function getPlayerDuration() {
-    if (isRelayStream) return currentDuration > 0 ? currentDuration : 1480;
+    // Si aun no se conoce la duracion real se devuelve 0: la UI muestra "--:--"
+    // en vez de inventar una barra de progreso falsa.
+    if (isRelayStream) return currentDuration > 0 ? currentDuration : 0;
     if (videoElem.duration && isFinite(videoElem.duration) && videoElem.duration > 30) {
       return videoElem.duration;
     }
-    return currentDuration > 0 ? currentDuration : 1480;
+    return currentDuration > 0 ? currentDuration : 0;
   }
 
   videoElem.addEventListener('loadedmetadata', () => {
@@ -1376,10 +1414,12 @@
     videoElem.addEventListener('playing', () => {
     playerSpinner.style.display = 'none';
     btnPlayPause.innerHTML = '⏸';
+    btnPlayPause.setAttribute('aria-label', 'Pausar');
   });
 
   videoElem.addEventListener('pause', () => {
     btnPlayPause.innerHTML = '▶';
+    btnPlayPause.setAttribute('aria-label', 'Reproducir');
   });
 
   videoElem.addEventListener('waiting', () => {
