@@ -1,0 +1,1526 @@
+[
+  {
+    "name": "Top Latino",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://online.radiodifusion.net:8020/stream"
+  },
+  {
+    "name": "Radio Oxígeno",
+    "logo": "https://graph.facebook.com/RadioOxigenoFM/picture?width=200&height=200",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/5fab0687bcd6c2389ee9480c/live.m3u8"
+  },
+  {
+    "name": "Radio RPP Noticias",
+    "logo": "https://mds.rpp-noticias.io/static/img/favicons/apple-touch-icon-120x120.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/5fab3416b5f9ef165cfab6e9/icecast.audio"
+  },
+  {
+    "name": "Radio Huancayo",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://cloud9.ldwebstudios.net:7000/;"
+  },
+  {
+    "name": "RADIO LA MEGA 96.7 FM (PERU)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-pb13-audio.cdn.mdstrm.com/live-audio-aw/5fada56fe4e09508207a7951?"
+  },
+  {
+    "name": "PBO Radio",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://n06.radiojar.com/2fse67zuv8hvv?1669054401=&rj-tok=AAABhJtuNOUAIi7Le3h5PA-2VA&rj-ttl=5"
+  },
+  {
+    "name": "Radio Corazón (94.3 FM Lima)",
+    "logo": "https://eaudioplayer.radio-grpp.io/static/dist/img/favicons/apple-touch-icon.png?v=2016063020297",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/5fada514fc16c006bd63370f/icecast.audio"
+  },
+  {
+    "name": "Studio 92 (92.5 FM Lima)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/5fada553978fe1080e3ac5ea/icecast.audio"
+  },
+  {
+    "name": "RPP Mundial (Perú)",
+    "logo": "https://md1.rpp-noticias.io/360x360/cutter/2022/11/15/1668534393.jpg",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-cg11-audio.cdn.mdstrm.com/live-audio-aw/5faee885eb830d06cf22ed4a/playlist.m3u8?listeningSessionID=636caa560fe65225_1006885_YNhDxhXb__0000001B3Ny&downloadSessionID=0&aid=5faaeb72f92d7b07dfe10181&dnt=true&uid=4KOWgzZ9nfekeotUYauzmeKrOQfRCQma&sid=LhXvvJVKZUrLvqSvYiI4DFZ2YiVMf0Uw&pid=GhVrREycHyvqzg9XezY4IhgwwgiPzsgQ&ref=audioplayer.pe&es=us-b4-p-e-cg11-audio.cdn.mdstrm.com&ote=1669158810445&ot=-57RkzEDB4oSQczBsPKIMw&proto=https&pz=us&cP=128000&awCollectionId=5faaeb72f92d7b07dfe10181&aw_0_1st.playerId=audioplayer_web&liveId=5faee885eb830d06cf22ed4a&referer=https%3A%2F%2Faudioplayer.pe%2F&propertyName=audioplayer_web&propertyType=web-app&propertyVersion=v0.0.199"
+  },
+  {
+    "name": "Radio La Mega",
+    "logo": "https://eaudioplayer.radio-grpp.io/static/dist/img/favicons/apple-touch-icon.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/5fada56fe4e09508207a7951/icecast.audio"
+  },
+  {
+    "name": "Radio frecuencia 100 - Trujillo",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://oyotunstream.com:7066/;"
+  },
+  {
+    "name": "Radio Los Angeles - Chepen",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://94.23.159.187:9950/;"
+  },
+  {
+    "name": "Panamericana Retro Rock",
+    "logo": "https://static.wikia.nocookie.net/tvpedia-peru/images/2/2a/Radio_Panamericana_Retro_Rock.jpg/revision/latest?cb=20240315103233&path-prefix=es",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6598b728d982060896866b8a/icecast.audio"
+  },
+  {
+    "name": "Radio La Zona (90.5 FM, Lima)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/5fada54116646e098d97e6a5/icecast.audio"
+  },
+  {
+    "name": "La Salsa Maestra",
+    "logo": "https://i.imgur.com/rMKkm0b.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/c1skkw28pfeuv"
+  },
+  {
+    "name": "Radio Románticas Inolvidables (FMLima)",
+    "logo": "https://i.imgur.com/JG1kYZ7.png",
+    "group": "Peru",
+    "url": "https://stream-289.surfernetwork.com/6m1ba7yt3vduv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI2bTFiYTd5dDN2ZHV2IiwiaG9zdCI6InN0cmVhbS0yODkuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6IjJfWnJYd2hFVFlLTUpidEtMRUJJdnciLCJpYXQiOjE3OTI2NTYwMjUsImV4cCI6MTc5MjY1NjA4NX0.hTlBD2oZYD92YE3PcBMbLDcvaCnMvePZJDcGQIBBxbo"
+  },
+  {
+    "name": "Boleros Inolvidables (FMLima)",
+    "logo": "https://boleros.fmlima.com/img/apple-touch-icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/5t45zksv7mruv"
+  },
+  {
+    "name": "Radio la Poderosa 98.2 FM _ Lima _ Perú",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://stream.zeno.fm/8dppgdapxneuv"
+  },
+  {
+    "name": "Ovación 620 AM",
+    "logo": "https://radiosperu.net/sites/default/files/radio/logos/logo-radio-ovacion.png",
+    "group": "Peru",
+    "url": "https://5c3fb01839654.streamlock.net:1963/ipradioovacion1/liveovacion1radio/playlist.m3u8"
+  },
+  {
+    "name": "Baladitas",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://stream.zeno.fm/hf2gsfm1mp8uv?1649692370879"
+  },
+  {
+    "name": "Radio Chocolate Rock & Pop",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/g2w7ukzh64zuv"
+  },
+  {
+    "name": "Radio Felicidad 88.9",
+    "logo": "https://sportada.radio-grpp.io/felicidad/img/favicon_.ico?v=21072016786614",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/5fad731fcf097a068af3c8f7/icecast.audio"
+  },
+  {
+    "name": "Radio Clasica Rock&Pop",
+    "logo": "https://d1di2lzuh97fh2.cloudfront.net/files/1j/1j3/1j3767.ico?ph=d98415a4ea",
+    "group": "Peru",
+    "url": "https://sonicpanel.globalstream.pro/8042/stream"
+  },
+  {
+    "name": "La Noventera",
+    "logo": "https://static-media.streema.com/media/cache/8b/d3/8bd399b199aaed5951244fd124dab993.jpg",
+    "group": "Peru",
+    "url": "https://host.gometri.com/proxy/lanoventera/stream/"
+  },
+  {
+    "name": "Radio RPP Mundial",
+    "logo": "https://eaudioplayer.radio-grpp.io/static/dist/img/favicons/apple-touch-icon.png",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-cg11-audio.cdn.mdstrm.com/live-audio-aw/5faee885eb830d06cf22ed4a"
+  },
+  {
+    "name": "Radio Panamericana",
+    "logo": "https://static-media.streema.com/media/cache/88/74/8874c7e02e56f56b4d18607b234c95ba.jpg",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6598b62dded1380470f4e539/icecast.audio"
+  },
+  {
+    "name": "Radio 1160 Peru",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-pb13-audio.cdn.mdstrm.com/live-audio-aw/6598b6e1261d9e088a6de859?aid=658ddcc0b2c7835d48fee06d&pid=G3FnIvg2s2uxHg1lIbLUlWa3cFT5KPBg&sid=XAAefdCCMC9B9MvNg9TwqdstYTKnk3li&uid=Nkdb2uczAeFQEIGw1fojci2BEYfd4Tye&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&ote=1711464716330&ot=YgiDR9HDtOJKN3UCFo0-xg&proto=https&pz=us&cP=128000&awCollectionId=658ddcc0b2c7835d48fee06d&liveId=6598b6e1261d9e088a6de859&listenerId=Nkdb2uczAeFQEIGw1fojci2BEYfd4Tye"
+  },
+  {
+    "name": "Radio Maria Peru (OAX-4M, 580 kHz AM / OBT-4Z 97.7 MHz FM, Lima)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://dreamsiteradiocp4.com:8020/"
+  },
+  {
+    "name": "Radio del Amor",
+    "logo": "https://fmlima.com/radio-del-amor/img/apple-touch-icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/z7re4u64gd0uv"
+  },
+  {
+    "name": "Rock&Pop",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://stream.zeno.fm/0k6va3rg8rhvv"
+  },
+  {
+    "name": "StereoLima",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://panel.innovatestream.pe/8042/stream"
+  },
+  {
+    "name": "Radio Salsa Peru",
+    "logo": "https://static.mytuner.mobi/media/tvos_radios/594/radio-salsa-peru.de606443.jpg",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/f19941g3teruv"
+  },
+  {
+    "name": "Filarmonía (OCR-4V, 102.7 MHz FM, Lima) (IRTP)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://c22.radioboss.fm:8100/stream"
+  },
+  {
+    "name": "Hisparockas",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/nhu7v3guz08uv"
+  },
+  {
+    "name": "Radio Cumbia Mix",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6598b6ab95a235085823b24f/icecast.audio"
+  },
+  {
+    "name": "Radio JR (88.7, Arequipa)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://tupanel.info:2000/stream/radiojr/stream"
+  },
+  {
+    "name": "Mambo INN Radio",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://radio.perustream.com:7000/stream"
+  },
+  {
+    "name": "Radio Mágica 88.3 FM",
+    "logo": "https://mmo.aiircdn.com/766/64637f9984614.png",
+    "group": "Peru",
+    "url": "https://pe-p1-p-e-xm2-audio.cdn.mdstrm.com/live-audio-aw/6839e28eb3fdc597ac2e2e43?aid=68386a6e44ba64f6064b25c9&amp;pid=feTbRIuYIYCrMwO4fNUTwX6cqyUl3MUo&amp;sid=JkMZvIkbbH8f017OQm8BN32kAZ8TPYUI&amp;uid=HGunCsyBd0aMB34Mc7RhEkRXBlaSib3u&amp;es=pe-p1-p-e-xm2-audio.cdn.mdstrm.com&amp;ote=1767062598351&amp;ot=f8MpWy_qc1rzl0h33cbq6g&amp;proto=https&amp;pz=us&amp;cP=128000&amp;awCollectionId=68386a6e44ba64f6064b25c9&amp;liveId=6839e28eb3fdc597ac2e2e43&amp;listenerId=HGunCsyBd0aMB34Mc7RhEkRXBlaSib3u"
+  },
+  {
+    "name": "Radio Loreto",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://sp.oyotunstream.com/8006/stream"
+  },
+  {
+    "name": "Tropical-Tarapoto",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://shoutcast.tmcreativos.com/proxy/radiotropical?mp=/stream"
+  },
+  {
+    "name": "Radio Latidos 94.7 FM (Huaral)",
+    "logo": "https://www.radiolatidos.com/favicon.ico",
+    "group": "Peru",
+    "url": "https://radio.pjcks.com/9944/stream"
+  },
+  {
+    "name": "Generacion Kpop",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://stream9.mexiserver.com:8242/stream"
+  },
+  {
+    "name": "Rock and Pop Classics",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/kusrlthtbhltv"
+  },
+  {
+    "name": "Z Rock & Pop",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://radioz.egostreaming.pe/radio/3e4f6a1b2c3d4e567890abcd/"
+  },
+  {
+    "name": "Mega St☆r Peru",
+    "logo": "https://i.ytimg.com/vi/s4rgiw1yd84/hqdefault.jpg",
+    "group": "Peru",
+    "url": "http://stream.zeno.fm/m0gb9v7aqs8uv"
+  },
+  {
+    "name": "Radio La Voz del Nor Oriente - Utcubamba",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://sp.onliveperu.com:7038/;"
+  },
+  {
+    "name": "Panamericana Salsa Power",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6598b751261d9e088a6deadd/icecast.audio"
+  },
+  {
+    "name": "Radio La Cheverísima - Utcubamba",
+    "logo": "https://www.planetaradios.com/content/radios_fm/pr_126.png",
+    "group": "Peru",
+    "url": "https://sp.onliveperu.com/8114/stream/;"
+  },
+  {
+    "name": "Peru folk radio",
+    "logo": "https://perufolkradio.com/wp-content/uploads/2020/06/cropped-pfr512-180x180.png",
+    "group": "Peru",
+    "url": "https://raymistream.net/listen/perufolkradio/live"
+  },
+  {
+    "name": "FMLima",
+    "logo": "https://i.imgur.com/Af6XsRO.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/qotg58sxvehvv"
+  },
+  {
+    "name": "La Ñ (FMLima)",
+    "logo": "https://fmlima.com/radio-la-ene/images/apple-touch-icon.png",
+    "group": "Peru",
+    "url": "https://stream-281.surfernetwork.com/tk4wmqvnnnruv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJ0azR3bXF2bm5ucnV2IiwiaG9zdCI6InN0cmVhbS0yODEuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6ImZhSmJtem5DUjRPeGR2U1RUT1pGSFEiLCJpYXQiOjE3OTI2ODEwODMsImV4cCI6MTc5MjY4MTE0M30.yGM52_hmweuU5vv5TxQoE9UtfDVTyuWOWuaq1gVVWfM"
+  },
+  {
+    "name": "Radio Andina Tarata",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://sp.oyotunstream.com:8064/"
+  },
+  {
+    "name": "Nuevaolera",
+    "logo": "https://static-media.streema.com/media/cache/64/58/6458c2a23d87f451ea14bfca81e8a69a.jpg",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/4q99spjike0uv"
+  },
+  {
+    "name": "RPP Mundial",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-cg11-audio.cdn.mdstrm.com/live-audio-aw/5faee885eb830d06cf22ed4a/playlist.m3u8?listeningSessionID=636caa560fe65225_1005617_y9ORJb3Z__0000001ATBc&downloadSessionID=0&aid=5faaeb72f92d7b07dfe10181&dnt=true&uid=R0YDAgaCoCna5VhlmeSkEilXCeaz9BmW&sid=1OoLSrd1pEQN1qdcGRZwIs6kaDEDCse4&pid=LbnY5aQEpPclOhLeiCC5KkywxPJ6fKyG&ref=audioplayer.pe&es=us-b4-p-e-cg11-audio.cdn.mdstrm.com&ote=1669157542833&ot=WNEzttzLwoMwo5R84PAaRA&proto=https&pz=us&cP=128000&awCollectionId=5faaeb72f92d7b07dfe10181&aw_0_1st.playerId=audioplayer_web&liveId=5faee885eb830d06cf22ed4a&referer=https%3A%2F%2Faudioplayer.pe%2F&propertyName=audioplayer_web&propertyType=web-app&propertyVersion=v0.0.199"
+  },
+  {
+    "name": "Levelhits",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://radio.pjcks.com/7234/stream"
+  },
+  {
+    "name": "Radio Exitosa",
+    "logo": "https://statics.exitosanoticias.pe/exitosa/img/global/favicon.png",
+    "group": "Peru",
+    "url": "https://neptuno-2-audio.mediaserver.digital/79525baf-b0f5-4013-a8bd-3c5c293c6561"
+  },
+  {
+    "name": "RPP Mundial (Check 25/11/2022)",
+    "logo": "https://md1.rpp-noticias.io/360x360/cutter/2022/11/15/1668534393.jpg",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-qg12-audio.cdn.mdstrm.com/live-audio-aw/5faee885eb830d06cf22ed4a"
+  },
+  {
+    "name": "Radio Baladitas",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/hf2gsfm1mp8uv"
+  },
+  {
+    "name": "Panamericana Latino Refrescante",
+    "logo": "https://static.wikia.nocookie.net/tvpedia-peru/images/a/a7/Radio_Panamericana_Latino_Refrescante.jpg/revision/latest?cb=20240315142902&path-prefix=es",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6598b76c6c07d80644b7321f/icecast.audio"
+  },
+  {
+    "name": "Radio Synthpop",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://radio.blueditor.com/8250/stream;"
+  },
+  {
+    "name": "Radio Estacion Techno",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://stream.zeno.fm/t3sqkau72rhvv"
+  },
+  {
+    "name": "Onda Popular",
+    "logo": "https://radioondapopular.pe/wp-content/themes/thonda8/favicon.ico",
+    "group": "Peru",
+    "url": "https://dattavolt.com/8278/stream?1634322652441"
+  },
+  {
+    "name": "Radio Nova peru",
+    "logo": "https://i0.wp.com/radionova.pe/wp-content/uploads/2022/08/cropped-LOGO-4-2048x1365-11.png?fit=500%2C226&ssl=1",
+    "group": "Peru",
+    "url": "https://panel.innovatestream.pe:10990/undefined"
+  },
+  {
+    "name": "Radio Stereo TV",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://sp.onliveperu.com/8098/stream"
+  },
+  {
+    "name": "Radio Fantasía Iquitos 88.3",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://sp.oyotunstream.com:10943/stream?icy=http"
+  },
+  {
+    "name": "Moderna Radio Papá",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://radio.transmite.pe/8020/stream/;type=mp3"
+  },
+  {
+    "name": "RadioMix AQP Rock-Pop en Español (Dj Ethamx)",
+    "logo": "https://i.imgur.com/LRqAn5L.png",
+    "group": "Peru",
+    "url": "https://stream-179.surfernetwork.com/mwxnk1y5btvvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJtd3huazF5NWJ0dnZ2IiwiaG9zdCI6InN0cmVhbS0xNzkuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6IjREZDF4NFlhUkp5alMzMWs1ZHB5ZWciLCJpYXQiOjE3OTI2NzE1ODQsImV4cCI6MTc5MjY3MTY0NH0.yVEGsbt6Ei-dHcixXglJPvFnPFjfgSLOZ9B000aSt1g"
+  },
+  {
+    "name": "MI Radio (Percy Altamirano & Dj Ethamx)",
+    "logo": "https://i.imgur.com/CWXS1ua.png",
+    "group": "Peru",
+    "url": "https://stream-170.zeno.fm/g9afqk829ibtv"
+  },
+  {
+    "name": "Onda Cero Te Activa",
+    "logo": "https://i1.sndcdn.com/avatars-000035616174-q7tb9i-t240x240.jpg",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6598b65ab398c90871aff8cc/icecast.audio"
+  },
+  {
+    "name": "Melodia Arequipa",
+    "logo": "https://static-media.streema.com/media/cache/aa/5b/aa5be888d41f0aa82ba13804d1ad1ab3.jpg",
+    "group": "Peru",
+    "url": "http://stream.radiomelodia.com.pe:8000/radio.mp3"
+  },
+  {
+    "name": "Red Radio Integridad (RRI)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://dattavolt.com/8164/stream"
+  },
+  {
+    "name": "Filarmonía (OCR-4V, 102.7 MHz FM, Lima) (IRTP)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://c22.radioboss.fm:18100/live"
+  },
+  {
+    "name": "Radio Diamante",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/8s6b3v091k8uv"
+  },
+  {
+    "name": "Radio metropolitana Arequipa",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://maximacenterdata.com/8120/stream"
+  },
+  {
+    "name": "Radio Karicia",
+    "logo": "https://img.sedoparking.com/templates/logos/sedo_logo.png",
+    "group": "Peru",
+    "url": "https://shoutcast.tmcreativos.com/proxy/radiokar?mp=/stream"
+  },
+  {
+    "name": "Radio Fiesta 98",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://s9.voscast.com:8496/;"
+  },
+  {
+    "name": "Ke Brava",
+    "logo": "https://kebrava.blogspot.com/",
+    "group": "Peru",
+    "url": "https://stream.zenolive.com/59947b1wfuquv"
+  },
+  {
+    "name": "Radio JHC 107.7 FM",
+    "logo": "https://radiojhc.com/favicon.ico",
+    "group": "Peru",
+    "url": "https://sp.oyotunstream.com:10979/;"
+  },
+  {
+    "name": "Radio Funky Hits",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream-163.zeno.fm/57h4vyd5pf9uv"
+  },
+  {
+    "name": "RADIO HUANCAYO",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://cloud9.ldwebstudios.net:7000/stream"
+  },
+  {
+    "name": "Radio Girasol",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://miradioperu.com/8008/stream"
+  },
+  {
+    "name": "Radio Comas 101.7",
+    "logo": "https://cdn.instant.audio/images/logos/radios-com-pe/comas.png",
+    "group": "Peru",
+    "url": "https://tupanel.info:7390/"
+  },
+  {
+    "name": "La Kalle 96.1 Lima",
+    "logo": "https://cdn.instant.audio/images/logos/radios-com-pe/kalle.png",
+    "group": "Peru",
+    "url": "https://lakalle.egostreaming.pe/radio/a7b9c3e4567f8d0123456789/"
+  },
+  {
+    "name": "Radio Estrella Trujillo (102.7 Trujillo)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://radio.datahost.pe/9660/stream"
+  },
+  {
+    "name": "Karibeña",
+    "logo": "https://statics.lakaribena.com.pe/rk/img/global/favicon.svg",
+    "group": "Peru",
+    "url": "https://karibena.egostreaming.pe/radio/6898b6e52d9e088a6de159/"
+  },
+  {
+    "name": "Radio Nova",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://panel.innovatestream.pe:10989/stream"
+  },
+  {
+    "name": "radio Disney Perú",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/DISNEY_PER_LMAAC.m3u8"
+  },
+  {
+    "name": "Radio La Unika",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://cloud9.ldwebstudios.net:7011/;"
+  },
+  {
+    "name": "Radio Ondas del Huallaga",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://cloud9.ldwebstudios.net:7005/;"
+  },
+  {
+    "name": "RCS. Lima Stereo",
+    "logo": "https://i.ytimg.com/vi/s4rgiw1yd84/hqdefault.jpg",
+    "group": "Peru",
+    "url": "http://stream.zeno.fm/scy8h669dchvv"
+  },
+  {
+    "name": "Radio Positiva Tacna",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://sp.oyotunstream.com:8034/"
+  },
+  {
+    "name": "Electro Radio Live",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream-142.zeno.fm/93kksqvkeg8uv?zs=N9EUqjz8RdOQAaV215SUFg"
+  },
+  {
+    "name": "Frecuencia 100 101.9",
+    "logo": "https://static-media.streema.com/media/cache/b1/a0/b1a00fb4b10b496411a62343660d97f4.jpg",
+    "group": "Peru",
+    "url": "https://sp.oyotunstream.com/7066/;"
+  },
+  {
+    "name": "Antena Sur 90.3 FM",
+    "logo": "https://cdn-profiles.tunein.com/s50000/images/logod.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/tu63bf6g31zuv"
+  },
+  {
+    "name": "Radio Retro",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream2.eistreaming.com/7068/stream"
+  },
+  {
+    "name": "Radio Armonía",
+    "logo": "https://radioarmoniadigital.com/wp-content/uploads/2024/02/512-150x150.png",
+    "group": "Peru",
+    "url": "https://radio.sistemasandinos.org:10978/;"
+  },
+  {
+    "name": "Radio Megamix Lima",
+    "logo": "https://static.mytuner.mobi/media/tvos_radios/235/la-mega-967-fm.a5807baf.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/5fada56fe4e09508207a7951/live.m3u8"
+  },
+  {
+    "name": "Mundo Beatles Radio (MP3)",
+    "logo": "https://i.ibb.co/MVK2Q8w/280961211-105770918808116-8706301000710763225-n.png",
+    "group": "Peru",
+    "url": "http://stream.zeno.fm/y79be89qxrhvv"
+  },
+  {
+    "name": "Peruana Radio",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://cloudstream2036.conectarhosting.com/8352/stream"
+  },
+  {
+    "name": "Radio La Inolvidable",
+    "logo": "https://www.oigo.com/lainolvidable/radioenvivo/",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-cg11-audio.cdn.mdstrm.com/live-audio-aw/6839e24cf4eacd81ada4e6b4/playlist.m3u8?listeningSessionID=6941574b117acc42_9248139_F598Qfgy_dXMtYjQtcC1lLWNnMTEtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000006JdQ0&downloadSessionID=0&aid=68386a6e44ba64f6064b25c9&property=aiir&pid=vCkzQt26xqyiEWEr9pFao3SUO1wP9Bnd&sid=0RirczdGkUi63O3paJYxUpGaICJcKwQT&uid=TXhvN1xWKOWgtYUFU85Lp8tMnho0BSiB&es=us-b4-p-e-cg11-audio.cdn.mdstrm.com&ote=1775224405820&ot=R750hnwZDEoPTrF6aUN4bA&proto=https&pz=us&cP=128000&awCollectionId=68386a6e44ba64f6064b25c9&aw_0_1st.playerId=aiir&liveId=6839e24cf4eacd81ada4e6b4&referer=https%3A%2F%2Fwww.oigo.com%2F&propertyName=aiir&propertyType=rss-app&listenerId=TXhvN1xWKOWgtYUFU85Lp8tMnho0BSiB"
+  },
+  {
+    "name": "Viva FM Smart",
+    "logo": "https://play-lh.googleusercontent.com/Jqd4TU6MWM7c1NDHjqjJzlW7nr3zeXUtSnNRE4Fkfzz2Bbq1QuXcwvJefxuBqKfc61zU",
+    "group": "Peru",
+    "url": "https://tupanel.info:8780/stream"
+  },
+  {
+    "name": "Radio Cumbre",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/t8b5cmybtd0uv"
+  },
+  {
+    "name": "Radio La Zona Urbana",
+    "logo": "https://cdn.instant.audio/images/logos/radios-com-pe/la-zona.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/5fada54116646e098d97e6a5/live.m3u8"
+  },
+  {
+    "name": "Radio Amo la Música",
+    "logo": "https://www.wix.com/favicon.ico",
+    "group": "Peru",
+    "url": "http://stream-179.surfernetwork.com/aqmct15qmchvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJhcW1jdDE1cW1jaHZ2IiwiaG9zdCI6InN0cmVhbS0xNzkuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6IldueHZlcFEzU2RpZzdFQkZIU2JFd3ciLCJpYXQiOjE3OTI3MTYyNjgsImV4cCI6MTc5MjcxNjMyOH0.FiFlRwhE1YU4CjNJWCirthljQvAFvr0hEPCIFrAn9VY"
+  },
+  {
+    "name": "Estacion radio cumbia",
+    "logo": "https://static2.mytuner.mobi/media/tvos_radios/341/radio-estacion-cumbia.224cf2e0.png",
+    "group": "Peru",
+    "url": "https://stream-155.zeno.fm/q66qxthr0uhvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJxNjZxeHRocjB1aHZ2IiwiaG9zdCI6InN0cmVhbS0xNTUuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6IlAxQ2otQXRPUXZ1NE5QTHo4MGs4VGciLCJpYXQiOjE3Mzg3ODUyMTEsImV4cCI6MTczODc4NTI3MX0.OByDpXd4iTYTysGAIQJO63P7ugNbv8OAAXbN8WjhZcY"
+  },
+  {
+    "name": "Studio Mix - Progreso, Amazonas en Vivo",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zenolive.com/de2yzp59mg0uv"
+  },
+  {
+    "name": "Radio A 94.9",
+    "logo": "https://static2.mytuner.mobi/media/tvos_radios/065/radio-a-949-fm.c1838600.png",
+    "group": "Peru",
+    "url": "https://stream-288.surfernetwork.com/qxsaiqu7pn4tv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJxeHNhaXF1N3BuNHR2IiwiaG9zdCI6InN0cmVhbS0yODguc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6ImhZdW15RGpRUXFxUnF5TjV6VHNUa2ciLCJpYXQiOjE3OTI2NjQwMjQsImV4cCI6MTc5MjY2NDA4NH0.gX18y7g6R4fBhqPIDUuavP72s-xSiF2C8gMuyNPFC7s"
+  },
+  {
+    "name": "Radio Stereo 99 - Bagua Grande",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVRfygMjnyEyIWRB0IRMcXCnYl6XB5J4RvzeZMA67Aop7bzXMq_zlON88JR9yHdy6KtJ4&usqp=CAU",
+    "group": "Peru",
+    "url": "https://sechin.grupocentroserver.com/radio/8300/radio.mp3"
+  },
+  {
+    "name": "Radio Yaraví",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://tupanel.info/stream/radioyaravi/stream"
+  },
+  {
+    "name": "Fama Sur (Tarata)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://sp.oyotunstream.com/9326/stream"
+  },
+  {
+    "name": "Radio Studio 97",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://sechin.grupocentroserver.com/radio/8140/radio.mp3"
+  },
+  {
+    "name": "JVM la Estación",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://jvmlaestacion.stream.laut.fm/jvmlaestacion?t302=2026-10-22_07-32-00&uuid=8fbf8c0d-5fa9-0170-e041-b65354f22cef"
+  },
+  {
+    "name": "Techno Radio",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/wucx5xcgqeruv"
+  },
+  {
+    "name": "Radio Stereo G La Grande - Rodriguez de Mendoza",
+    "logo": "https://play-lh.googleusercontent.com/hBaqItD1qGf6eAHb53-F8X3ySKs5n0pvMj0-wlFOk6cbk3y31UGWBAdGJZn_vBB0xs4",
+    "group": "Peru",
+    "url": "https://dattavolt.com/8138/stream"
+  },
+  {
+    "name": "Radio Nacional del Perú",
+    "logo": "https://www.radionacional.gob.pe/sites/all/themes/stability/stability_sub/favicon.ico",
+    "group": "Peru",
+    "url": "https://cdnhd.iblups.com/hls/0773874174fd4eba8bb9eff741d190dc.m3u8"
+  },
+  {
+    "name": "Radio Xtrema - Chachapoyas",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/ktk1db7xywzuv"
+  },
+  {
+    "name": "La unica Tropical",
+    "logo": "https://cdn.instant.audio/images/logos/radios-com-pe/la-unica-tropical.png",
+    "group": "Peru",
+    "url": "https://stream-289.surfernetwork.com/see4wpyr9bhvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJzZWU0d3B5cjliaHZ2IiwiaG9zdCI6InN0cmVhbS0yODkuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6InhKUGc5QjlZU3pDSTVEU2FMT21YelEiLCJpYXQiOjE3OTI2NTE0MDEsImV4cCI6MTc5MjY1MTQ2MX0.lZKHJ6RlQtYe3g8EpxUN4OnLn8R8WWJSjTorGWI2DVo"
+  },
+  {
+    "name": "Vinilo ¡Tu radio retro! 70s, 80s, 90s, 2000",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://panel.innovatestream.pe:10924/stream"
+  },
+  {
+    "name": "RAM Cusco",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://ramcusco.stream.laut.fm/ramcusco?t302=2026-10-21_23-39-29&uuid=c2db6c17-8d0a-be6f-d8d6-3c00600b3c2d"
+  },
+  {
+    "name": "RADIO INTIRAYMI DEL CUSCO 830 AM",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://streamhotsperu.purosurfm.com:8150/intiraymi"
+  },
+  {
+    "name": "Radio Alegria - La Rompe",
+    "logo": "https://www.alegriaradio.com/images/webcard.png",
+    "group": "Peru",
+    "url": "https://radio.sistemasandinos.org:10974/;stream"
+  },
+  {
+    "name": "Radio Milenium - Bagua Grande",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://sp.onliveperu.com/8102/stream"
+  },
+  {
+    "name": "RadioMix AQP (Dj Ethamx)",
+    "logo": "https://i.imgur.com/2EGfhhh.png",
+    "group": "Peru",
+    "url": "https://stream-174.zeno.fm/qa5aurigvoivv"
+  },
+  {
+    "name": "La Nube 91.9",
+    "logo": "https://cdn.onlineradiobox.com/img/l/8/83458.v12.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6598b70f86344b02b58ce836/icecast.audio"
+  },
+  {
+    "name": "Radio 1550, La Radio Joven. Huancayo. 88.9 FM.",
+    "logo": "https://radio1550.com/wp-content/uploads/2025/01/cropped-cropped-PWA-512X512-192x192.png",
+    "group": "Peru",
+    "url": "https://streaming.virtugo.digital:8002/stream"
+  },
+  {
+    "name": "Andina Radio",
+    "logo": "https://andinaradio.net/wp-content/uploads/2023/05/cropped-andina-logo-chico-180x180.png",
+    "group": "Peru",
+    "url": "http://panel.innovatestream.pe:7058/;"
+  },
+  {
+    "name": "JVM la Estación (Cusco)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://jvmlaestacion.stream.laut.fm/jvmlaestacion?t302=2026-10-22_23-06-33&uuid=3c8b03c7-4929-9eca-0d82-2935cd06628e"
+  },
+  {
+    "name": "La unica Tropical",
+    "logo": "https://cdn.instant.audio/images/logos/radios-com-pe/la-unica-tropical.png",
+    "group": "Peru",
+    "url": "https://stream-289.surfernetwork.com/see4wpyr9bhvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJzZWU0d3B5cjliaHZ2IiwiaG9zdCI6InN0cmVhbS0yODkuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6InJnODQ0Uk05UjBxaE1xcWMyRHE3VkEiLCJpYXQiOjE3OTI2NzU5NDQsImV4cCI6MTc5MjY3NjAwNH0.Q7bdXo2P5v-PpjwuhTt_ts-0mCsCjL0Si3eEDkJh58A"
+  },
+  {
+    "name": "Sol Frecuencia Primera Radio",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://cast6.asurahosting.com/proxy/solfrecu/stream"
+  },
+  {
+    "name": "Conexion Kpop Girls groups",
+    "logo": "https://conexionkpop.com/conexiongirls.png",
+    "group": "Peru",
+    "url": "https://stream.laut.fm/conexiongirlsgroups"
+  },
+  {
+    "name": "Filarmonía",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://c22.radioboss.fm:8100/stream"
+  },
+  {
+    "name": "Radio Sol De Los Andes",
+    "logo": "https://radiosoldelosandes.com.pe/wp-content/uploads/2025/03/ele10-min.png",
+    "group": "Peru",
+    "url": "https://cloudstream2036.conectarhosting.com/8036/stream"
+  },
+  {
+    "name": "Radio Urbana (Caraz - Ancash Peru)",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://144.76.202.93:10905/"
+  },
+  {
+    "name": "Radio Melodia FM",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.radiomelodia.com.pe:8000/radio.mp3"
+  },
+  {
+    "name": "Radio Armonía Cristiana 94.9 FM (El Sonido Celestial)",
+    "logo": "https://armoniacristiana.com/wp-content/uploads/2021/02/Armonia-Cristiana-1-1024x395.jpg",
+    "group": "Peru",
+    "url": "http://eu6.fastcast4u.com:5264/;"
+  },
+  {
+    "name": "Superstereo 105.5 fm",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "http://51.89.173.53:8031/"
+  },
+  {
+    "name": "RADIO CORAL 97.5 FM",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://maximacenterdata.com/8052/stream"
+  },
+  {
+    "name": "RADIO TRINIDAD 1070 AM",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://maximacenterdata.com/8056/stream"
+  },
+  {
+    "name": "Radio Ritmo Romántica",
+    "logo": "https://static.mytuner.mobi/media/radios-150px/567/radio-ritmo-romantica.e8e292c5.png",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-qg12-audio.cdn.mdstrm.com/live-audio-aw/6839e2376607bdf6b2fcde27?aid=68386a6e44ba64f6064b25c9&pid=YQeaeSlag6v2H3vMjcaXlG6JY5aPlYRL&sid=vpseitxdPyRFvFeuL2tdzKVAaDfHpwnl&uid=G1y8SsWzwRbxxrlV6zfVsIuXp0yaVbCM&es=us-b4-p-e-qg12-audio.cdn.mdstrm.com&ote=1786742603697&ot=1qSp-a_aaCMF2DG_fcOxUQ&proto=https&pz=us&cP=128000&awCollectionId=68386a6e44ba64f6064b25c9&liveId=6839e2376607bdf6b2fcde27&referer=https%3A%2F%2Fwww.radiosdelperu.com.pe%2F&listenerId=G1y8SsWzwRbxxrlV6zfVsIuXp0yaVbCM"
+  },
+  {
+    "name": "MGR Radio (Mara Gamero & Dj Ethamx)",
+    "logo": "https://i.imgur.com/0XpvW5w.png",
+    "group": "Peru",
+    "url": "https://stream-154.zeno.fm/fdhacwakavkuv"
+  },
+  {
+    "name": "Nueva Q",
+    "logo": "https://mmo.aiircdn.com/766/65031e32c1e74.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6839e1f153fcf56d988d5943/live.m3u8?property=aiir"
+  },
+  {
+    "name": "Carolina FM",
+    "logo": "https://carolinafm.pe/wp-content/uploads/2021/08/logo_Carolina-FM.png",
+    "group": "Peru",
+    "url": "https://radio.livestreamingmundial.com:8016/stream"
+  },
+  {
+    "name": "Conexion kpop",
+    "logo": "https://conexionkpop.com/conexionkpop.png",
+    "group": "Peru",
+    "url": "https://stream.laut.fm/conexionkpop"
+  },
+  {
+    "name": "Radio Caramelo",
+    "logo": "https://radiocaramelo.com.pe/wp-content/uploads/2022/04/BANNER-SLIDER-WEB.gif",
+    "group": "Peru",
+    "url": "https://panelautodj.innovatestream.pe:10857/stream"
+  },
+  {
+    "name": "Radio Rumbo Huancayo",
+    "logo": "https://cdn.instant.audio/images/logos/radios-com-pe/rumbo.png",
+    "group": "Peru",
+    "url": "https://mediastreamm.com/8008/stream"
+  },
+  {
+    "name": "Rpp noticias",
+    "logo": "https://i.postimg.cc/X7j5LPdS/unnamed-(1).png",
+    "group": "Peru",
+    "url": "https://pe-p4-p-e-cx1-audio.cdn.mdstrm.com/live-audio-aw/5fab3416b5f9ef165cfab6e9?aid=5faaeb72f92d7b07dfe10181&pid=kTzbKhAGHjwGE45Q6McH77cd7sccyZGW&sid=lknbMeKDGWtCwvZhAUWo2CAval8z3sVT&uid=VG4ekkUCt1wKpoa9ctTjUmU7pai9mLIC&es=pe-p4-p-e-cx1-audio.cdn.mdstrm.com&ote=1779578605129&ot=bbhJLI3z5USQBYRZIY1uUw&proto=https&pz=us&cP=128000&awCollectionId=5faaeb72f92d7b07dfe10181&liveId=5fab3416b5f9ef165cfab6e9&referer=https://emisoras.com.pe/&listenerId=VG4ekkUCt1wKpoa9ctTjUmU7pai9mLIC"
+  },
+  {
+    "name": "Radio Perú Andino",
+    "logo": "https://i.postimg.cc/zfLJVqqw/logo.png",
+    "group": "Peru",
+    "url": "https://stream-175.zeno.fm/sv5a3s8waxtuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJzdjVhM3M4d2F4dHV2IiwiaG9zdCI6InN0cmVhbS0xNzUuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6IkVKSEZqaVFoUUxLdmNXNVJwel94WkEiLCJpYXQiOjE3Nzk2MDIwMzcsImV4cCI6MTc3OTYwMjA5N30.ZoeD-FPRM0sxxpAfj2yfPJvTVHmf8SXrdESE_EcPdIg"
+  },
+  {
+    "name": "Radio Shack Music",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://c30.radioboss.fm:18415/stream"
+  },
+  {
+    "name": "Zona 5 93.3",
+    "logo": "https://estacionesfm.com/imgfm/imgfm/zona5_x1xx1.png",
+    "group": "Peru",
+    "url": "https://panel.innovatestream.pe:10975/stream"
+  },
+  {
+    "name": "CJ rad",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/xvnzmkxzfrhtv"
+  },
+  {
+    "name": "El Sembrador Radio 590 AM Y 100.1 FM",
+    "logo": "https://lirp.cdn-website.com/441cb63a/dms3rep/multi/opt/Logo-El-Sembrador--2023-03-1920w.png",
+    "group": "Peru",
+    "url": "https://panel.streamenviron.com:8158/stream.mp3"
+  },
+  {
+    "name": "Radio LaTuya",
+    "logo": "https://zeno.fm/player/radio-la-tuya-95-3fm-tocamos-de-todo%22%20width=%22575%22%20height=%22250%22%20frameborder=%220%22%20scrolling=%22no%22%3E%3C/iframe%3E%3Ca%20href=%22https://zeno.fm/%22%20target=%22_blank%22%20style=%22display:%20block;%20font-size:%200.9em;%20line-height:%2010px;%22%3EA%20Zeno.FM%20Station%3C/a%3E",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/y6uubjcdoopuv"
+  },
+  {
+    "name": "Radio Super Pucallpa",
+    "logo": "https://static-media.streema.com/media/cache/73/b2/73b2e776d7ead5c171adc9778120a0e2.jpg",
+    "group": "Peru",
+    "url": "https://sechin.grupocentroserver.com/listen/mi_super_radio/radio.mp3"
+  },
+  {
+    "name": "Radio Girasol Piura",
+    "logo": "https://cdn.instant.audio/images/logos/radios-com-pe/girasol-piura.png",
+    "group": "Peru",
+    "url": "https://miradioperu.com:7009/"
+  },
+  {
+    "name": "RADIO SINPATRONES (AREQUIPA)",
+    "logo": "https://radiosinpatrones.com/wp-content/uploads/2024/11/cropped-logo-192x192.png",
+    "group": "Peru",
+    "url": "https://panelautodj.innovatestream.pe:10685/"
+  },
+  {
+    "name": "Radio Recuerdos",
+    "logo": "https://i.postimg.cc/rs9cTYcn/images-(1).png",
+    "group": "Peru",
+    "url": "https://stream-286.zeno.fm/643hhcgv968uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI2NDNoaGNndjk2OHV2IiwiaG9zdCI6InN0cmVhbS0yODYuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6IkVfOGZsWFBOUzJXTkZSWEM5UTdDREEiLCJpYXQiOjE3Nzk2NzA1NDgsImV4cCI6MTc3OTY3MDYwOH0.tTeYSTx_tZP9C98Txk31C6NJg1X4Ial5FK9GQoGkuYs"
+  },
+  {
+    "name": "Radiomar",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6839e261d2efddf5bfbc2d3d/live.m3u8"
+  },
+  {
+    "name": "Radio Nova Prime",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/dredth2tsqtuv"
+  },
+  {
+    "name": "FRECUENCIA 1330 AM (parque azangaro miraflores) LUIS ANGEL ANCON PATIÑO",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://maximacenterdata.com/8124/stream"
+  },
+  {
+    "name": "Radio La Gloria Es De Dios",
+    "logo": "https://static2.mytuner.mobi/media/tvos_radios/037/la-gloria-de-dios-estereo.9476fd7d.jpg",
+    "group": "Peru",
+    "url": "https://radio101.mjwebexperts.com/8006/stream"
+  },
+  {
+    "name": "RADIO MAXIMA DEL PERU",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://maxradio.azuracast.com.es/listen/radio_maxima/AQP.mp3"
+  },
+  {
+    "name": "Ritmo Romantica",
+    "logo": "https://mmo.aiircdn.com/766/6a97035cd37a8910818.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6839e2376607bdf6b2fcde27/live.m3u8?property=aiir&_=548005"
+  },
+  {
+    "name": "Radio Pirata 97.7 tu radio retro",
+    "logo": "https://i.imgur.com/LYPXqYR.jpeg",
+    "group": "Peru",
+    "url": "https://panel.innovatestream.pe:10995/stream"
+  },
+  {
+    "name": "Faceit FM",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/c6ufpty9w1ctv"
+  },
+  {
+    "name": "la Noventera",
+    "logo": "https://i.imgur.com/P6UUU2a.png",
+    "group": "Peru",
+    "url": "https://streaming.gometri.com/stream/8043/stream"
+  },
+  {
+    "name": "Radio Planeta",
+    "logo": "https://static.mytuner.mobi/media/radios-150px/983/radio-planeta.cdb39ceb.png",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-jn18-audio.cdn.mdstrm.com/live-audio-aw/6839e274f40e6b9832e37633?aid=68386a6e44ba64f6064b25c9&pid=XCjk5jKHdZ70qhEDSmxLOrt4Wt4uFB3w&sid=vpseitxdPyRFvFeuL2tdzKVAaDfHpwnl&uid=G1y8SsWzwRbxxrlV6zfVsIuXp0yaVbCM&es=us-b4-p-e-jn18-audio.cdn.mdstrm.com&ote=1786742777112&ot=ZfUrOwFwCXCkowILFIRcSw&proto=https&pz=us&cP=128000&awCollectionId=68386a6e44ba64f6064b25c9&liveId=6839e274f40e6b9832e37633&referer=https%3A%2F%2Fwww.radiosdelperu.com.pe%2F&listenerId=G1y8SsWzwRbxxrlV6zfVsIuXp0yaVbCM"
+  },
+  {
+    "name": "Panamericana Retro",
+    "logo": "https://i.postimg.cc/Vkwm7DS9/1000456472-(1).png",
+    "group": "Peru",
+    "url": "https://pe-p1-p-e-xm11-audio.cdn.mdstrm.com/live-audio-aw/6598b728d982060896866b8a"
+  },
+  {
+    "name": "Radio Chalhuanca 97.7 fm",
+    "logo": "https://i.imgur.com/GHZWrl5.png",
+    "group": "Peru",
+    "url": "https://radio.perustream.com/8030/stream"
+  },
+  {
+    "name": "MAX RADIO STATION",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/m2wa8jwb9yivv"
+  },
+  {
+    "name": "MAX RADIO STATION",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream-153.zeno.fm/m2wa8jwb9yivv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJtMndhOGp3Yjl5aXZ2IiwiaG9zdCI6InN0cmVhbS0xNTMuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6InhTZU5ja1VsUkFxUTgzQ3RfU1FkekEiLCJpYXQiOjE3NDY2MjYxNTEsImV4cCI6MTc0NjYyNjIxMX0._kUdTuFrqMyQknDsG3WXmo1Ez88MucEuc2XHMfIyPwk"
+  },
+  {
+    "name": "Radio Imperial 2 am",
+    "logo": "https://i.postimg.cc/tTKz31rk/1000456267-(1).png",
+    "group": "Peru",
+    "url": "https://sonic.dattassd.com:8220//"
+  },
+  {
+    "name": "Radio Cusco Legal la voz del pueblo",
+    "logo": "https://i.imgur.com/qZe25ls.png",
+    "group": "Peru",
+    "url": "https://stream-144.zeno.fm/ryrhxgus0wzuv"
+  },
+  {
+    "name": "Radiomar",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6839e261d2efddf5bfbc2d3d/live.m3u8?property=aiir"
+  },
+  {
+    "name": "RPP+",
+    "logo": "https://rpp.pe/favicon.ico",
+    "group": "Peru",
+    "url": "https://pe-p4-p-e-cx1-audio.cdn.mdstrm.com/live-audio-aw/5faee448445c6107b3fee13f/playlist.m3u8?listeningSessionID=69f0808001cf2895_4181173_LOxDBfCQ_cGUtcDQtcC1lLWN4MS1hdWRpby5jZG4ubWRzdHJtLmNvbTo4MDAw_0000000I6al&downloadSessionID=0&aid=5faaeb72f92d7b07dfe10181&dnt=true&uid=XtRmM7BAs3XcxcxoMvzm2bLuF0AhZqOf&sid=oeKDIAFTGUom6Rdb4fYtg9WBGDutEkfM&pid=iSK9RYEIXoIzoAUGPwc7poSXB1mnd4OY&ref=rpp.pe&ext_pb=0&CMCD=cid%3D%225faee448445c6107b3fee13f%22%2Cmtp%3D13000%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22iSK9RYEIXoIzoAUGPwc7poSXB1mnd4OY%22&es=pe-p4-p-e-cx1-audio.cdn.mdstrm.com&ote=1781636788860&ot=KEgeLIFdM8e3HRdIBT_Rrw&proto=https&pz=us&cP=128000&awCollectionId=5faaeb72f92d7b07dfe10181&aw_0_1st.playerId=audioplayer_web&liveId=5faee448445c6107b3fee13f&referer=https%3A%2F%2Frpp.pe%2F&propertyName=audioplayer_web&propertyType=web-app&propertyVersion=v1.0.79&listenerId=XtRmM7BAs3XcxcxoMvzm2bLuF0AhZqOf"
+  },
+  {
+    "name": "Radio 200 Bicentenario",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/wgs6m5ewe48uv"
+  },
+  {
+    "name": "Fm Hits 80s",
+    "logo": "https://fmhits80s.net.pe/img/FMHits80s.jpg",
+    "group": "Peru",
+    "url": "https://cast.fmhits80s.net.pe/listen/fm_hits_80s/stream128"
+  },
+  {
+    "name": "Radio A la radio del amor",
+    "logo": "https://i.postimg.cc/021vqgc2/Radio-A-La-Radio-del-Amor-29.png",
+    "group": "Peru",
+    "url": "https://stream-288.surfernetwork.com/qxsaiqu7pn4tv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJxeHNhaXF1N3BuNHR2IiwiaG9zdCI6InN0cmVhbS0yODguc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6IkNKRHNWUHZkUjlHRUpKZnJZZXU3TmciLCJpYXQiOjE3OTI2NzEwNjcsImV4cCI6MTc5MjY3MTEyN30.ocqnfPlNyK7J8Hjl4AkqVypyDjAs7Q94bofq_VsT748"
+  },
+  {
+    "name": "Radio apurimeña la unica",
+    "logo": "https://i.imgur.com/eLLX2LF.png",
+    "group": "Peru",
+    "url": "https://radio.perustream.com/8014/stream"
+  },
+  {
+    "name": "radio los andes 99.5 fm",
+    "logo": "https://i.postimg.cc/kMtMVCmm/logo.jpg",
+    "group": "Peru",
+    "url": "https://sonic.dattassd.com:8190/stream"
+  },
+  {
+    "name": "Radio Salkantay",
+    "logo": "https://radiosalkantaycusco.com/",
+    "group": "Peru",
+    "url": "https://stream.radiosalkantaycusco.com/7662/stream"
+  },
+  {
+    "name": "Música Urbana Nacional",
+    "logo": "https://cdn.onlineradiobox.com/img/l/9/156739.v3.png",
+    "group": "Peru",
+    "url": "https://a11.asurahosting.com:8760/radio.mp3"
+  },
+  {
+    "name": "La Inolvidable",
+    "logo": "https://mmo.aiircdn.com/766/69c18f5b26674.png",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-zs14-audio.cdn.mdstrm.com/live-audio-aw/6839e24cf4eacd81ada4e6b4"
+  },
+  {
+    "name": "Radio inkafuego en vivo",
+    "logo": "https://www.facebook.com/share/1AJQ9u5VTK/",
+    "group": "Peru",
+    "url": "https://mediastreamm.com/8362/stream"
+  },
+  {
+    "name": "Radio Cielo online",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7nfq2k4jzFGSUiGcQIqqBrHKjHfyqJA9IDHOvWXCIZw&s",
+    "group": "Peru",
+    "url": "http://stream.zeno.fm/ernvqd641k8uv"
+  },
+  {
+    "name": "Radio Moda 97.3 FM",
+    "logo": "https://static-media.streema.com/media/cache/96/c3/96c30e7a59031307d30f29c426f20a37.png",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-zs14-audio.cdn.mdstrm.com/live-audio-aw/6839e1c82cc4c480fcd318dd"
+  },
+  {
+    "name": "Latina Live",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://radios.latinalive.net/listen/latina/live"
+  },
+  {
+    "name": "Radio Curahuasi 104.5 fm",
+    "logo": "https://i.postimg.cc/zBQvRw7M/images.png",
+    "group": "Peru",
+    "url": "https://radio.rtvstreaming.com/8028/stream"
+  },
+  {
+    "name": "Radio La tremenda",
+    "logo": "https://renewed-amaranth-wsrjzdvewp.edgeone.app/logo_latremenda.jpg",
+    "group": "Peru",
+    "url": "https://radio.latremenda.pe/X7K9F2M4P8Q1W3R5T6Y"
+  },
+  {
+    "name": "Radio Techno mix, 90's y más",
+    "logo": "https://i.postimg.cc/5tykMdh5/Gemini-Generated-Image-gyougpgyougpgyou.png",
+    "group": "Peru",
+    "url": "https://servistream.info:8386/stream"
+  },
+  {
+    "name": "Pop latino retro Radio online",
+    "logo": "https://i.postimg.cc/bNzz2M9t/unnamed.jpg",
+    "group": "Peru",
+    "url": "https://stream-287.surfernetwork.com/rbpepvx2dxhvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJyYnBlcHZ4MmR4aHZ2IiwiaG9zdCI6InN0cmVhbS0yODcuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6InEzVGZBdDRQUlltZTFORlI4M0tWV2ciLCJpYXQiOjE3ODU3MTA2NzgsImV4cCI6MTc4NTcxMDczOH0.sZFfGWcEQbxWlba-2MS-_2UeJ2JteGDWpVakDBOnvwk"
+  },
+  {
+    "name": "Kodama Station",
+    "logo": "https://kodamastation.com/koda/img/favicon.ico",
+    "group": "Peru",
+    "url": "https://cast.kodamastation.com:8000/Rd320.mp3"
+  },
+  {
+    "name": "Radio fiesta Mix",
+    "logo": "https://www.estacionesfm.com/imgfm/imgfm/radio-fiesta-mix.png",
+    "group": "Peru",
+    "url": "https://dattavolt.com:7128/stream"
+  },
+  {
+    "name": "Radio Onda Popular (Juliaca)",
+    "logo": "https://static.mytuner.mobi/media/tvos_radios/s2btna8x23rw.png",
+    "group": "Peru",
+    "url": "https://dattavolt.com/8278/stream"
+  },
+  {
+    "name": "Onda De Libertad Radio | Contenido de liberación",
+    "logo": "https://ondadelibertad.com/wp-content/uploads/2026/09/ODL_Radio_Logo.webp",
+    "group": "Peru",
+    "url": "https://radios.blumhost.es:8220/stream"
+  },
+  {
+    "name": "Bethel Radio",
+    "logo": "https://bethel-fm.s3.us-east-1.amazonaws.com/web-assets/player/ICON%20BETHEL%20RADIO.png",
+    "group": "Peru",
+    "url": "https://alfa.betheltv.tv/radiobethel/1/icecast.audio"
+  },
+  {
+    "name": "Radio Huanta 2000",
+    "logo": "https://radiohuanta2000.com/wp-content/uploads/2020/08/cropped-logoradio-scaled-2.jpg",
+    "group": "Peru",
+    "url": "http://servistream.info:9152/stream"
+  },
+  {
+    "name": "Radio Nacional del Perú",
+    "logo": "https://www.radionacional.gob.pe/sites/all/themes/stability/images/RADIO-NACIONAL.png",
+    "group": "Peru",
+    "url": "http://cdnhd.iblups.com/hls/0773874174fd4eba8bb9eff741d190dc.m3u8"
+  },
+  {
+    "name": "Santa Lucía 93.7 FM",
+    "logo": "https://www.sondondo.com/radio-santa-lucia-cajamarca.html",
+    "group": "Peru",
+    "url": "https://sp.dattavolt.com/8014/stream"
+  },
+  {
+    "name": "Full TECHNO",
+    "logo": "https://i.postimg.cc/m2GsqtzZ/1000484475.jpg",
+    "group": "Peru",
+    "url": "https://servistreampro.info:8320/"
+  },
+  {
+    "name": "Radio Perú Cochabamba",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3YbG97Qvk5_SdtTW4WPpGg6L9agxWFnS7LLVGQZIle3rrry-5Ga6Ws2NaQKEDLKf_RqdSnBcNw_SrZ2fxul7oCyk2ON1cA8TEE9JjK9WM0TxBtyHwsLRF-sp4MgEHgymib9yUHhO1muCne9foqBd5b6_lOgG-r3LU5LDGlyskEi-QJzzKCeXdDpjcU_w1/s320/1000047896.png",
+    "group": "Peru",
+    "url": "https://live.radioperu.pe/radioperu"
+  },
+  {
+    "name": "Radio MegaMix",
+    "logo": "https://f.radio-grpp.io/2026/06/24/414141_1881083.jpg?quality=80&width=1020",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-zs14-audio.cdn.mdstrm.com/live-audio-aw/5fada56fe4e09508207a7951"
+  },
+  {
+    "name": "Pachamama Radio",
+    "logo": "https://pachamamaradio.org/wp-content/uploads/2025/08/logo-pacha-seo.jpg",
+    "group": "Peru",
+    "url": "http://stream-179.surfernetwork.com/hd2g9vdveqzuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJoZDJnOXZkdmVxenV2IiwiaG9zdCI6InN0cmVhbS0xNzkuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiJubzU4eHV1eVRpNmo3ZmJlazdlSl9RIiwiaWF0IjoxNzkxMTQ1NDY3LCJleHAiOjE3OTExNDU1Mjd9.ZXJnN42bJpS-PTac7DLfoxcFHHdRm5cHLt3SI9Hgku4&_nc=1791145467572"
+  },
+  {
+    "name": "Radio Activa 93.7 FM Jaen",
+    "logo": "https://www.estacionesfm.com/imgfm/imgfm/comx9.jpg",
+    "group": "Peru",
+    "url": "https://sp.onliveperu.com/8108/stream"
+  },
+  {
+    "name": "Radio Camaná",
+    "logo": "https://radiocamana.com/favicon.png",
+    "group": "Peru",
+    "url": "https://das-edge15-live365-dal02.cdnstream.com/a68417"
+  },
+  {
+    "name": "Radio TV. Sureña - Puno, Juliaca",
+    "logo": "https://cdn.radoxo.com/images/peru/radio-tv-surena.webp?v=1785967202",
+    "group": "Peru",
+    "url": "https://stream-285.surfernetwork.com/p7d5fpx4xnhvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJwN2Q1ZnB4NHhuaHZ2IiwiaG9zdCI6InN0cmVhbS0yODUuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6IjhBQ21qZWFwUTRPa2tyQ1JSLUlXN1EiLCJpYXQiOjE3OTI2MjM1NTEsImV4cCI6MTc5MjYyMzYxMX0.wkTzB9olc9zcqCcQDB2LTmkeCxZjvUWz3F_xGuTvWE4"
+  },
+  {
+    "name": "Radio TV. Sureña (Puno, Juliaca)",
+    "logo": "https://cdn.radoxo.com/images/peru/radio-tv-surena.webp?v=1785967202",
+    "group": "Peru",
+    "url": "https://stream-285.surfernetwork.com/p7d5fpx4xnhvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJwN2Q1ZnB4NHhuaHZ2IiwiaG9zdCI6InN0cmVhbS0yODUuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6InA1bW5selRJUThDd2hSZU9Pd2RIWmciLCJpYXQiOjE3OTI2NzQ1MjksImV4cCI6MTc5MjY3NDU4OX0.0Qq4311oFg3ez9ymEQVSo9gUMsIsMVtkJ2rKp0wfVb0"
+  },
+  {
+    "name": "Radio Victor Music Perú",
+    "logo": "https://vmperu.myradioenvivo.com/imagenes/logo.png",
+    "group": "Peru",
+    "url": "https://radiostreaming.pro/8254/;"
+  },
+  {
+    "name": "Radio ABN (Lima)",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXEbY6hhZ1DFuPfJznKHz_NcgnhJR2Njk1A_mSoGo3Lw&s",
+    "group": "Peru",
+    "url": "https://jml-stream.com/radio/8000/radio.mp3"
+  },
+  {
+    "name": "Radio 1160 LIMA",
+    "logo": "https://www.radio1160.com.pe/front/images/studiog.png",
+    "group": "Peru",
+    "url": "https://mdstrm.com/audio/6598b6e1261d9e088a6de859/icecast.audio?property=.com"
+  },
+  {
+    "name": "Radio Folk Peru",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdCCAEJi5iyiqqku-jkKysSR-jWqQ4ieYFo2L4nfvBjmCtknWH1H1sJifW6WPevNMR3dG7uSSEsnVjfMQFhNpuEbId77vwKeRN8nNEX4zu4zyWVtosGkSySQeHrVdL66O9VZ1Bs81aNUizSNXRSMVQ2L7YZkFY8_pqF7IFqH53b_2gFkMGJ4yTkb1phXs1/w1600/logo-folkperu-250x120.jpg",
+    "group": "Peru",
+    "url": "http://live.radiofolkperu.com/listen/radiofolkperu/radio.mp3"
+  },
+  {
+    "name": "Hisparockas radio online",
+    "logo": "https://i.postimg.cc/jqnfckPr/file-000000000f90820e864375edc7446c9b.png",
+    "group": "Peru",
+    "url": "https://stream-281.surfernetwork.com/nhu7v3guz08uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW"
+  },
+  {
+    "name": "Radio 90s chimbote online",
+    "logo": "https://i.postimg.cc/MT5t3TfP/logo.jpg",
+    "group": "Peru",
+    "url": "https://stream-283.surfernetwork.com/z7sb4usufoltv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJ6N3NiNHVzdWZvbHR2IiwiaG9zdCI6InN0cmVhbS0yODMuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6ImhFUW9tYWdlUjZtWXBrM2xObjRRbnciLCJpYXQiOjE3ODgxNTA1NTUsImV4cCI6MTc4ODE1MDYxNX0.GqnCdz8WTFB33RApM48QBAw5g19gHU888WYIUvzZBdo"
+  },
+  {
+    "name": "Radio Nor Andina 101.9 MHz FM - Cajamarca, Celendín",
+    "logo": "https://cdn.onlineradiobox.com/img/l/5/128875.v6.png",
+    "group": "Peru",
+    "url": "https://mediastreamm.com/8012/stream/1/"
+  },
+  {
+    "name": "Radio Titanka - Abancay",
+    "logo": "https://radiotitanka.pe/imgs/titanka_logo.png",
+    "group": "Peru",
+    "url": "http://servistream.info:8482/stream"
+  },
+  {
+    "name": "Antena Rock",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaFliUxqIKn685eehAqC-JiNk_9gPefPNQRH5Hv3hUwVXHpCD5ub_FKcNmo_WQcEyoGPKsKnfJnZLlWG9ITPnZvTAP1FSUTbjF7p483llt53I9Lii1OPnb5z5foL70RxexXxy8owsKqgQP8_moeBg9a0Me-jZJHKseI2sL4HpKWpuhjYm_yAR541D5EjAO/s300/1000048067.jpg",
+    "group": "Peru",
+    "url": "https://stream-176.zeno.fm/nxrzmaij5zouv?zt="
+  },
+  {
+    "name": "Htr musica andina online",
+    "logo": "https://i.postimg.cc/qMjs2Kcf/77f82bb9-a4f5-4251-ac6e-9421b5b2f534.jpg",
+    "group": "Peru",
+    "url": "https://stream-285.surfernetwork.com/9m28hxg42rhvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI5bTI4aHhnNDJyaHZ2IiwiaG9zdCI6InN0cmVhbS0yODUuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiJRMmhBQno1SFFuaUZFV0I1eFlwbnRRIiwiaWF0IjoxNzg4MzE3OTQ2LCJleHAiOjE3ODgzMTgwMDZ9.dcSrHDlpSYeq-eZVyjtaroKCsjcuKv0c6fvzor-Mf2Y"
+  },
+  {
+    "name": "Onda Popular (Cajamarca)",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfioJ95glSW_OGppwxCSW_ochPL4VfBYBuuyDmc93heA&s=10",
+    "group": "Peru",
+    "url": "https://envivo.top:8443/am"
+  },
+  {
+    "name": "Radio Bambamarca 1020 AM - Cajamarca, Bambamarca",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://envivo.top:8443/lider"
+  },
+  {
+    "name": "Radio Fuego - Chiclayo, Lambayeque",
+    "logo": "https://www.estacionesfm.com/imgfm/imgfm/radio_fuego_4x4x4x.png",
+    "group": "Peru",
+    "url": "https://sp.onliveperu.com/8128/stream"
+  },
+  {
+    "name": "Radio la Ñ 100.1 fm",
+    "logo": "https://i.postimg.cc/gJKVdWSV/La-100-1-FM-(2005).png",
+    "group": "Peru",
+    "url": "https://stream-281.surfernetwork.com/v83x1mqnnnruv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJ2ODN4MW1xbm5ucnV2IiwiaG9zdCI6InN0cmVhbS0yODEuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6InVqdFNBbzBMUWdTZ0xwS0hqUnNlaFEiLCJpYXQiOjE3OTI2NjM4NzcsImV4cCI6MTc5MjY2MzkzN30.AqeURyfT0XAV_EoPf2ptSwZlCJumBvFkyP2a26Y3Qag"
+  },
+  {
+    "name": "Stereo Retro",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjeFvRL35FFj1jTjvG-TBCZF_Vl3QulT8Rd_0_uXwephf_Dc3JUq5HThlsT8vYuxMaKd2VVN-P5hOP0XUOka0-WD5d6B5-hqMTRoZj0hLHOcuSnen2Nvs8YWQ0RfLSn2QqQZoo8pIrggXAdZeoh3SZqIyJsv8Qg7ZIlbfZIfgyHuymOg-UytOyRQbZ03R2q/s320/1000047948.jpg",
+    "group": "Peru",
+    "url": "https://stream.surfernetwork.com/gf2m0z9267zuv"
+  },
+  {
+    "name": "Waped Music",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGqdT7tT3hwsVTKgi13tKvQzNlufdeorSnBJxfNVS-_IpIsqSVVR2opJTlQrIZn7aQqdY3RrDY1HGsIALuXBYAJxbsaLhOUUXyFMjboyOY_3uvahaWFiUuCvYKk_w4hL3nMfLY62oSK-p94gsjPg5ykxpsA4F89IY_qWAmWdx36ruM-V8_rTeCc-LRvYHZ/s320/1000047910.jpg",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/vns9pyhan5zuv"
+  },
+  {
+    "name": "Radio JuergaMix",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgnloyTJWSkqR4WmoXyRPg6dI3sVG0qNaQ26cB8Q6Op0FLXi7EDwtkAPeSf69QLRa38OHbuu9davzUp2aWV9xnyyDw81tstyk6IIb96sqi7HHkgC2XUN3lBOEvo6jcuRygJIU_hvYdUgoqRSBG5f1t1i21v4CAdczay4tc_3hqE-N7I8y7tvsnD51kSqYgG/s320/1000047884.jpg",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/zu0k1m2vcbruv"
+  },
+  {
+    "name": "Radio La Inolvidable",
+    "logo": "https://www.oigo.com/wp-content/uploads/2024/07/la-inolvidable-logo.png",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-cg11-audio.cdn.mdstrm.com/live-audio-aw/6839e24cf4eacd81ada4e6b4/playlist.m3u8"
+  },
+  {
+    "name": "Radio La Número 1",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg2OZ8-IGKNQSz7eCaf23dQLiOd-tJ1uEVc0jiDdus1hq_cJKjaOip9y7i03vAxpXQPCRFGMOspspq-X53jtmqMqoBvGO-RNgd3_W3Sg5xX6cjUMG4RG8YMjgfMxHLEEpvqDx7XsIa5ElIovzTNlniAGbLJCrEttlbk00cVrbPWpI5dJe4PQ29E93LhpU3C/s320/1000047919.jpg",
+    "group": "Peru",
+    "url": "https://tupanel.info:7410/stream/;"
+  },
+  {
+    "name": "Radio Respuesta",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEijq18u31besyEoKLDW1GPFHZNFnRWkQpTvZ3cdmB2F2OiT1JIhUy_143Q_jNhizW7u6saZ8MFsel9cHgoMBMlwpobvsEUixRgoMxZU0647OPgj4paq5vGCO0nKNsts1Fd10AVBihPmLevHYYZaKMVsSgUBKICzq_7XOnJ5Kvutd3WsMdlHCHnJ5WenJeXd/s512/1000047909.jpg",
+    "group": "Peru",
+    "url": "https://streamlive2.hearthis.at:8000/9417449.ogg"
+  },
+  {
+    "name": "RADIOCRICONLINE",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYPTxCoAA5P1VSVFv5ciVYhNm3DU2mhFZpyRJbyCUdAw7rVD8mx1BpTl0pTuSDZ-ca8EMJPG5DCTM3jHTwnio4a16OAIvHQl9QZ9fdhYsPXF2VphVyOyDJUX3bjdslXFur9TYfg7UCtZfWG-HDCr_MGAJe5tAqjjlVLNtD1v_z0DQf2fttZq37aqWwcOTb/s320/1000047880.jpg",
+    "group": "Peru",
+    "url": "https://stream20.usastreams.com/8040/stream/;"
+  },
+  {
+    "name": "STEREO GAMA",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhndOcTdeCMulzisL68FlcTNOgiV8xFT1P23kaj7f88YYPJ-ER0Mj7MjESHTbu-4czWMhtoHNtKTL-xUtiwRTTHM55BxGfdzLOSpHzcvDsyVPcRkE-JPukLelZP1NaOkDbGq-VLEvp2iuED4DrZWK9o5u9vsOsTW-ABd_XyC9XNwYElvmqlJgbuxY4dvWBh/s320/1000047887.jpg",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/nf615ybey98uv"
+  },
+  {
+    "name": "Studio Digital",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAx5eH2h8BsGaWSFJcSTTMLgioyecT9xSc3GjwVMWrS26dqi6tcKUG0wCqPMG7DbF1usNuaD8suS5lDZAZhnzXSHRzR0Ief_deiDK5P0dglrSr8EqoWXqfwei8dsj8-VhTOmz_E2MI1iYwUIG0ELOV1TB2bE9ypOPXOX8wY3W8rrp_1AElrAJhuqyRps6v/s320/1000047883.jpg",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/1y2aq08ymc9uv"
+  },
+  {
+    "name": "Progreferon",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgswZNAjRyAHZBQRpDvQbJ3ZthyphenhyphenFFWiDA_VAWbvpeNOe8YFJa4BKIk774eO_GvBAdX1k73eMcmuAmXqBLTL9o3WFHMLRAu_BZvtiFsqR0e-3IWXGufZZ5LnrLsBtaWeHHT_19vuhu5hgE0CNR_ALNtUW3WXDdkY9ijFmL-hT48EgMJvlNB4d6DJXUXmZGJl/s320/1000047930.jpg",
+    "group": "Peru",
+    "url": "https://nd02.ehostingperu.net:8000/stream"
+  },
+  {
+    "name": "Radiomar",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://us-b4-p-e-qg12-audio.cdn.mdstrm.com/live-audio-aw/6839e261d2efddf5bfbc2d3d"
+  },
+  {
+    "name": "Bendición Divina",
+    "logo": "https://radiotvbendiciondivina.com/wp-content/uploads/2026/03/cropped-LOGO.png",
+    "group": "Peru",
+    "url": "https://sp.dattavolt.com:7073/stream"
+  },
+  {
+    "name": "Enzzo Radio",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgI7JtOZ_h9BV1oVGd3aDx-6EVs7aNJ-mQzUMW7f_I6NspVVPlmp7SD8a0P5YFMrK0duXrD0Wuu6dO-MPy-HGKez5mIdZD6Zy_IkZcUJsS-VoGZZF1gPoUH95dy_V9izG6AqwH8Amvk57sAmnG5QolWNrjOLYcSN7Rem8ZQ9scwsomqONxNbjSPrmolo1GP/s320/1000048063.jpg",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/mvztq1kum18uv"
+  },
+  {
+    "name": "Estación 90's Radio.com",
+    "logo": "https://i.postimg.cc/JhS0p3bX/logo-(1).jpg",
+    "group": "Peru",
+    "url": "https://radio.ismaplay.com:8084/stream"
+  },
+  {
+    "name": "FanRadio",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxzEZZcKaplwzcN_BEQA1mZUeKE3ZDA7wY7i9RUiJ7kItHOHtqTpXU9rGwr_mNRZYR0IrGjFigG8kTJVdQ2RS9KvWc15_KQjZQbJG2xeqcLYqe0lzZ5D-eVYXLDHE_KP2YyZUgHXgQeW-6ZitMz_p3Fdyr4e-Pt4qjRGEbckWW3eZu6x1tk6kq07u8trhc/s1600/1000047808.jpg",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/5gf5dcwsvrhvv"
+  },
+  {
+    "name": "Jov Radio",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJTiA6TBFSlCey7Okxa09vQe_jbUl-l7bAiUOIrcJGMKcqLyXXs_bjlGlGGEEvJ0poJGnRsdejQL2evOHUBHxn5_-PXzYu9iHOZ_g0qYM2eFEM7-eHQ0_LhuNgIRDm8Dil7W7-_Bpj-rsnquG_A3rEI1uJE5WH31KzW8zBUZfNy55U0A-t8gQ_EFUuSULH/s1600/1000047804.png",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/ssr3g09333duv"
+  },
+  {
+    "name": "Kaizen Live Radio",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://radiostreaming.pro/8386/stream"
+  },
+  {
+    "name": "Radio Amistades Forever",
+    "logo": "images/icon.png",
+    "group": "Peru",
+    "url": "https://notariaaleluyavila.zapto.org/radio/stream"
+  },
+  {
+    "name": "Radio Blake",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBe73QTtFJOroK_VmAs3hW2EAXnCfT4O6X7Y17yVn5vZrhvJGdc-JSdwzrklOTNVuzXU5F4zdheql-c-lOSi4eLSg8WFjRBZEEuCCj7qUmHI7B32Qj8r247GJkFjvjNVDRY6OsjNmdDb-um7vRtHbuuXBuw3EQ68oq6dDRId6QjBBEi4HgqsIQ2fbFrK1n/s1600/1000047821.png",
+    "group": "Peru",
+    "url": "http://sseg.us:8157/autodj"
+  },
+  {
+    "name": "Radio cultural Amauta",
+    "logo": "https://radioamautaperu.com/wp-content/uploads/2023/03/logoamauta.png",
+    "group": "Peru",
+    "url": "https://cast5.asurahosting.com/proxy/radioamuta/stream"
+  },
+  {
+    "name": "Radio Cutervo - Cajamarca, Cutervo",
+    "logo": "https://www.estacionesfm.com/imgfm/imgfm/fm_am_online_468.png",
+    "group": "Peru",
+    "url": "https://panelautodj.innovatestream.pe:10938/stream"
+  },
+  {
+    "name": "Radio El WebVeo",
+    "logo": "https://elwebveo.com/ban.jpg",
+    "group": "Peru",
+    "url": "https://sp.oyotunstream.com/8148/stream/;"
+  },
+  {
+    "name": "Radio Esfera Uchiza",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAk78RY1kARs3ptAByw7UJx77qFJFbeHReCamziBlFtnhBywNhZFL3SFFDXUbSxdmZ_z7PTuPcQ-T94i962yzsvOtF4d-Nn-X6sU2YxMwKt3hWQ0tB8z0izITRximbCOP_s6EOFeA9imVhCnAgQLLXQ9U49PuWSVql5dwPcxZ9DPJEvoOmIr2bpyywhfV0/s320/1000047953.jpg",
+    "group": "Peru",
+    "url": "https://mediastreamm.com/8202/stream/;"
+  },
+  {
+    "name": "Radio Htr Huayno online",
+    "logo": "https://i.postimg.cc/RFB2c6hj/dc19dc7b-26b0-43e4-b16d-21e0c3e72868.jpg",
+    "group": "Peru",
+    "url": "https://stream-288.surfernetwork.com/66xq9u1d2c9uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI2NnhxOXUxZDJjOXV2IiwiaG9zdCI6InN0cmVhbS0yODguc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6InY0Sjd5OWpHUXdtWHBrQzd5RFFMeGciLCJpYXQiOjE3ODc1NTE0MjgsImV4cCI6MTc4NzU1MTQ4OH0.LFdjhWu5mwAd7WMF1IAuSsal9I4YN5GPymxI_LWzdUEbS0yODguc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6InY0Sjd5OWpHUXdtWHBrQzd5RFFMeGciLCJpYXQiOjE3ODc1NTE0MjgsImV4cCI6MTc4NzU1MTQ4OH0.LFdjhWu5mwAd7WMF1IAuSsal9I4YN5GPymxI_LWzdUE"
+  },
+  {
+    "name": "Radio Huanta 2000",
+    "logo": "https://radiohuanta2000.com/wp-content/uploads/2020/08/cropped-logoradio-scaled-2.jpg",
+    "group": "Peru",
+    "url": "https://servistream.info:9152/;stream.mp3"
+  },
+  {
+    "name": "Radio Humano Despierto",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj28EPD8QiLJNpvpWJLBEvN6NsCX0rP0L3-UNCDAiovKqSylhGgTzFEwkzCWqaMjOMw0ubShgs0HrgoO0Hz3CjXuu6JrXMIRrNgMzcRIEgNh9u1MA9OztgqfSQkr3i42_P8VZkaXdBfdgYoYSAOi4wqISecfmBMm24yi_m_3o0ZU2-L36xZsI0rhuI7g-fh/s320/1000047805.jpg",
+    "group": "Peru",
+    "url": "https://az11.yesstreaming.net:8010/radio.aac"
+  },
+  {
+    "name": "RADIO Interactiva online",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhOgGSBiXWIxCRqglIpj6NHP4bEEdqZ93OKJdUjlsjQQx2RfjsDDUndpMUtH81A10cCPdkfB9ONn5HTEY2XHXxyqHbunqGk0qrW-gmW2OH_Gq9GRfEK0n9_Vbz6kp4p5tPl7hBbQ2HK2A237Z23N2TvYxtjAgkDBkPJ5KQeezzP1c1q3H9zLbTvD-b4gMS0/s300/1000048067.jpg",
+    "group": "Peru",
+    "url": "https://radiostreaming.pro:7094/stream/"
+  },
+  {
+    "name": "Radio Kebuena",
+    "logo": "https://www.radiokebuena.pe/panel/update/img/logo.webp",
+    "group": "Peru",
+    "url": "https://panel.innovatestream.pe:10970/stream"
+  },
+  {
+    "name": "Radio Mega Stelar - Cajamarca, Santa Cruz",
+    "logo": "https://www.estacionesfm.com/imgfm/imgfm/pr_com26.png",
+    "group": "Peru",
+    "url": "https://sp.dattavolt.com:7080/;"
+  },
+  {
+    "name": "Radio PIRO",
+    "logo": "https://zenoimages.s3.us-west-001.backblazeb2.com/54878ad9-0101-40a8-84b5-cd2a0c216b1b/cards/a48be848-b8f5-4c25-a1e1-c25fece487ea",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/7d44ry1reyftv"
+  },
+  {
+    "name": "Radio Quechua online, lo mejor en nuestro idioma",
+    "logo": "https://i.postimg.cc/PJzwKLF3/1785719935449-(1).png",
+    "group": "Peru",
+    "url": "https://stream-178.surfernetwork.com/txnx98nzng8uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJ0eG54OThuem5nOHV2IiwiaG9zdCI6InN0cmVhbS0xNzguc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6ImlKS0tpV2pNU3FpdTV6Y01GS0pwQ1EiLCJpYXQiOjE3ODU3MTIyMzksImV4cCI6MTc4NTcxMjI5OX0.XjCaoDKl5ewuTmjwRx1zt0hh_CoJ1e75hemtuFW2sRo"
+  },
+  {
+    "name": "Radio RZ",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgIkW4cODw5gf4jiHXDo0hsh3bum4_HcSLU1Q5GACKSqAVHgRtZls0rDV5lwGocmQasZbZTJ8PyyH8kODy1o8CM8KQiETC1W3BdhSu99sETG7pfETut_GRe0updzjBM535iOCGAzxSsE2QLoHlYZhl0aiAaVJTUH9jkjZhiVVSLBN3R-bZv-KNuptbfLBsU/s320/1000047950.jpg",
+    "group": "Peru",
+    "url": "https://stream.zeno.fm/tq8u39nkgf9uv"
+  },
+  {
+    "name": "Radio Turbo Master - Cajamarca, Santa Cruz",
+    "logo": "https://radioturbomaster.com/wp-content/uploads/2021/11/admin-ajax-1-1-2.png",
+    "group": "Peru",
+    "url": "https://radio.livestreamingmundial.com:7045/stream"
+  },
+  {
+    "name": "Radio Vida",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiLqfYiDaMgWuoY7q7bzqeWBD96DDmAeqYsN6dGJGxb-USvsleWzvprkUIIsuRye9eyespZTxQoKlDBFOSixdloJA94bZW_JRZR7TAdXmAY9ba4O-jV3jpuJO8BZwrIB96acsldxocB2Hxhi-71Y400alql7SGVQ2cM0EbgUPhJzbXVqT0svuH3gQyWqPQt/s1600/1000047340.webp",
+    "group": "Peru",
+    "url": "https://dattavolt.com:7134/stream"
+  }
+]

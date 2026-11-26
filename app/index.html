@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xuper TV Freedz</title>
+  <link rel="icon" type="image/x-icon" href="images/icon.ico">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="shortcut icon" href="images/icon.png">
+  <link rel="stylesheet" href="css/netflix.css">
+</head>
+
+<body>
+
+  <!-- ========================================================
+       TOP NAVIGATION BAR (NETFLIX STYLE)
+       ======================================================== -->
+  <nav class="nf-navbar" id="nf-navbar">
+    <div class="nf-nav-left">
+      <a class="nf-logo" href="#" id="nf-nav-logo">
+        <img src="images/icon.png" alt="XuperTV NF">
+        <span class="nf-logo-text">XuperTV</span>
+      </a>
+      <ul class="nf-nav-links">
+        <li class="nf-nav-link active" id="nav-item-home">Inicio</li>
+        <li class="nf-nav-link" id="nav-item-movies">Películas</li>
+        <li class="nf-nav-link" id="nav-item-series">Series</li>
+        <li class="nf-nav-link" id="nav-item-live">TV en Vivo</li>
+        <li class="nf-nav-link" id="nav-item-radio">Radio Online</li>
+        <li class="nf-nav-link" id="nav-item-anime">Anime</li>
+        <li class="nf-nav-link" id="nav-item-kids">Kids</li>
+        <li class="nf-nav-link" id="nav-item-filter">🔍 Filtros</li>
+      </ul>
+    </div>
+    <div class="nf-nav-right">
+      <div class="nf-search-box" id="nf-search-box">
+        <svg class="nf-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="nf-search-input" class="nf-search-input" placeholder="Buscar / Filtrar...">
+      </div>
+      <span class="nf-badge-vip">PREMIUM VIP</span>
+    </div>
+  </nav>
+
+  <!-- ========================================================
+       MODAL DE BÚSQUEDA Y FILTRO POR GÉNERO Y AÑO (ESTILO XUPER)
+       ======================================================== -->
+  <div id="nf-search-overlay" class="nf-search-overlay" style="display:none;">
+    <div class="nf-search-header">
+      <div class="nf-search-input-wrap">
+        <svg class="nf-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="nf-search-input-main" class="nf-search-input-main nf-focusable"
+          placeholder="Escribe el nombre de una película o serie..." tabindex="0">
+        <button id="nf-search-clear-btn" class="nf-search-clear-btn" title="Limpiar búsqueda">✕</button>
+      </div>
+      <button id="nf-search-close-btn" class="nf-search-close-btn nf-focusable" tabindex="0">Atrás (ESC)</button>
+    </div>
+
+    <!-- FILTROS ESTILO XUPER -->
+    <div class="nf-filter-section">
+      <!-- Fila de Tipo -->
+      <div class="nf-filter-row" id="nf-filter-type-row">
+        <span class="nf-filter-label">Tipo:</span>
+        <div class="nf-filter-pills" id="nf-filter-types">
+          <button class="nf-filter-pill active nf-focusable" data-type="all" tabindex="0">Todos</button>
+          <button class="nf-filter-pill nf-focusable" data-type="movie" tabindex="0">Películas</button>
+          <button class="nf-filter-pill nf-focusable" data-type="serie" tabindex="0">Series</button>
+          <button class="nf-filter-pill nf-focusable" data-type="anime" tabindex="0">Anime</button>
+          <button class="nf-filter-pill nf-focusable" data-type="kids" tabindex="0">Infantil</button>
+        </div>
+      </div>
+
+      <!-- Fila de Género -->
+      <div class="nf-filter-row" id="nf-filter-genre-row">
+        <span class="nf-filter-label">Género:</span>
+        <div class="nf-filter-pills" id="nf-filter-genres">
+          <button class="nf-filter-pill active nf-focusable" data-genre="" tabindex="0">Todos</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Acción" tabindex="0">Acción</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Comedia" tabindex="0">Comedia</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Drama" tabindex="0">Drama</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Terror" tabindex="0">Terror</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Ciencia Ficción" tabindex="0">Ciencia Ficción</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Aventura" tabindex="0">Aventura</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Animación" tabindex="0">Animación</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Suspenso" tabindex="0">Suspenso</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Romance" tabindex="0">Romance</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Fantasía" tabindex="0">Fantasía</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Crimen" tabindex="0">Crimen</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Familia" tabindex="0">Familia</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Misterio" tabindex="0">Misterio</button>
+          <button class="nf-filter-pill nf-focusable" data-genre="Documental" tabindex="0">Documental</button>
+        </div>
+      </div>
+
+      <!-- Fila de Año -->
+      <div class="nf-filter-row" id="nf-filter-year-row">
+        <span class="nf-filter-label">Año:</span>
+        <div class="nf-filter-pills" id="nf-filter-years">
+          <button class="nf-filter-pill active nf-focusable" data-year="" tabindex="0">Todos</button>
+          <button class="nf-filter-pill nf-focusable" data-year="2026" tabindex="0">2026</button>
+          <button class="nf-filter-pill nf-focusable" data-year="2025" tabindex="0">2025</button>
+          <button class="nf-filter-pill nf-focusable" data-year="2024" tabindex="0">2024</button>
+          <button class="nf-filter-pill nf-focusable" data-year="2023" tabindex="0">2023</button>
+          <button class="nf-filter-pill nf-focusable" data-year="2022" tabindex="0">2022</button>
+          <button class="nf-filter-pill nf-focusable" data-year="2021" tabindex="0">2021</button>
+          <button class="nf-filter-pill nf-focusable" data-year="2020" tabindex="0">2020</button>
+          <button class="nf-filter-pill nf-focusable" data-year="2015-2019" tabindex="0">2015-2019</button>
+          <button class="nf-filter-pill nf-focusable" data-year="2010-2014" tabindex="0">2010-2014</button>
+          <button class="nf-filter-pill nf-focusable" data-year="2000-2009" tabindex="0">2000-2009</button>
+          <button class="nf-filter-pill nf-focusable" data-year="clasicos" tabindex="0">Clásicos (&lt;2000)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen y Cuadrícula -->
+    <div class="nf-search-summary" id="nf-search-summary">
+      <span>Explorando títulos</span>
+      <span id="nf-search-count" style="color:var(--red); font-size:14px;">0 encontrados</span>
+    </div>
+    <div id="nf-search-grid" class="nf-search-grid">
+      <!-- Cards generadas dinámicamente -->
+    </div>
+  </div>
+
+  <!-- ========================================================
+       VOD MAIN CONTAINER (BILLBOARD + RAILS)
+       ======================================================== -->
+  <div id="nf-vod-container">
+    <section class="nf-billboard" id="nf-billboard">
+      <div class="nf-billboard-vignette"></div>
+      <div class="nf-billboard-content">
+        <div class="nf-billboard-tag">EXCLUSIVO XUPER TV NF</div>
+        <h1 class="nf-billboard-title" id="nf-bb-title">Cargando estrenos...</h1>
+        <div class="nf-billboard-meta">
+          <span class="nf-score" id="nf-bb-score">★ 8.8</span>
+          <span id="nf-bb-year">2026</span>
+          <span class="nf-badge-res">4K ULTRA HD</span>
+          <span id="nf-bb-genres">Acción • Ciencia Ficción</span>
+        </div>
+        <p class="nf-billboard-desc" id="nf-bb-desc">Cargando catálogo en alta definición directamente desde los
+          servidores de Xuper TV NF...</p>
+        <div class="nf-billboard-actions">
+          <button class="nf-btn nf-btn-play" id="nf-btn-bb-play"><span style="font-size:20px;">▶</span>
+            Reproducir</button>
+          <button class="nf-btn nf-btn-info" id="nf-btn-bb-info"><span style="font-size:20px;">ℹ</span> Más
+            información</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="nf-main-content" id="nf-rows-container">
+      <div style="text-align: center; padding: 60px 20px; color: #a3a3a3; font-size: 18px;">
+        Conectando con el servidor Xuper TV NF...
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================
+       TV EN VIVO SECTION
+       ======================================================== -->
+  <section class="nf-section-view" id="nf-section-live">
+    <div class="nf-section-header">
+      <div class="nf-section-title">
+        <span>📺 Canales de Televisión en Vivo</span>
+        <span class="nf-live-badge"><span class="nf-live-dot"></span> EN DIRECTO</span>
+      </div>
+      <div class="nf-search-box" style="width: 280px;">
+        <svg class="nf-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="nf-live-search" class="nf-search-input" style="width: 220px;"
+          placeholder="Buscar canal...">
+      </div>
+    </div>
+    <div class="nf-pills-row" id="nf-live-categories"></div>
+    <div class="nf-channels-grid" id="nf-channels-grid"></div>
+  </section>
+
+  <!-- ========================================================
+       RADIO ONLINE SECTION
+       ======================================================== -->
+  <section class="nf-section-view" id="nf-section-radio">
+    <div class="nf-section-header">
+      <div class="nf-section-title">
+        <span>📻 Radios del Perú en Vivo</span>
+        <span style="font-size: 13px; color: #60a5fa; font-weight: 600; margin-left: 8px;">Transmisión Online
+          24/7</span>
+      </div>
+      <div class="nf-search-box" style="width: 280px;">
+        <svg class="nf-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="nf-radio-search" class="nf-search-input" style="width: 220px;"
+          placeholder="Buscar radio (Oxigeno, RPP...)...">
+      </div>
+    </div>
+    <div class="nf-radio-grid" id="nf-radio-grid"></div>
+  </section>
+
+  <!-- ========================================================
+       MODAL DE DETALLES (SERIES Y PELÍCULAS)
+       ======================================================== -->
+  <div class="nf-modal-backdrop" id="nf-modal-backdrop">
+    <div class="nf-modal">
+      <button class="nf-modal-close nf-focusable" id="nf-modal-close" tabindex="0" title="Cerrar (Atrás / ESC)">✕</button>
+      <div class="nf-modal-hero" id="nf-modal-hero">
+        <div class="nf-modal-hero-grad">
+          <h2 class="nf-modal-title" id="nf-modal-title">Título</h2>
+          <div class="nf-billboard-actions">
+            <button class="nf-btn nf-btn-play nf-focusable" id="nf-btn-modal-play" tabindex="0"><span style="font-size:20px;">▶</span>
+              Reproducir</button>
+            <button class="nf-btn nf-btn-info nf-focusable" id="nf-btn-modal-fav" tabindex="0">⭐ Favorito</button>
+          </div>
+        </div>
+      </div>
+      <div class="nf-modal-body">
+        <div class="nf-modal-cols">
+          <div>
+            <div class="nf-billboard-meta">
+              <span class="nf-score" id="nf-modal-score">★ 8.5</span>
+              <span id="nf-modal-year">2026</span>
+              <span class="nf-badge-res">FULL HD</span>
+              <span id="nf-modal-duration"></span>
+            </div>
+            <p class="nf-modal-synopsis" id="nf-modal-synopsis"></p>
+          </div>
+          <div class="nf-modal-info">
+            <div>Géneros: <span id="nf-modal-genres">—</span></div>
+            <div style="margin-top:6px;">Director: <span id="nf-modal-director">—</span></div>
+            <div style="margin-top:6px;">Elenco: <span id="nf-modal-actors">—</span></div>
+          </div>
+        </div>
+
+        <!-- Sección de Episodios para Series -->
+        <div class="nf-episodes-section" id="nf-episodes-section" style="display:none;">
+          <div class="nf-episodes-header">
+            <h3>Episodios</h3>
+            <select class="nf-season-select" id="nf-season-select">
+              <option value="1">Temporada 1</option>
+            </select>
+          </div>
+          <div class="nf-episodes-list" id="nf-episodes-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL DE IDIOMA, AUDIO, SUBTÍTULOS Y OPCIONES
+       ======================================================== -->
+  <div class="nf-options-backdrop" id="nf-options-backdrop">
+    <div class="nf-options-card">
+      <div class="nf-options-header">
+        <h3>Ajustes de Reproducción</h3>
+        <button class="nf-modal-close nf-focusable" style="position:static;" id="nf-options-close" tabindex="0" title="Cerrar Ajustes">✕</button>
+      </div>
+
+      <div class="nf-opt-group">
+        <div class="nf-opt-label">🔊 Idioma de Audio</div>
+        <div class="nf-opt-buttons" id="nf-opt-audio-list">
+          <button class="nf-opt-btn active" data-val="auto">Predeterminado (Español)</button>
+        </div>
+      </div>
+
+      <div class="nf-opt-group">
+        <div class="nf-opt-label">💬 Subtítulos</div>
+        <div class="nf-opt-buttons" id="nf-opt-subs-list">
+          <button class="nf-opt-btn active" data-val="off">Desactivados</button>
+        </div>
+      </div>
+
+      <div class="nf-opt-group">
+        <div class="nf-opt-label">⚡ Velocidad de Reproducción</div>
+        <div class="nf-opt-buttons" id="nf-opt-speed-list">
+          <button class="nf-opt-btn" data-speed="0.75">0.75x</button>
+          <button class="nf-opt-btn active" data-speed="1.0">Normal (1.0x)</button>
+          <button class="nf-opt-btn" data-speed="1.25">1.25x</button>
+          <button class="nf-opt-btn" data-speed="1.5">1.5x</button>
+        </div>
+      </div>
+
+      <div class="nf-opt-group">
+        <div class="nf-opt-label">📐 Relación de Aspecto (Modo Pantalla)</div>
+        <div class="nf-opt-buttons" id="nf-opt-fit-list">
+          <button class="nf-opt-btn active" data-fit="contain">Ajustar (Original)</button>
+          <button class="nf-opt-btn" data-fit="cover">Llenar Pantalla</button>
+          <button class="nf-opt-btn" data-fit="fill">Estirar (16:9)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       REPRODUCTOR DE VIDEO NETFLIX CON CONTROLES COMPLETOS
+       ======================================================== -->
+  <div class="nf-player-view" id="nf-player-view">
+    <video class="nf-video-element" id="nf-video" preload="auto" playsinline webkit-playsinline></video>
+    <div class="nf-subtitles-overlay" id="nf-subtitles-overlay" style="display:none;">
+      <span class="nf-subtitles-text" id="nf-subtitles-text"></span>
+    </div>
+    <div class="nf-spinner" id="nf-player-spinner"></div>
+
+    <!-- Drawer lateral de canales (Flecha Izquierda) -->
+    <div class="nf-live-drawer" id="nf-live-drawer">
+      <div class="nf-live-drawer-header">
+        <div class="nf-live-drawer-title">📺 Guía de Canales</div>
+        <button class="nf-modal-close" style="position:static; width:30px; height:30px;"
+          id="nf-live-drawer-close">✕</button>
+      </div>
+      <div class="nf-live-drawer-list" id="nf-live-drawer-list"></div>
+    </div>
+
+    <div class="nf-player-controls" id="nf-player-controls">
+      <div class="nf-player-top">
+        <button class="nf-btn-back nf-focusable" id="nf-btn-close-player" tabindex="0">← <span class="nf-player-title"
+            id="nf-player-title"></span></button>
+        <span class="nf-live-badge" id="nf-player-live-badge" style="display:none; margin-left: 15px;"><span
+            class="nf-live-dot"></span> EN VIVO</span>
+      </div>
+      <div class="nf-player-bottom">
+        <!-- Seekbar Interactivo con Clic y Arrastre (solo para VOD) -->
+        <div class="nf-seekbar-wrapper nf-focusable" id="nf-seekbar-wrapper" tabindex="0" role="slider" aria-label="Barra de proceso">
+          <div class="nf-seekbar-track">
+            <div class="nf-seekbar-progress" id="nf-seekbar-progress"></div>
+            <div class="nf-seekbar-thumb" id="nf-seekbar-thumb"></div>
+          </div>
+          <div class="nf-seekbar-tooltip" id="nf-seekbar-tooltip">00:00</div>
+        </div>
+        <div class="nf-player-buttons-row">
+          <div class="nf-player-left-btns">
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-playpause" tabindex="0" style="font-size:24px;">▶</button>
+            <button class="nf-quick-jump-pill nf-focusable" id="nf-btn-back5m" tabindex="0" title="Retroceder 5 minutos">-5m</button>
+            <button class="nf-quick-jump-pill nf-focusable" id="nf-btn-back10" tabindex="0" title="Retroceder 10 segundos">↺ 10s</button>
+            <button class="nf-quick-jump-pill nf-focusable" id="nf-btn-fwd10" tabindex="0" title="Adelantar 10 segundos">↻ 10s</button>
+            <button class="nf-quick-jump-pill nf-focusable" id="nf-btn-fwd5m" tabindex="0" title="Adelantar 5 minutos">+5m</button>
+            <div class="nf-time-display"><span id="nf-time-current">00:00</span> / <span id="nf-time-total">--:--</span>
+            </div>
+
+            <!-- Entrada Directa de Minuto (Colocar de frente el número deseado) -->
+            <div class="nf-jump-widget" id="nf-jump-widget">
+              <span class="nf-jump-label">⏱ Minuto:</span>
+              <input type="number" id="nf-input-jump-min" class="nf-jump-input nf-focusable" tabindex="0" placeholder="0" min="0" max="999">
+              <button id="nf-btn-jump-go" class="nf-jump-btn nf-focusable" tabindex="0">IR</button>
+            </div>
+          </div>
+          <div class="nf-player-right-btns">
+            <!-- Botón Cambiador de Canal en Vivo -->
+            <button class="nf-ctrl-pill nf-focusable" id="nf-btn-prev-ch" tabindex="0" title="Canal Anterior" style="display:none;">◀ Canal</button>
+            <button class="nf-ctrl-pill nf-focusable" id="nf-btn-next-ch" tabindex="0" title="Canal Siguiente" style="display:none;">Canal ▶</button>
+
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-nextep" tabindex="0" title="Siguiente Episodio"
+              style="font-size:18px; display:none;">⏭</button>
+            <button class="nf-ctrl-pill nf-focusable" id="nf-btn-options" tabindex="0" title="Ajustes de Audio y Subtítulos"><span>🌐</span> <span>Audio y Subtítulos</span></button>
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-pip" tabindex="0" title="Ventana Flotante (P)" style="font-size:18px;">⧉</button>
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-fullscreen" tabindex="0" title="Pantalla Completa (F)"
+              style="font-size:18px;">⛶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       BARRA FLOTANTE INFERIOR DE RADIO ONLINE PERSISTENTE
+       ======================================================== -->
+  <div class="nf-radio-bar" id="nf-radio-bar">
+    <div class="nf-radio-bar-left">
+      <img id="nf-radio-bar-logo" class="nf-radio-bar-logo" src="images/icon.png" alt="">
+      <div>
+        <div id="nf-radio-bar-name" class="nf-radio-bar-name">Radio En Vivo</div>
+        <div class="nf-radio-bar-status">
+          <div class="nf-eq-bars">
+            <div class="nf-eq-bar"></div>
+            <div class="nf-eq-bar"></div>
+            <div class="nf-eq-bar"></div>
+            <div class="nf-eq-bar"></div>
+          </div>
+          <span>TRANSMITIENDO EN VIVO</span>
+        </div>
+      </div>
+    </div>
+    <div class="nf-radio-bar-ctrls">
+      <button class="nf-ctrl-btn nf-focusable" id="nf-radio-playpause" tabindex="0" title="Reproducir / Pausar (Enter / Espacio)" style="font-size: 24px;">⏸</button>
+      <div class="nf-radio-vol-wrapper nf-focusable" id="nf-radio-vol-wrapper" tabindex="0" role="slider" aria-label="Volumen" title="Volumen: Clic o flechas para ajustar">
+        <div class="nf-radio-vol-track">
+          <div class="nf-radio-vol-progress" id="nf-radio-vol-progress" style="width: 100%;"></div>
+          <div class="nf-radio-vol-thumb" id="nf-radio-vol-thumb" style="left: 100%;"></div>
+        </div>
+        <div class="nf-radio-vol-tooltip" id="nf-radio-vol-tooltip">100%</div>
+      </div>
+      <button class="nf-ctrl-btn nf-focusable" id="nf-radio-close" tabindex="0" style="font-size: 18px;" title="Cerrar Radio">✕</button>
+    </div>
+    <audio id="nf-radio-audio" preload="none"></audio>
+  </div>
+
+  <script src="js/webOSTV.js"></script>
+  <script src="js/hls.min.js"></script>
+  <script src="js/netflix.js"></script>
+</body>
+
+</html>

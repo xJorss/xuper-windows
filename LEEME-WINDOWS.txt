@@ -1,0 +1,38 @@
+================================================================
+        XUPER TV PREMIUM PARA WINDOWS (VERSION PORTABLE)
+================================================================
+
+CARACTERISTICAS:
+  - SIN USUARIO NI CONTRASEÑA: Acceso directo automático sin necesidad
+    de registrar cuenta ni iniciar sesión.
+  - SIN EXPIRACION: Las credenciales de invitado se renuevan solas 
+    permanentemente en segundo plano sin fecha de vencimiento.
+  - SIN AUTO-ACTUALIZAR VERSION: Bloqueada la actualización del programa
+    para que nunca te pida actualizar la aplicación ni se rompa.
+  - CATALOGO DINAMICO: Las listas de películas, series y canales en vivo
+    se actualizan solas en tiempo real desde la nube.
+  - TECLADO FISICO EN BUSCADOR: Puedes escribir directamente con el teclado
+    de tu PC para buscar cualquier película, serie o actor.
+  - RATON Y CURSOR VISIBLE: Navega cómodamente con el ratón.
+  - BARRA DE TIEMPO / SEEKBAR: Muestra la duración real completa del video
+    y permite hacer clic en cualquier punto para saltar a ese minuto.
+  - CARRUSEL ANIMADO: Los títulos destacados rotan solos automáticamente.
+
+COMO USAR:
+  1. Haz doble clic en "XuperTV.vbs" (o en "INICIAR-XUPERTV.bat").
+  2. La aplicación abrirá su ventana independiente limpia.
+  3. Al cerrar la ventana, el servidor se apaga automáticamente.
+
+OPCIONES DE PANTALLA COMPLETA Y VENTANA FLOTANTE (PiP):
+  - Botón superior derecho "Pantalla Completa (F)" o Tecla F: Pantalla completa
+    abarcando todo tu monitor sin bordes.
+  - Doble clic en el video: Alterna pantalla completa.
+  - Botón "Ventana Flotante (P)" o Tecla P: Activa el reproductor flotante
+    (Picture-in-Picture) para seguir viendo el video sobre cualquier programa.
+  - Al minimizar la ventana, el video salta automáticamente a la ventana 
+    flotante para que nunca se detenga.
+
+ES 100% PORTABLE:
+  - No necesitas instalar Node.js, FFmpeg ni navegadores externos.
+  - Puedes llevar la carpeta en una memoria USB a cualquier PC con 
+    Windows 10 o Windows 11 y funcionará al instante.

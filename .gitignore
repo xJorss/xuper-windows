@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------
+# XuperTV para Windows — archivos que NO se suben al repositorio
+# ---------------------------------------------------------------
+
+# Estado local generado al ejecutar la aplicación
+/server/session.json
+/server/server.pid
+/server/seeds.json
+
+# Credenciales y configuración privada
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Registros y volcados
+*.log
+logs/
+crash*.txt
+
+# Dependencias (el proyecto es portable, no las necesita)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Basura del sistema
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# Temporales y capturas de trabajo
+*.tmp
+*.bak
+*.swp
+/tmp/
+/Pruebas/
+
+# Editores
+.vscode/
+.idea/
+*.sublime-*
