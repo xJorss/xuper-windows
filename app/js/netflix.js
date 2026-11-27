@@ -220,9 +220,17 @@
   }
 
   async function fetchJson(endpoint) {
-    // 1. Intento HTTP directo a 127.0.0.1:8910
+    // 1. Intento HTTP directo a 127.0.0.1:8910 (con tope: una peticion colgada
+    //    no debe dejar la interfaz en "Conectando..." para siempre)
     try {
-      const res = await fetch(API_BASE + endpoint);
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
+      let res;
+      try {
+        res = await fetch(API_BASE + endpoint, ctrl ? { signal: ctrl.signal } : undefined);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
       if (res.ok) {
         return await res.json();
       }
@@ -418,19 +426,45 @@
   // ========================================================
   // CARGA DE CATÁLOGO VOD
   // ========================================================
+  const CATALOG_ROOTS = ['featured', 'movies', 'series', 'anime', 'kids'];
+  let catalogRetries = 0;
+
   async function loadCatalog() {
-    const roots = ['featured', 'movies', 'series', 'anime', 'kids'];
-    await Promise.all(roots.map(async r => {
+    const results = await Promise.all(CATALOG_ROOTS.map(async r => {
       const data = await fetchJson('/home?root=' + r);
       if (data && data.items && data.items.length) {
         catalog[r] = data.items;
         data.items.forEach(it => {
           if (it && it.id) allCatalogMap.set(it.id, it);
         });
+        return true;
       }
+      return false;
     }));
-    setupBillboard();
-    renderRails();
+
+    if (results.some(Boolean)) {
+      catalogRetries = 0;
+      setupBillboard();
+      renderRails();
+      return;
+    }
+
+    showConnectionProblem();
+  }
+
+  // Si el servidor local aun no responde, se avisa y se reintenta solo: antes la
+  // interfaz se quedaba clavada en "Conectando con el servidor..." sin explicacion.
+  function showConnectionProblem() {
+    catalogRetries++;
+    if (!rowsContainer) return;
+    rowsContainer.innerHTML = '';
+    const box = document.createElement('div');
+    box.style.cssText = 'text-align:center;padding:60px 20px;color:#a3a3a3;font-size:18px;line-height:1.8;';
+    box.innerHTML = 'No se pudo conectar con el servidor local de XuperTV.<br>' +
+      '<span style="font-size:14px;color:#737373;">Reintentando automaticamente (intento ' +
+      catalogRetries + ')...</span>';
+    rowsContainer.appendChild(box);
+    if (catalogRetries <= 40) setTimeout(loadCatalog, 3000);
   }
 
   function setupBillboard(customItems) {

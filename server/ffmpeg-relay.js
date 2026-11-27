@@ -20,6 +20,9 @@ const LIVE_THREADS = '2';                // el transcode en vivo no debe comerse
 const sessions = new Map();
 let lastToken = null;
 let authToken = null;
+// Solo se sirve video si el relay realmente tomo el puerto: otra instancia puede
+// tenerlo y entonces las URLs que entregamos apuntarian a sesiones que no existen.
+let listening = false;
 
 function log() {
     try { console.log('[relay]', ...arguments); } catch (_) {}
@@ -308,10 +311,12 @@ const server = http.createServer((req, res) => {
 });
 
 server.on('error', (err) => {
+    listening = false;
     log('Error servidor relay:', err.message);
 });
 
 server.listen(PORT, HOST, () => {
+    listening = true;
     log(`Relay FFmpeg activo en ${HOST}:${PORT}`);
 });
 
@@ -329,7 +334,7 @@ module.exports = {
     stopAll,
     setAuthToken,
     available: () => {
-        try { return fs.existsSync(FFMPEG); } catch (_) { return false; }
+        try { return listening && fs.existsSync(FFMPEG); } catch (_) { return false; }
     },
     path: () => FFMPEG,
     port: () => PORT

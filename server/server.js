@@ -18,6 +18,29 @@ const HOST = '127.0.0.1';
 const APP_DIR = path.resolve(__dirname, '../app');
 const APP_ORIGIN = `http://${HOST}:${PORT}`;
 
+// WScript.Shell.Run devuelve 0 para procesos de consola lanzados ocultos, asi que
+// los lanzadores no pueden conocer el PID de este proceso: se lo dejamos escrito
+// aqui y ellos lo leen para apagarnos al cerrar la ventana.
+const PID_FILE = path.join(__dirname, 'server.pid');
+
+function writePidFile() {
+    try { fs.writeFileSync(PID_FILE, String(process.pid), 'utf8'); } catch (_) {}
+}
+
+function clearPidFile() {
+    try {
+        if (fs.existsSync(PID_FILE)) {
+            const saved = parseInt(fs.readFileSync(PID_FILE, 'utf8'), 10);
+            if (saved === process.pid) fs.unlinkSync(PID_FILE);
+        }
+    } catch (_) {}
+}
+
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+    try { process.on(sig, () => { clearPidFile(); process.exit(0); }); } catch (_) {}
+}
+process.on('exit', clearPidFile);
+
 // Token efimero por arranque: protege los endpoints que cambian estado frente a
 // peticiones disparadas desde cualquier pagina web abierta en el navegador.
 const LOCAL_TOKEN = crypto.randomBytes(16).toString('hex');
@@ -632,9 +655,16 @@ proxy.start((err, proxyPort) => {
 
     server.on('error', (e) => {
         log('[server] Error del servidor:', e.message);
+        // Sin el puerto no hay app: se apaga el proceso. Antes quedaba vivo como
+        // zombi (proxy y relay ya estaban escuchando) y cada arranque dejaba uno mas.
+        if (e && e.code === 'EADDRINUSE') {
+            log('[server] El puerto ' + PORT + ' ya esta ocupado por otra instancia. Saliendo.');
+            process.exit(1);
+        }
     });
 
     server.listen(PORT, HOST, () => {
+        writePidFile();
         log(`[server] XuperTV para Windows listo en: ${APP_ORIGIN}`);
 
         // El precalentado arranca con retraso a proposito: el portal serializa las
