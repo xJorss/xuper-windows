@@ -154,6 +154,23 @@ function sendError(req, res, statusCode, message) {
     sendJson(req, res, statusCode, { returnValue: false, errorText: message });
 }
 
+// El portal responde portal200001 ("version detenida") cuando no esta aceptando
+// conexiones: es pasajero y se resuelve reintentando. Se avisa con 503 + Retry-After
+// para que la interfaz sepa que no es un fallo definitivo.
+function sendPortalError(req, res, err) {
+    const code = err && err.portalCode ? String(err.portalCode) : '';
+    if (code === 'portal200001') {
+        res.setHeader('Retry-After', '3');
+        return sendJson(req, res, 503, {
+            returnValue: false,
+            portalCode: code,
+            retry: true,
+            errorText: 'el portal no esta aceptando conexiones ahora mismo'
+        });
+    }
+    return sendError(req, res, 500, (err && err.message) || 'error del portal');
+}
+
 // ---------------------------------------------------------------------------
 // Guardas de red: bloquea loopback, rangos privados y metadatos de nube.
 // Sin esto /proxySubtitle y /fetchM3u servian como pivote hacia la LAN.
@@ -412,7 +429,7 @@ proxy.start((err, proxyPort) => {
             return sendJson(req, res, 200, {
                 returnValue: true,
                 service: 'com.webosflux.xuptertv.fidelity.service',
-                version: '1.6.10',
+                version: '1.6.11',
                 proxyPort: proxy.port(),
                 relayAvailable: relay.available(),
                 relayPort: relay.port(),
@@ -432,7 +449,7 @@ proxy.start((err, proxyPort) => {
         if (pathname === '/prewarm') {
             if (!tokenOk(req, query)) return sendError(req, res, 403, 'token requerido');
             return magis.ensureSession((e, session) => {
-                if (e) return sendError(req, res, 500, e.message);
+                if (e) return sendPortalError(req, res, e);
                 // No se expone sn ni userId: no aportan nada al cliente.
                 sendJson(req, res, 200, { returnValue: true, ready: !!session.ready });
             });
@@ -441,7 +458,7 @@ proxy.start((err, proxyPort) => {
         if (pathname === '/home') {
             const root = query.root || 'movies';
             return magis.home(root, (e, data) => {
-                if (e) return sendError(req, res, 500, e.message);
+                if (e) return sendPortalError(req, res, e);
                 sendJson(req, res, 200, Object.assign({ returnValue: true }, data));
             });
         }
@@ -449,7 +466,7 @@ proxy.start((err, proxyPort) => {
         if (pathname === '/search') {
             const val = query.value || '';
             return magis.search(val, (e, data) => {
-                if (e) return sendError(req, res, 500, e.message);
+                if (e) return sendPortalError(req, res, e);
                 sendJson(req, res, 200, Object.assign({ returnValue: true }, data));
             });
         }
@@ -458,7 +475,7 @@ proxy.start((err, proxyPort) => {
             const contentId = query.contentId;
             if (!contentId) return sendError(req, res, 400, 'contentId requerido');
             return magis.detail(contentId, (e, data) => {
-                if (e) return sendError(req, res, 500, e.message);
+                if (e) return sendPortalError(req, res, e);
                 sendJson(req, res, 200, Object.assign({ returnValue: true }, data));
             });
         }
@@ -511,7 +528,7 @@ proxy.start((err, proxyPort) => {
             }
 
             return magis.getLiveChannels(columnId, pageNum, pageSize, (e, channels, hasMore) => {
-                if (e) return sendError(req, res, 500, e.message);
+                if (e) return sendPortalError(req, res, e);
                 sendJson(req, res, 200, {
                     returnValue: true, channels: channels || [],
                     pageNum: pageNum, hasMore: !!hasMore
@@ -550,7 +567,7 @@ proxy.start((err, proxyPort) => {
 
         if (pathname === '/liveCategories') {
             return magis.getLiveCategories((e, categories) => {
-                if (e) return sendError(req, res, 500, e.message);
+                if (e) return sendPortalError(req, res, e);
                 sendJson(req, res, 200, { returnValue: true, categories: categories || [] });
             });
         }
@@ -576,7 +593,7 @@ proxy.start((err, proxyPort) => {
                 } catch (_) {}
             }
             return magis.fetchM3u('https://raw.githubusercontent.com/AlonDrilich/radio-playlists/main/countries/pe.m3u', (e, st) => {
-                if (e) return sendError(req, res, 500, e.message);
+                if (e) return sendPortalError(req, res, e);
                 sendJson(req, res, 200, { returnValue: true, stations: st || [] });
             });
         }
@@ -595,7 +612,7 @@ proxy.start((err, proxyPort) => {
             if (!channelCode) return sendError(req, res, 400, 'channelCode requerido');
 
             return magis.resolveLive(channelCode, (e, stream) => {
-                if (e) return sendError(req, res, 500, e.message);
+                if (e) return sendPortalError(req, res, e);
                 if (relay.available()) {
                     stream.proxyPath = relay.registerLive(stream);
                     stream.isRelay = true;
@@ -617,7 +634,7 @@ proxy.start((err, proxyPort) => {
             if (!contentId) return sendError(req, res, 400, 'contentId requerido');
 
             return magis.resolve(contentId, seriesId, { trackIndex }, (e, stream) => {
-                if (e) return sendError(req, res, 500, e.message);
+                if (e) return sendPortalError(req, res, e);
 
                 const isHevc = /hevc|h\.?265/i.test(stream.codec || '') || /hevc|h\.?265/i.test(stream.mime || '');
                 const isTs = stream.mime !== 'video/mp4' || (stream.url && stream.url.indexOf('.ts') !== -1);

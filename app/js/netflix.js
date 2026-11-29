@@ -221,21 +221,32 @@
 
   async function fetchJson(endpoint) {
     // 1. Intento HTTP directo a 127.0.0.1:8910 (con tope: una peticion colgada
-    //    no debe dejar la interfaz en "Conectando..." para siempre)
-    try {
-      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
-      let res;
+    //    no debe dejar la interfaz en "Conectando..." para siempre).
+    //    El portal rechaza peticiones de forma intermitente (portal200001): el
+    //    servidor ya reintenta y responde 503 + Retry-After, y aqui se insiste
+    //    un par de veces mas antes de dar el catalogo por perdido.
+    const ATTEMPTS = 3;
+    for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+      let transient = false;
       try {
-        res = await fetch(API_BASE + endpoint, ctrl ? { signal: ctrl.signal } : undefined);
-      } finally {
-        if (timer) clearTimeout(timer);
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
+        let res;
+        try {
+          res = await fetch(API_BASE + endpoint, ctrl ? { signal: ctrl.signal } : undefined);
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+        if (res.ok) {
+          return await res.json();
+        }
+        // 503/502 = el portal no acepta conexiones ahora mismo: vale reintentar.
+        transient = res.status === 503 || res.status === 502 || res.status === 504;
+      } catch (e) {
+        transient = true; // red caida o abortado: tambien se reintenta
       }
-      if (res.ok) {
-        return await res.json();
-      }
-    } catch (e) {
-      // Fallback a Luna si estamos en webOS
+      if (!transient || attempt === ATTEMPTS) break;
+      await new Promise(r => setTimeout(r, 700 * attempt));
     }
 
     // 2. Fallback a Luna Service para webOS
@@ -460,11 +471,21 @@
     rowsContainer.innerHTML = '';
     const box = document.createElement('div');
     box.style.cssText = 'text-align:center;padding:60px 20px;color:#a3a3a3;font-size:18px;line-height:1.8;';
-    box.innerHTML = 'No se pudo conectar con el servidor local de XuperTV.<br>' +
-      '<span style="font-size:14px;color:#737373;">Reintentando automaticamente (intento ' +
+    box.innerHTML = 'No se pudo cargar el catálogo de XuperTV.<br>' +
+      '<span style="font-size:14px;color:#737373;">Reintentando automáticamente (intento ' +
       catalogRetries + ')...</span>';
     rowsContainer.appendChild(box);
-    if (catalogRetries <= 40) setTimeout(loadCatalog, 3000);
+
+    // Distingue "el servidor local no esta" de "el portal no acepta conexiones":
+    // el segundo caso se arregla solo en unos segundos y no hay que tocar nada.
+    fetch(API_BASE + '/ping').then(r => r.ok ? r.json() : null).then(info => {
+      if (!info || !info.returnValue || !box.isConnected) return;
+      box.innerHTML = 'El portal de XuperTV no está aceptando conexiones ahora mismo.<br>' +
+        '<span style="font-size:14px;color:#737373;">El servidor local está bien; ' +
+        'suele volver solo. Reintentando (intento ' + catalogRetries + ')...</span>';
+    }).catch(() => {});
+
+    if (catalogRetries <= 60) setTimeout(loadCatalog, 3000);
   }
 
   function setupBillboard(customItems) {
