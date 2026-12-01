@@ -2,8 +2,11 @@
 // puede estar rechazando la version mientras el otro todavia sirve: se empieza por
 // el que funciono y se prueba el otro ante cualquier fallo (red o codigo de error).
 var preferredHost=null;
+// Tras agotar los reintentos de portal200001 se deja de golpear el portal unos
+// segundos: en una caida global, cada peticion de la interfaz abria 5 intentos.
+var portalCooldownUntil=0;
 function hostOrder(){var out=[],i;for(i=0;i<HOSTS.length;i++)if(HOSTS[i]===preferredHost)out.push(HOSTS[i]);for(i=0;i<HOSTS.length;i++)if(HOSTS[i]!==preferredHost)out.push(HOSTS[i]);return out}
-function post(e,t,r){var n;try{n=encryptBody(JSON.stringify(t))}catch(t){return r(new Error(e+": error cifrando cuerpo: "+t.message))}var hosts=hostOrder(),idx=0,lastErr=null;function attempt(){var h=hosts[idx],done=!1;function fail(err){if(done)return;done=!0,lastErr=err;if(idx+1<hosts.length){idx++;attempt()}else r(lastErr||new Error(e+": el portal no respondio"))}var o=https.request({hostname:h,servername:h,rejectUnauthorized:!0,path:"/api/portalCore/"+e,method:"POST",headers:{apk:APP_ID,apkVer:APK_VER_HEADER,spkgVer:SPKG_VER,"User-Agent":USER_AGENT,"Content-Type":CONTENT_TYPE,"Content-Length":Buffer.byteLength(n)}},function(t){var n=[];t.on("data",function(e){n.push(e)}),t.on("end",function(){if(done)return;var a,i=Buffer.concat(n).toString("utf8");try{a=JSON.parse(i)}catch(n){return fail(new Error(e+": respuesta no JSON ("+t.statusCode+")"))}var o=void 0===a.returnCode||null===a.returnCode?"":String(a.returnCode);if(""!==o&&"0"!==o){var s=new Error(e+" -> "+o+" "+text(a.errorMessage));return s.portalCode=o,fail(s)}if("string"==typeof a.data&&""!==a.data){var u;try{u=decryptBlob(a.data)}catch(t){return fail(new Error(e+": no se pudo descifrar la respuesta ("+t.message+")"))}try{return done=!0,preferredHost=h,r(null,JSON.parse(u))}catch(t){return fail(new Error(e+": respuesta descifrada no JSON"))}}done=!0,preferredHost=h,r(null,void 0!==a.data&&null!==a.data?a.data:a)})});o.setTimeout(REQUEST_TIMEOUT,function(){o.abort()}),o.on("timeout",function(){o.abort(),fail(new Error(e+": el portal no respondio a tiempo"))}),o.on("error",function(t){fail(t)});try{o.write(n),o.end()}catch(err){fail(err)}}attempt()}var badSeeds=new Set();function isSessionError(e){if(!e)return!1;var t=String(e.portalCode||""),r=String(e.errorMessage||e.message||"");return"aaa100083"===t||"aaa100028"===t||"aaa100027"===t||"aaa100029"===t||"aaa100030"===t||/aaa1000|未登录|其他设备|登录|sesi[oó]n|login|token|kick|relogin/i.test(t+" "+r)}function call(e,t,r,n){"function"==typeof r&&(n=r,r={}),r=r||{},enqueue(function(a){var i,o={};for(i in!1!==r.baseFields&&(o.portalCode=PORTAL_CODE,o.userId=session.userId,o.userToken=session.userToken),t)Object.prototype.hasOwnProperty.call(t,i)&&(o[i]=t[i]);var s=deviceDict();for(i in s)Object.prototype.hasOwnProperty.call(s,i)&&(o[i]=s[i]);post(e,o,function(i,o){if(a(),i&&"portal200001"===String(i.portalCode||"")&&((r._busyRetries=(r._busyRetries||0)+1)<=4))return console.log("[magis] portal ocupado en "+e+" (portal200001). Reintento "+r._busyRetries+"/4"),void setTimeout(function(){call(e,t,r,n)},400*r._busyRetries);if(i&&isSessionError(i)&&((r._sessionRetries=(r._sessionRetries||0)+1)<=5))return console.log("[magis] sesión no válida ("+(i.portalCode||i.message)+"). Rotando semilla... (intento "+r._sessionRetries+"/5)"),session.userId&&badSeeds.add(session.userId),session.ready=!1,session.userId="",session.userToken="",session.snToken="",ensureSession(function(a){if(a)return n(i);call(e,t,r,n)});n(i,o)})})}
+function post(e,t,r){var n;try{n=encryptBody(JSON.stringify(t))}catch(t){return r(new Error(e+": error cifrando cuerpo: "+t.message))}var hosts=hostOrder(),idx=0,lastErr=null;function attempt(){var h=hosts[idx],done=!1;function fail(err){if(done)return;done=!0,lastErr=err;if(idx+1<hosts.length){idx++;attempt()}else r(lastErr||new Error(e+": el portal no respondio"))}var o=https.request({hostname:h,servername:h,rejectUnauthorized:!0,path:"/api/portalCore/"+e,method:"POST",headers:{apk:APP_ID,apkVer:APK_VER_HEADER,spkgVer:SPKG_VER,"User-Agent":USER_AGENT,"Content-Type":CONTENT_TYPE,"Content-Length":Buffer.byteLength(n)}},function(t){var n=[];t.on("data",function(e){n.push(e)}),t.on("end",function(){if(done)return;var a,i=Buffer.concat(n).toString("utf8");try{a=JSON.parse(i)}catch(n){return fail(new Error(e+": respuesta no JSON ("+t.statusCode+")"))}var o=void 0===a.returnCode||null===a.returnCode?"":String(a.returnCode);if(""!==o&&"0"!==o){var s=new Error(e+" -> "+o+" "+text(a.errorMessage));return s.portalCode=o,fail(s)}if("string"==typeof a.data&&""!==a.data){var u;try{u=decryptBlob(a.data)}catch(t){return fail(new Error(e+": no se pudo descifrar la respuesta ("+t.message+")"))}try{return done=!0,preferredHost=h,r(null,JSON.parse(u))}catch(t){return fail(new Error(e+": respuesta descifrada no JSON"))}}done=!0,preferredHost=h,r(null,void 0!==a.data&&null!==a.data?a.data:a)})});o.setTimeout(REQUEST_TIMEOUT,function(){o.abort()}),o.on("timeout",function(){o.abort(),fail(new Error(e+": el portal no respondio a tiempo"))}),o.on("error",function(t){fail(t)});try{o.write(n),o.end()}catch(err){fail(err)}}attempt()}var badSeeds=new Set();function isSessionError(e){if(!e)return!1;var t=String(e.portalCode||""),r=String(e.errorMessage||e.message||"");return"aaa100083"===t||"aaa100028"===t||"aaa100027"===t||"aaa100029"===t||"aaa100030"===t||/aaa1000|未登录|其他设备|登录|sesi[oó]n|login|token|kick|relogin/i.test(t+" "+r)}function call(e,t,r,n){"function"==typeof r&&(n=r,r={}),r=r||{},Date.now()<portalCooldownUntil?(function(){var pe=new Error(e+" -> portal200001 (portal no disponible)");pe.portalCode="portal200001",n(pe)}()):enqueue(function(a){var i,o={};for(i in!1!==r.baseFields&&(o.portalCode=PORTAL_CODE,o.userId=session.userId,o.userToken=session.userToken),t)Object.prototype.hasOwnProperty.call(t,i)&&(o[i]=t[i]);var s=deviceDict();for(i in s)Object.prototype.hasOwnProperty.call(s,i)&&(o[i]=s[i]);post(e,o,function(i,o){if(a(),i&&"portal200001"===String(i.portalCode||"")){if((r._busyRetries=(r._busyRetries||0)+1)<=4)return console.log("[magis] portal ocupado en "+e+" (portal200001). Reintento "+r._busyRetries+"/4"),void setTimeout(function(){call(e,t,r,n)},400*r._busyRetries);portalCooldownUntil=Date.now()+5e3}if(i&&isSessionError(i)&&((r._sessionRetries=(r._sessionRetries||0)+1)<=5))return console.log("[magis] sesión no válida ("+(i.portalCode||i.message)+"). Rotando semilla... (intento "+r._sessionRetries+"/5)"),session.userId&&badSeeds.add(session.userId),session.ready=!1,session.userId="",session.userToken="",session.snToken="",ensureSession(function(a){if(a)return n(i);call(e,t,r,n)});n(i,o)})})}
 function fetchGitHubSeeds(cb) {
     https.get('https://raw.githubusercontent.com/xuper-plugin/kino-plugin-xuper/seeds/seeds.json', { timeout: 8000 }, function(res) {
         if (res.statusCode !== 200) return cb(new Error('HTTP ' + res.statusCode + ' seeds'));
@@ -47,12 +50,23 @@ function loadSavedSession() {
 // Crea una sesion anonima nueva contra el portal (no depende del pool de semillas, que el
 // proyecto publica cifrado y este cliente ya no puede abrir). Un unico mint en vuelo.
 var mintWaiters = [], minting = false;
+// Si el portal rechaza la creacion de sesion (portal200001), no se puede reintentar
+// en caliente: cada reintento abre un dispositivo nuevo y el bucle machaca al portal.
+var mintCooldownUntil = 0, mintLastError = null;
+var MINT_COOLDOWN_MS = 8000;
 function mintSession(cb) {
     mintWaiters.push(cb);
     if (minting) return;
     minting = true;
 
     function finish(err) {
+        if (err) {
+            mintLastError = err;
+            mintCooldownUntil = Date.now() + MINT_COOLDOWN_MS;
+        } else {
+            mintLastError = null;
+            mintCooldownUntil = 0;
+        }
         var waiters = mintWaiters;
         mintWaiters = [];
         minting = false;
@@ -161,6 +175,11 @@ function loadSeed(cb) {
     }
 
     // 3) No hay semillas vivas: crear la sesion directamente contra el portal.
+    if (Date.now() < mintCooldownUntil && mintLastError) {
+        // El portal acaba de rechazar la creacion: se devuelve el mismo error sin
+        // abrir otro dispositivo ni golpear de nuevo la puerta.
+        return cb(mintLastError);
+    }
     console.log('[magis] Sin semillas vigentes. Creando sesion anonima propia...');
     mintSession(cb);
 }

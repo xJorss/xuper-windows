@@ -1546,7 +1546,7 @@
       playerSpinner.style.display = 'none';
       alert('Este video no cargó: el servidor del contenido no respondió. Probá con otro título.');
       closePlayer();
-    }, 30000);
+    }, 40000);
   }
 
   function restartRelayAtCurrentPosition(reason) {

@@ -486,7 +486,7 @@ proxy.start((err, proxyPort) => {
             return sendJson(req, res, 200, {
                 returnValue: true,
                 service: 'com.webosflux.xuptertv.fidelity.service',
-                version: '1.6.12',
+                version: '1.6.13',
                 proxyPort: proxy.port(),
                 relayAvailable: relay.available(),
                 relayPort: relay.port(),
