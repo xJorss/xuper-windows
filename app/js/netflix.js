@@ -1188,6 +1188,22 @@
   let durPollTimer = null;
 
   async function openPlayer(item, episode, resumeTime = 0) {
+    // El boton "Reproducir" del billboard y del modal pueden llegar sin episodio
+    // aunque el titulo sea una serie, y /resolve exige el contentId del capitulo
+    // (el portal responde portal100008 节目不存在). Se resuelve el primero aqui.
+    if (!episode && (item.kind === 'serie' || item.type === 'teleplay' || (item.category && item.category.includes('serie')))) {
+      if (!item.episodes || !item.episodes.length) {
+        const det = await fetchJson('/detail?contentId=' + encodeURIComponent(item.id));
+        if (det && det.returnValue && det.episodes && det.episodes.length) item.episodes = det.episodes;
+      }
+      if (!item.episodes || !item.episodes.length) {
+        alert('Esta serie no tiene capítulos disponibles.');
+        return;
+      }
+      episode = item.episodes[0];
+      currentEpisode = episode;
+    }
+
     stopRadioIfActive();
     modalBackdrop.style.display = 'none';
     closeLiveDrawer();
@@ -1228,6 +1244,8 @@
     // Inicializar siempre en 0
     currentSeekOffset = 0;
     lastRelayRestartAt = 0;
+    relayRestarts = 0;
+    playerStartFailures = 0;
     pendingResumeTime = (resumeTime && resumeTime > 5) ? Math.floor(resumeTime) : 0;
 
     checkNextEpisodeButton(item, episode);
@@ -1319,6 +1337,7 @@
       }
     }
     showControls();
+    armPlayerWatchdog();
     setTimeout(() => {
       if (btnPlayPause) {
         btnPlayPause.focus({ preventScroll: true });
@@ -1467,6 +1486,9 @@
   });
 
     videoElem.addEventListener('playing', () => {
+    clearPlayerWatchdog();
+    relayRestarts = 0;
+    playerStartFailures = 0;
     playerSpinner.style.display = 'none';
     btnPlayPause.innerHTML = '⏸';
     btnPlayPause.setAttribute('aria-label', 'Pausar');
@@ -1485,20 +1507,67 @@
   // el video puede quedar "colgado" y play/pause dejan de responder. Reiniciamos el
   // relay desde el punto exacto donde ibamos, con un freno para no hacerlo en bucle.
   let lastRelayRestartAt = 0;
+  let relayRestarts = 0;
+
+  // Si ffmpeg no arranca (el CDN del portal no responde, responde 502/504 o el
+  // navegador se queda esperando cabeceras), el <video> no dispara 'error' y el
+  // spinner giraba para siempre. Un reloj comprueba que el video arranco de verdad:
+  // reintenta una vez y, si tampoco, avisa y cierra en lugar de mentir.
+  let playerWatchdogTimer = null;
+  let playerStartFailures = 0;
+
+  function clearPlayerWatchdog() {
+    if (playerWatchdogTimer) {
+      clearTimeout(playerWatchdogTimer);
+      playerWatchdogTimer = null;
+    }
+  }
+
+  function armPlayerWatchdog() {
+    clearPlayerWatchdog();
+    playerWatchdogTimer = setTimeout(() => {
+      playerWatchdogTimer = null;
+      if (!playerView || playerView.style.display === 'none') return;
+      if (videoElem.readyState >= 3 || (!videoElem.paused && videoElem.currentTime > 1)) return;
+      if (playerStartFailures < 1 && isRelayStream && currentStream) {
+        playerStartFailures++;
+        console.log('[Player] El stream no arrancó; reintentando una vez');
+        seekToSeconds(currentSeekOffset);
+        armPlayerWatchdog();
+        return;
+      }
+      playerSpinner.style.display = 'none';
+      alert('Este video no cargó: el servidor del contenido no respondió. Probá con otro título.');
+      closePlayer();
+    }, 30000);
+  }
+
   function restartRelayAtCurrentPosition(reason) {
     if (!isRelayStream || isLiveMode || isSeeking || !currentStream) return;
     const now = Date.now();
     if (now - lastRelayRestartAt < 5000) return;
+    if (relayRestarts >= 6) {
+      console.log('[Player] Demasiados reinicios del relay; se muestra el aviso');
+      clearPlayerWatchdog();
+      playerSpinner.style.display = 'none';
+      alert('Se cortó la reproducción: el servidor del contenido no responde. Probá con otro título.');
+      closePlayer();
+      return;
+    }
     const cur = currentSeekOffset + (videoElem.currentTime || 0);
     if (cur < 1) return;
     lastRelayRestartAt = now;
-    console.log('[Player] Stream interrumpido (' + reason + '), reanudando en ' + Math.floor(cur) + 's');
+    relayRestarts++;
+    console.log('[Player] Stream interrumpido (' + reason + '), reanudando en ' + Math.floor(cur) + 's' +
+      ' (intento ' + relayRestarts + '/6)');
     seekToSeconds(cur);
+    armPlayerWatchdog();
   }
   videoElem.addEventListener('error', () => restartRelayAtCurrentPosition('error'));
   videoElem.addEventListener('stalled', () => restartRelayAtCurrentPosition('stalled'));
 
   function closePlayer() {
+    clearPlayerWatchdog();
     const cur = currentSeekOffset + (videoElem.currentTime || 0);
     if (!isLiveMode && cur > 10) {
       saveRecentWatch(currentItem, currentEpisode, cur, currentDuration);

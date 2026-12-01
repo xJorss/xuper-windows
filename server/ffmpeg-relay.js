@@ -16,6 +16,11 @@ const MAX_SESSIONS = 50;                 // tope de memoria del mapa
 const MAX_CONCURRENT = 3;                // ffmpeg simultaneos (una pestaña por stream)
 const LIVE_THREADS = '2';                // el transcode en vivo no debe comerse el CPU
 
+// El origen (CDN del portal) a veces tarda o se queda mudo a mitad de stream. Sin
+// estos dos topes el navegador se queda girando para siempre sin saber que fallo.
+const START_TIMEOUT_MS = 25 * 1000;      // ffmpeg sin entregar video: se aborta
+const STALL_TIMEOUT_MS = 30 * 1000;      // stream ya abierto sin datos: se corta
+
 // token -> { url, headers, audio, hevc, isLive, at, duration, proc }
 const sessions = new Map();
 let lastToken = null;
@@ -133,6 +138,9 @@ function buildArgs(session, startTime, audioTrack) {
 
     if (/^https?:\/\//i.test(session.url)) {
         args.push('-rw_timeout', session.isLive ? '10000000' : '15000000');
+        // El CDN corta conexiones idle y a veces devuelve un 5xx pasajero: ffmpeg
+        // reconecta solo en vez de morir y dejar al reproductor sin video.
+        args.push('-reconnect', '1', '-reconnect_streamed', '1', '-reconnect_delay_max', '4');
         if (ua) args.push('-user_agent', ua);
         if (rest) args.push('-headers', rest);
     }
@@ -251,63 +259,124 @@ const server = http.createServer((req, res) => {
     evictOldestRunning();
 
     session.at = Date.now();
-    const ff = spawn(FFMPEG, buildArgs(session, startTime, audioTrack), {
-        stdio: ['ignore', 'pipe', 'pipe'],
-        windowsHide: true
-    });
-    session.proc = ff;
 
     let headerSent = false;
+    let closed = false;
+    let lastDataAt = Date.now();
+    let ff = null;
+    let attempt = 0;
+    const MAX_START_ATTEMPTS = 4;
+    let startWatchdog = null;
 
-    ff.on('error', (err) => {
-        log('Error lanzando ffmpeg:', err.message);
-        if (!headerSent) {
-            res.writeHead(500, cors);
-            headerSent = true;
+    // Con el video ya en marcha, si el origen se queda mudo se corta la respuesta: el
+    // navegador dispara 'stalled'/'error' y el reproductor reanuda donde iba.
+    const stallWatchdog = setInterval(() => {
+        if (closed || !headerSent || !ff) return;
+        if (Date.now() - lastDataAt > STALL_TIMEOUT_MS) {
+            log('stream mudo durante ' + (STALL_TIMEOUT_MS / 1000) + 's, se corta para que el reproductor reanude');
+            try { ff.kill('SIGKILL'); } catch (_) {}
+            try { res.end(); } catch (_) {}
         }
-        res.end();
-    });
+    }, 5000);
 
-    ff.stderr.on('data', (d) => {
-        const s = d.toString().trim();
-        const m = s.match(/Duration:\s*(\d{2}):(\d{2}):(\d{2}(?:\.\d+)?)/);
-        if (m) {
-            const sec = parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 + parseFloat(m[3]);
-            session.duration = Math.round(sec);
-            log('Duracion detectada:', session.duration, 'segundos');
-        }
-        if (s && !s.includes('frame=')) log('ffmpeg:', s);
-    });
+    function cleanup() {
+        closed = true;
+        if (startWatchdog) clearTimeout(startWatchdog);
+        clearInterval(stallWatchdog);
+        if (ff && session.proc === ff) session.proc = null;
+    }
 
-    ff.stdout.on('data', (chunk) => {
-        if (!headerSent) {
-            res.writeHead(200, Object.assign({
-                'Content-Type': 'video/mp4',
-                'Accept-Ranges': 'none',
-                'Cache-Control': 'no-cache',
-                'Connection': 'close'
-            }, cors));
-            headerSent = true;
-        }
-        if (!res.write(chunk)) {
-            ff.stdout.pause();
-            res.once('drain', () => ff.stdout.resume());
-        }
-    });
+    // Cierra la respuesta con un estado claro cuando ffmpeg nunca llego a entregar
+    // video: sin esto el reproductor se queda girando para siempre.
+    function fail(status, message) {
+        if (closed || headerSent) return;
+        headerSent = true;
+        try {
+            res.writeHead(status, Object.assign({ 'Content-Type': 'text/plain; charset=utf-8' }, cors));
+        } catch (_) {}
+        try { res.end(message || ''); } catch (_) {}
+    }
 
-    ff.on('close', () => {
-        if (session.proc === ff) session.proc = null;
-        if (!headerSent) {
-            res.writeHead(502, cors);
-            headerSent = true;
-        }
-        res.end();
-    });
+    function retryLater() {
+        setTimeout(() => { if (!closed && !headerSent) launch(); }, 600 * attempt);
+    }
+
+    // El CDN del portal tira ECONNRESET al abrir la conexion de forma pasajera (un
+    // ~10-20% de los titulos): se reintenta el arranque completo antes de rendirse.
+    function launch() {
+        attempt++;
+        const proc = spawn(FFMPEG, buildArgs(session, startTime, audioTrack), {
+            stdio: ['ignore', 'pipe', 'pipe'],
+            windowsHide: true
+        });
+        ff = proc;
+        session.proc = proc;
+        lastDataAt = Date.now();
+
+        if (startWatchdog) clearTimeout(startWatchdog);
+        startWatchdog = setTimeout(() => {
+            if (closed || headerSent) return;
+            log('ffmpeg no entrego datos en ' + (START_TIMEOUT_MS / 1000) + 's, se cancela el stream');
+            try { proc.kill('SIGKILL'); } catch (_) {}
+            fail(504, 'el origen no respondio');
+        }, START_TIMEOUT_MS);
+
+        proc.on('error', (err) => {
+            log('Error lanzando ffmpeg:', err.message);
+            if (!headerSent && attempt < MAX_START_ATTEMPTS) return retryLater();
+            fail(500, 'no se pudo lanzar ffmpeg');
+        });
+
+        proc.stderr.on('data', (d) => {
+            const s = d.toString().trim();
+            const m = s.match(/Duration:\s*(\d{2}):(\d{2}):(\d{2}(?:\.\d+)?)/);
+            if (m) {
+                const sec = parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 + parseFloat(m[3]);
+                session.duration = Math.round(sec);
+                log('Duracion detectada:', session.duration, 'segundos');
+            }
+            if (s && !s.includes('frame=')) log('ffmpeg:', s);
+        });
+
+        proc.stdout.on('data', (chunk) => {
+            lastDataAt = Date.now();
+            if (!headerSent) {
+                res.writeHead(200, Object.assign({
+                    'Content-Type': 'video/mp4',
+                    'Accept-Ranges': 'none',
+                    'Cache-Control': 'no-cache',
+                    'Connection': 'close'
+                }, cors));
+                headerSent = true;
+            }
+            if (!res.write(chunk)) {
+                proc.stdout.pause();
+                res.once('drain', () => proc.stdout.resume());
+            }
+        });
+
+        proc.on('close', (code) => {
+            if (closed) return;
+            if (!headerSent) {
+                if (attempt < MAX_START_ATTEMPTS) {
+                    log('ffmpeg salio con codigo', code, 'sin video; reintento ' + attempt + '/' + (MAX_START_ATTEMPTS - 1));
+                    return retryLater();
+                }
+                log('ffmpeg salio con codigo', code, 'sin entregar video');
+                return fail(502, 'el origen no respondio');
+            }
+            if (code !== 0) log('ffmpeg salio con codigo', code, 'a mitad del stream');
+            cleanup();
+            try { res.end(); } catch (_) {}
+        });
+    }
 
     res.on('close', () => {
-        try { ff.kill('SIGKILL'); } catch (_) {}
-        if (session.proc === ff) session.proc = null;
+        cleanup();
+        try { if (ff) ff.kill('SIGKILL'); } catch (_) {}
     });
+
+    launch();
 });
 
 server.on('error', (err) => {
