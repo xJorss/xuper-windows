@@ -340,6 +340,13 @@ const server = http.createServer((req, res) => {
 
         proc.stdout.on('data', (chunk) => {
             lastDataAt = Date.now();
+            // El reloj de parada (o el cierre del cliente) puede haber cerrado la
+            // respuesta mientras ffmpeg aun tenia datos en el pipe: escribir ahi
+            // lanzaba ERR_STREAM_WRITE_AFTER_END y tumbaba el relay entero.
+            if (closed || res.writableEnded || res.destroyed) {
+                try { proc.stdout.pause(); } catch (_) {}
+                return;
+            }
             if (!headerSent) {
                 res.writeHead(200, Object.assign({
                     'Content-Type': 'video/mp4',
@@ -349,9 +356,14 @@ const server = http.createServer((req, res) => {
                 }, cors));
                 headerSent = true;
             }
-            if (!res.write(chunk)) {
-                proc.stdout.pause();
-                res.once('drain', () => proc.stdout.resume());
+            try {
+                if (!res.write(chunk)) {
+                    proc.stdout.pause();
+                    res.once('drain', () => proc.stdout.resume());
+                }
+            } catch (_) {
+                cleanup();
+                try { proc.kill('SIGKILL'); } catch (_) {}
             }
         });
 

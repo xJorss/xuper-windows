@@ -4,6 +4,7 @@
 
 # Estado local generado al ejecutar la aplicación
 /server/session.json
+/server/catalog-cache.json
 /server/server.pid
 /server/seeds.json
 

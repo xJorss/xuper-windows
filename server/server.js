@@ -41,6 +41,63 @@ for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
 }
 process.on('exit', clearPidFile);
 
+// Catalogo de la ultima vez que el portal respondio bien, por seccion. Si el
+// portal cierra por completo, la app arranca con esto en lugar de quedarse vacia.
+const CATALOG_CACHE_FILE = path.join(__dirname, 'catalog-cache.json');
+const CATALOG_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+function readCatalogFile() {
+    try {
+        if (!fs.existsSync(CATALOG_CACHE_FILE)) return null;
+        const raw = fs.readFileSync(CATALOG_CACHE_FILE, 'utf8').replace(/^\uFEFF/, '');
+        return JSON.parse(raw);
+    } catch (_) {
+        return null;
+    }
+}
+
+function readCatalogCache(root) {
+    const file = readCatalogFile();
+    const entry = file && file.roots && file.roots[root];
+    if (!entry || !entry.items || !entry.items.length) return null;
+    if (Date.now() - (entry.savedAt || 0) > CATALOG_CACHE_TTL_MS) return null;
+    return { root: root, items: entry.items, cached: true };
+}
+
+function writeCatalogCache(root, data) {
+    if (!data || !data.items || !data.items.length) return;
+    try {
+        const file = readCatalogFile() || { roots: {} };
+        file.roots = file.roots || {};
+        file.roots[root] = { savedAt: Date.now(), items: data.items };
+        const tmp = CATALOG_CACHE_FILE + '.tmp';
+        fs.writeFileSync(tmp, JSON.stringify(file), 'utf8');
+        fs.renameSync(tmp, CATALOG_CACHE_FILE);
+    } catch (_) { /* sin disco o permisos: se sigue sin cache */ }
+}
+
+// Busqueda sobre el catalogo guardado: el portal caido no debe dejar sin buscador.
+function searchCatalogCache(value) {
+    const needle = String(value || '').trim().toLowerCase();
+    if (!needle) return [];
+    const file = readCatalogFile();
+    if (!file || !file.roots) return [];
+    const seen = new Set();
+    const out = [];
+    for (const root of Object.keys(file.roots)) {
+        const entry = file.roots[root];
+        const items = (entry && entry.items) || [];
+        for (const it of items) {
+            if (!it || !it.id || seen.has(it.id)) continue;
+            if (String(it.title || '').toLowerCase().indexOf(needle) === -1) continue;
+            seen.add(it.id);
+            out.push(it);
+            if (out.length >= 40) return out;
+        }
+    }
+    return out;
+}
+
 // Token efimero por arranque: protege los endpoints que cambian estado frente a
 // peticiones disparadas desde cualquier pagina web abierta en el navegador.
 const LOCAL_TOKEN = crypto.randomBytes(16).toString('hex');
@@ -429,7 +486,7 @@ proxy.start((err, proxyPort) => {
             return sendJson(req, res, 200, {
                 returnValue: true,
                 service: 'com.webosflux.xuptertv.fidelity.service',
-                version: '1.6.11',
+                version: '1.6.12',
                 proxyPort: proxy.port(),
                 relayAvailable: relay.available(),
                 relayPort: relay.port(),
@@ -458,7 +515,17 @@ proxy.start((err, proxyPort) => {
         if (pathname === '/home') {
             const root = query.root || 'movies';
             return magis.home(root, (e, data) => {
-                if (e) return sendPortalError(req, res, e);
+                if (e) {
+                    // El portal a veces cierra del todo (portal200001 en ola): el
+                    // catalogo guardado del ultimo arranque bueno mantiene la app
+                    // usable en vez de dejar la pantalla en blanco.
+                    const stale = readCatalogCache(root);
+                    if (stale) {
+                        return sendJson(req, res, 200, Object.assign({ returnValue: true, stale: true }, stale));
+                    }
+                    return sendPortalError(req, res, e);
+                }
+                writeCatalogCache(root, data);
                 sendJson(req, res, 200, Object.assign({ returnValue: true }, data));
             });
         }
@@ -466,7 +533,15 @@ proxy.start((err, proxyPort) => {
         if (pathname === '/search') {
             const val = query.value || '';
             return magis.search(val, (e, data) => {
-                if (e) return sendPortalError(req, res, e);
+                if (e) {
+                    // Mismo criterio que /home: sin portal se busca en el catalogo
+                    // guardado, para que el buscador no muera durante una caida.
+                    const items = searchCatalogCache(val);
+                    if (items.length) {
+                        return sendJson(req, res, 200, { returnValue: true, items: items, cached: true });
+                    }
+                    return sendPortalError(req, res, e);
+                }
                 sendJson(req, res, 200, Object.assign({ returnValue: true }, data));
             });
         }

@@ -441,9 +441,11 @@
   let catalogRetries = 0;
 
   async function loadCatalog() {
+    let servedStale = false;
     const results = await Promise.all(CATALOG_ROOTS.map(async r => {
       const data = await fetchJson('/home?root=' + r);
       if (data && data.items && data.items.length) {
+        if (data.stale) servedStale = true;
         catalog[r] = data.items;
         data.items.forEach(it => {
           if (it && it.id) allCatalogMap.set(it.id, it);
@@ -457,6 +459,9 @@
       catalogRetries = 0;
       setupBillboard();
       renderRails();
+      // Catalogo servido desde cache = el portal no respondio: se vuelve a pedir
+      // en segundo plano hasta recuperar el catalogo real, sin tocar la pantalla.
+      if (servedStale) setTimeout(loadCatalog, 30000);
       return;
     }
 
@@ -485,7 +490,9 @@
         'suele volver solo. Reintentando (intento ' + catalogRetries + ')...</span>';
     }).catch(() => {});
 
-    if (catalogRetries <= 60) setTimeout(loadCatalog, 3000);
+    // Reintento indefinido con espera creciente: si el portal vuelve a las dos
+    // horas, la app se recupera sola sin reiniciar nada.
+    setTimeout(loadCatalog, Math.min(3000 * Math.min(catalogRetries, 5), 15000));
   }
 
   function setupBillboard(customItems) {
