@@ -9,7 +9,8 @@
   <link rel="icon" type="image/x-icon" href="images/icon.ico">
   <link rel="icon" type="image/png" href="images/icon.png">
   <link rel="shortcut icon" href="images/icon.png">
-  <link rel="stylesheet" href="css/netflix.css">
+  <link rel="stylesheet" href="css/netflix.css?v=__XUPER_BUILD__">
+  <link rel="stylesheet" href="css/design.css?v=__XUPER_BUILD__">
 </head>
 
 <body>
@@ -122,7 +123,7 @@
     <!-- Resumen y Cuadrícula -->
     <div class="nf-search-summary" id="nf-search-summary">
       <span>Explorando títulos</span>
-      <span id="nf-search-count" style="color:var(--red); font-size:14px;">0 encontrados</span>
+      <span id="nf-search-count">0 encontrados</span>
     </div>
     <div id="nf-search-grid" class="nf-search-grid">
       <!-- Cards generadas dinámicamente -->
@@ -147,16 +148,16 @@
         <p class="nf-billboard-desc" id="nf-bb-desc">Cargando catálogo en alta definición directamente desde los
           servidores de Xuper TV NF...</p>
         <div class="nf-billboard-actions">
-          <button class="nf-btn nf-btn-play" id="nf-btn-bb-play"><span style="font-size:20px;">▶</span>
+          <button class="nf-btn nf-btn-play" id="nf-btn-bb-play"><span class="nf-btn-glyph">▶</span>
             Reproducir</button>
-          <button class="nf-btn nf-btn-info" id="nf-btn-bb-info"><span style="font-size:20px;">ℹ</span> Más
+          <button class="nf-btn nf-btn-info" id="nf-btn-bb-info"><span class="nf-btn-glyph">ℹ</span> Más
             información</button>
         </div>
       </div>
     </section>
 
     <main class="nf-main-content" id="nf-rows-container">
-      <div style="text-align: center; padding: 60px 20px; color: #a3a3a3; font-size: 18px;">
+      <div class="nf-loading">
         Conectando con el servidor Xuper TV NF...
       </div>
     </main>
@@ -171,12 +172,12 @@
         <span>📺 Canales de Televisión en Vivo</span>
         <span class="nf-live-badge"><span class="nf-live-dot"></span> EN DIRECTO</span>
       </div>
-      <div class="nf-search-box" style="width: 280px;">
+      <div class="nf-search-box nf-search-box-wide">
         <svg class="nf-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" id="nf-live-search" class="nf-search-input" style="width: 220px;"
+        <input type="text" id="nf-live-search" class="nf-search-input"
           placeholder="Buscar canal...">
       </div>
     </div>
@@ -191,15 +192,14 @@
     <div class="nf-section-header">
       <div class="nf-section-title">
         <span>📻 Radios del Perú en Vivo</span>
-        <span style="font-size: 13px; color: #60a5fa; font-weight: 600; margin-left: 8px;">Transmisión Online
-          24/7</span>
+        <span class="nf-section-subtitle">Transmisión online 24/7</span>
       </div>
-      <div class="nf-search-box" style="width: 280px;">
+      <div class="nf-search-box nf-search-box-wide">
         <svg class="nf-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" id="nf-radio-search" class="nf-search-input" style="width: 220px;"
+        <input type="text" id="nf-radio-search" class="nf-search-input"
           placeholder="Buscar radio (Oxigeno, RPP...)...">
       </div>
     </div>
@@ -216,7 +216,7 @@
         <div class="nf-modal-hero-grad">
           <h2 class="nf-modal-title" id="nf-modal-title">Título</h2>
           <div class="nf-billboard-actions">
-            <button class="nf-btn nf-btn-play nf-focusable" id="nf-btn-modal-play" tabindex="0"><span style="font-size:20px;">▶</span>
+            <button class="nf-btn nf-btn-play nf-focusable" id="nf-btn-modal-play" tabindex="0"><span class="nf-btn-glyph">▶</span>
               Reproducir</button>
             <button class="nf-btn nf-btn-info nf-focusable" id="nf-btn-modal-fav" tabindex="0">⭐ Favorito</button>
           </div>
@@ -235,8 +235,8 @@
           </div>
           <div class="nf-modal-info">
             <div>Géneros: <span id="nf-modal-genres">—</span></div>
-            <div style="margin-top:6px;">Director: <span id="nf-modal-director">—</span></div>
-            <div style="margin-top:6px;">Elenco: <span id="nf-modal-actors">—</span></div>
+            <div>Director: <span id="nf-modal-director">—</span></div>
+            <div>Elenco: <span id="nf-modal-actors">—</span></div>
           </div>
         </div>
 
@@ -261,7 +261,7 @@
     <div class="nf-options-card">
       <div class="nf-options-header">
         <h3>Ajustes de Reproducción</h3>
-        <button class="nf-modal-close nf-focusable" style="position:static;" id="nf-options-close" tabindex="0" title="Cerrar Ajustes" aria-label="Cerrar ajustes">✕</button>
+        <button class="nf-modal-close nf-close-inline nf-focusable" id="nf-options-close" tabindex="0" title="Cerrar Ajustes" aria-label="Cerrar ajustes">✕</button>
       </div>
 
       <div class="nf-opt-group">
@@ -313,7 +313,7 @@
     <div class="nf-live-drawer" id="nf-live-drawer">
       <div class="nf-live-drawer-header">
         <div class="nf-live-drawer-title">📺 Guía de Canales</div>
-        <button class="nf-modal-close" style="position:static; width:30px; height:30px;"
+        <button class="nf-modal-close nf-close-inline nf-close-sm"
           id="nf-live-drawer-close" aria-label="Cerrar guía de canales">✕</button>
       </div>
       <div class="nf-live-drawer-list" id="nf-live-drawer-list"></div>
@@ -323,7 +323,7 @@
       <div class="nf-player-top">
         <button class="nf-btn-back nf-focusable" id="nf-btn-close-player" tabindex="0">← <span class="nf-player-title"
             id="nf-player-title"></span></button>
-        <span class="nf-live-badge" id="nf-player-live-badge" style="display:none; margin-left: 15px;"><span
+        <span class="nf-live-badge" id="nf-player-live-badge" style="display:none;"><span
             class="nf-live-dot"></span> EN VIVO</span>
       </div>
       <div class="nf-player-bottom">
@@ -337,7 +337,7 @@
         </div>
         <div class="nf-player-buttons-row">
           <div class="nf-player-left-btns">
-            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-playpause" tabindex="0" style="font-size:24px;" title="Reproducir / Pausar (Espacio)" aria-label="Reproducir o pausar">▶</button>
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-playpause" tabindex="0" title="Reproducir / Pausar (Espacio)" aria-label="Reproducir o pausar">▶</button>
             <button class="nf-quick-jump-pill nf-focusable" id="nf-btn-back5m" tabindex="0" title="Retroceder 5 minutos">-5m</button>
             <button class="nf-quick-jump-pill nf-focusable" id="nf-btn-back10" tabindex="0" title="Retroceder 10 segundos">↺ 10s</button>
             <button class="nf-quick-jump-pill nf-focusable" id="nf-btn-fwd10" tabindex="0" title="Adelantar 10 segundos">↻ 10s</button>
@@ -358,11 +358,10 @@
             <button class="nf-ctrl-pill nf-focusable" id="nf-btn-next-ch" tabindex="0" title="Canal Siguiente" style="display:none;">Canal ▶</button>
 
             <button class="nf-ctrl-btn nf-focusable" id="nf-btn-nextep" tabindex="0" title="Siguiente Episodio" aria-label="Siguiente episodio"
-              style="font-size:18px; display:none;">⏭</button>
+              style="display:none;">⏭</button>
             <button class="nf-ctrl-pill nf-focusable" id="nf-btn-options" tabindex="0" title="Ajustes de Audio y Subtítulos"><span>🌐</span> <span>Audio y Subtítulos</span></button>
-            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-pip" tabindex="0" title="Ventana Flotante (P)" aria-label="Ventana flotante" style="font-size:18px;">⧉</button>
-            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-fullscreen" tabindex="0" title="Pantalla Completa (F)" aria-label="Pantalla completa"
-              style="font-size:18px;">⛶</button>
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-pip" tabindex="0" title="Ventana Flotante (P)" aria-label="Ventana flotante">⧉</button>
+            <button class="nf-ctrl-btn nf-focusable" id="nf-btn-fullscreen" tabindex="0" title="Pantalla Completa (F)" aria-label="Pantalla completa">⛶</button>
           </div>
         </div>
       </div>
@@ -389,7 +388,7 @@
       </div>
     </div>
     <div class="nf-radio-bar-ctrls">
-      <button class="nf-ctrl-btn nf-focusable" id="nf-radio-playpause" tabindex="0" title="Reproducir / Pausar (Enter / Espacio)" aria-label="Reproducir o pausar radio" style="font-size: 24px;">⏸</button>
+      <button class="nf-ctrl-btn nf-focusable" id="nf-radio-playpause" tabindex="0" title="Reproducir / Pausar (Enter / Espacio)" aria-label="Reproducir o pausar radio">⏸</button>
       <div class="nf-radio-vol-wrapper nf-focusable" id="nf-radio-vol-wrapper" tabindex="0" role="slider" aria-label="Volumen" title="Volumen: Clic o flechas para ajustar">
         <div class="nf-radio-vol-track">
           <div class="nf-radio-vol-progress" id="nf-radio-vol-progress" style="width: 100%;"></div>
@@ -397,15 +396,22 @@
         </div>
         <div class="nf-radio-vol-tooltip" id="nf-radio-vol-tooltip">100%</div>
       </div>
-      <button class="nf-ctrl-btn nf-focusable" id="nf-radio-close" tabindex="0" style="font-size: 18px;" title="Cerrar Radio">✕</button>
+      <button class="nf-ctrl-btn nf-focusable" id="nf-radio-close" tabindex="0" title="Cerrar Radio">✕</button>
     </div>
     <audio id="nf-radio-audio" preload="none"></audio>
   </div>
 
-  <script src="js/webOSTV.js"></script>
+  <script src="js/webOSTV.js?v=__XUPER_BUILD__"></script>
   <!-- hls.js: bundle minificado, sin numero de version visible en el archivo -->
-  <script src="js/hls.min.js"></script>
-  <script src="js/netflix.js"></script>
+  <script src="js/hls.min.js?v=__XUPER_BUILD__"></script>
+  <!-- La ventana de la app reutiliza perfil, y Brave restauraba la posicion de
+       scroll de la sesion anterior: la app abria a media pagina. Se fuerza
+       arriba al cargar. -->
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.addEventListener('load', function () { window.scrollTo(0, 0); });
+  </script>
+  <script src="js/netflix.js?v=__XUPER_BUILD__"></script>
 </body>
 
 </html>

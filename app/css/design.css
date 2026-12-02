@@ -1,0 +1,2032 @@
+/* ============================================================
+   XuperTV — capa de diseño
+   ------------------------------------------------------------
+   Se carga DESPUÉS de netflix.css. netflix.css queda como
+   estructura de respaldo (el JS depende de sus 119 clases nf-*),
+   pero el aspecto lo manda este archivo: un solo juego de tokens,
+   una sola escala tipográfica y un solo sistema de foco.
+
+   Reglas de la casa:
+   - Ningún componente escribe un color, radio o tamaño suelto:
+     todo sale de :root.
+   - El foco es un anillo de acento, no un scale global. El scale
+     global de netflix.css movía la interfaz entera al navegar con
+     teclado y se anula más abajo.
+   - Las reglas con !important existen solo para pisar los
+     !important heredados de netflix.css (foco y estados).
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Superficies: 1 fondo, 3 niveles, 1 línea */
+  --bg: #0a0a0d;
+  --bg-deep: #060609;
+  --surface-1: #131318;
+  --surface-2: #1a1a21;
+  --surface-3: #24242d;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Texto: 3 niveles, sin grises intermedios inventados */
+  --text: #f5f5f7;
+  --text-muted: #a3a3af;
+  --text-dim: #74747f;
+
+  /* Acento único + estado en vivo */
+  --accent: #e50914;
+  --accent-hi: #ff2d3c;
+  --accent-soft: rgba(229, 9, 20, 0.14);
+  --ok: #46d369;
+
+  /* Compatibilidad con netflix.css */
+  --bg-card: var(--surface-1);
+  --red: var(--accent);
+  --red-hover: var(--accent-hi);
+  --border: var(--line-strong);
+
+  /* Espacio: escala de 4 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  /* Tipografía: 8 pasos, mínimo 12px */
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-md: 14px;
+  --t-lg: 16px;
+  --t-xl: 20px;
+  --t-2xl: 26px;
+  --t-3xl: 34px;
+  --t-4xl: 46px;
+
+  /* Radios: 4 + píldora */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  /* Sombras: 3 */
+  --shadow-1: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --shadow-2: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --shadow-3: 0 30px 80px rgba(0, 0, 0, 0.75);
+
+  /* Movimiento: 2 duraciones */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* Métricas de página */
+  --nav-h: 72px;
+  --gutter: 4%;
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+/* ---------- Base ---------- */
+
+/* El documento scrollea en html, no en body: así el reinicio de scroll al
+   abrir y el scrollIntoView del teclado apuntan al mismo contenedor. */
+html {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+body {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  background: radial-gradient(120% 55% at 50% -12%, rgba(229, 9, 20, 0.09), transparent 60%), var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: var(--t-md);
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border: 2px solid var(--bg-deep);
+  border-radius: var(--r-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #35353f;
+}
+
+/* ---------- Foco: un solo anillo, sin scale ---------- */
+
+/* netflix.css aplicaba scale(1.02) y z-index 80 a cualquier :focus-visible.
+   Eso movía filas, botones y tarjetas al navegar con teclado. Se anula y
+   cada componente dibuja su propio anillo. */
+.nf-focus,
+:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: var(--ring) !important;
+  transform: none !important;
+  z-index: auto !important;
+  transition: none !important;
+}
+
+/* Los inputs no llevan anillo de caja: el contenedor marca el foco. */
+.nf-jump-input.nf-focus,
+.nf-jump-input:focus-visible,
+.nf-search-input-main.nf-focus,
+.nf-search-input-main:focus-visible {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* ---------- Barra superior ---------- */
+
+.nf-navbar {
+  height: var(--nav-h);
+  padding: 0 var(--gutter);
+  gap: var(--s5);
+  background: linear-gradient(180deg, rgba(6, 6, 9, 0.92) 0%, rgba(6, 6, 9, 0.35) 55%, rgba(6, 6, 9, 0) 100%);
+  transition: background var(--dur-2) var(--ease), backdrop-filter var(--dur-2) var(--ease);
+}
+
+.nf-navbar.scrolled {
+  background: rgba(10, 10, 13, 0.88);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.nf-nav-left {
+  gap: var(--s6);
+  min-width: 0;
+}
+
+.nf-logo img {
+  height: 34px;
+  border-radius: var(--r-sm);
+}
+
+.nf-logo-text {
+  font-size: var(--t-xl);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.nf-nav-links {
+  gap: var(--s1);
+}
+
+.nf-nav-link {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-size: var(--t-md);
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
+}
+
+.nf-nav-link:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.nf-nav-link.active,
+.nf-nav-link.active:hover {
+  color: var(--text) !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  font-weight: 600;
+}
+
+.nf-nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 1px;
+  height: 2px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+
+.nf-nav-link.nf-focus,
+.nf-nav-link:focus-visible {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-bottom: none !important;
+  box-shadow: var(--ring) !important;
+  text-shadow: none !important;
+}
+
+.nf-nav-right {
+  gap: var(--s4);
+}
+
+/* Caja de búsqueda de la barra */
+/* Las tres cajas de búsqueda llevan ancho en línea desde index.html; el
+   !important es la única forma de gobernarlas desde la hoja. */
+.nf-search-box {
+  width: 260px !important;
+  height: 38px;
+  padding: 0 14px;
+  gap: var(--s2);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  transition: border-color var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
+}
+
+.nf-search-box:focus-within {
+  width: 260px !important;
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
+.nf-search-icon {
+  width: 15px;
+  height: 15px;
+  margin-right: 0;
+  color: var(--text-dim);
+  transition: color var(--dur-1) var(--ease);
+}
+
+.nf-search-box:focus-within .nf-search-icon {
+  color: var(--text);
+}
+
+.nf-search-input,
+.nf-search-box input {
+  width: 100% !important;
+  font-size: var(--t-sm);
+  color: var(--text);
+}
+
+.nf-search-input::placeholder {
+  color: var(--text-dim);
+}
+
+.nf-badge-vip {
+  background: linear-gradient(135deg, var(--accent), #a1060f);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+}
+
+/* ---------- Portada (billboard) ---------- */
+
+.nf-billboard {
+  height: clamp(360px, 66vh, 700px);
+  min-height: 0;
+  max-height: none;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: flex-end;
+  background-position: center 22%;
+}
+
+.nf-billboard-vignette {
+  background:
+    linear-gradient(90deg, rgba(10, 10, 13, 0.94) 0%, rgba(10, 10, 13, 0.72) 38%, rgba(10, 10, 13, 0.1) 68%, transparent 100%),
+    linear-gradient(180deg, rgba(10, 10, 13, 0.55) 0%, transparent 26%, rgba(10, 10, 13, 0.55) 72%, var(--bg) 100%);
+}
+
+.nf-billboard-content {
+  max-width: 640px;
+  margin: 0 0 clamp(28px, 6vh, 76px);
+}
+
+.nf-billboard-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+}
+
+.nf-billboard-tag::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+
+.nf-billboard-title {
+  margin-bottom: var(--s3);
+  font-size: clamp(28px, 3.6vw, 52px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.7);
+}
+
+.nf-billboard-meta {
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+  font-size: var(--t-sm);
+  color: var(--text-muted);
+}
+
+.nf-billboard-meta > span:not(:last-child) {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nf-score {
+  color: var(--ok);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.nf-badge-res {
+  padding: 2px 7px;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+}
+
+.nf-billboard-desc {
+  max-width: 56ch;
+  margin-bottom: var(--s5);
+  font-size: var(--t-lg);
+  line-height: 1.6;
+  color: #d6d6dd;
+  -webkit-line-clamp: 3;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
+}
+
+.nf-billboard-actions {
+  gap: var(--s3);
+}
+
+/* ---------- Botones ---------- */
+
+.nf-btn {
+  height: 46px;
+  padding: 0 22px;
+  gap: var(--s2);
+  border-radius: var(--r-sm);
+  font-size: var(--t-md);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+
+.nf-btn > span:first-child {
+  font-size: 17px !important;
+  line-height: 1;
+}
+
+/* ---------- Utilidades puntuales ---------- */
+
+.nf-btn-glyph {
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* Cajas de búsqueda de las secciones (TV en vivo y radio): mismo ancho que
+   la de la barra, sin anchos en línea repartidos por el HTML. */
+.nf-search-box-wide {
+  width: 260px !important;
+}
+
+.nf-section-subtitle {
+  margin-left: var(--s2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+.nf-loading {
+  padding: 72px 20px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: var(--t-md);
+}
+
+/* Botones de cerrar que viven dentro del flujo, no flotando sobre el hero. */.nf-close-inline {
+  position: static;
+}
+
+.nf-close-sm {
+  width: 30px;
+  height: 30px;
+  font-size: var(--t-xs);
+}
+
+.nf-btn-play {
+  background: #f2f2f5;
+  color: #0a0a0d;
+}
+
+.nf-btn-play:hover {
+  background: #ffffff;
+  transform: none;
+}
+
+.nf-btn-info {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+}
+
+.nf-btn-info:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: none;
+}
+
+.nf-btn:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Filas y tarjetas ---------- */
+
+.nf-main-content {
+  position: relative;
+  z-index: 2;
+  /* El hero termina en degradado hacia el fondo, así que la fila puede
+     montarse un poco sin tapar el texto de la portada. */
+  margin-top: -24px;
+  padding-bottom: 96px;
+}
+
+.nf-row {
+  margin-bottom: var(--s6);
+}
+
+.nf-row-title {
+  margin: 0 var(--gutter) var(--s3);
+  gap: var(--s3);
+  font-size: var(--t-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.nf-row-title::before {
+  width: 3px;
+  height: 17px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+
+.nf-slider-container {
+  padding: 0 var(--gutter);
+}
+
+.nf-slider {
+  gap: var(--s3);
+  padding: 8px 0 22px;
+}
+
+.nf-card {
+  flex: 0 0 188px;
+  height: 282px;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+}
+
+.nf-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-2);
+  z-index: 10;
+}
+
+.nf-card img {
+  border-radius: inherit;
+  transition: transform 420ms var(--ease);
+}
+
+.nf-card:hover img {
+  transform: scale(1.03);
+}
+
+.nf-card.nf-focus,
+.nf-card:focus-visible {
+  transform: translateY(-6px) scale(1.04) !important;
+  box-shadow: var(--ring), var(--shadow-2) !important;
+  border-color: transparent !important;
+}
+
+/* El póster ya trae su propio título en el arte: el overlay de la tarjeta
+   solo aparece al pasar el ratón o al llegar con el teclado, así no se lee
+   el nombre dos veces encima de la imagen. */
+.nf-card-overlay {
+  padding: 26px 12px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 6, 9, 0.55) 45%, rgba(6, 6, 9, 0.94) 100%);
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease);
+}
+
+.nf-card:hover .nf-card-overlay,
+.nf-card.nf-focus .nf-card-overlay,
+.nf-card:focus-visible .nf-card-overlay,
+.nf-card:focus-within .nf-card-overlay {
+  opacity: 1;
+}
+
+.nf-card-title {
+  font-size: var(--t-md);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.nf-card-meta {
+  margin-top: 3px;
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+}
+
+/* La barra de "Continuar viendo" va metida dentro de la tarjeta y con
+   extremos redondeados: pegada al borde inferior se leía como una raya
+   roja suelta en vez de como progreso. */
+.nf-card-progress-bar {
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.nf-card-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.nf-slide-arrow {
+  top: 8px;
+  bottom: 22px;
+  width: 44px;
+  background: linear-gradient(90deg, rgba(6, 6, 9, 0.9), rgba(6, 6, 9, 0.55));
+  color: var(--text);
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.nf-slider-container:hover .nf-slide-arrow,
+.nf-slider-container:focus-within .nf-slide-arrow {
+  opacity: 1;
+}
+
+.nf-slide-arrow:hover {
+  color: var(--accent-hi);
+  background: linear-gradient(90deg, rgba(6, 6, 9, 0.98), rgba(6, 6, 9, 0.75));
+}
+
+.nf-slide-arrow.left {
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.nf-slide-arrow.right {
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+}
+
+/* ---------- Modal de detalle ---------- */
+
+.nf-modal-backdrop {
+  padding: var(--s6) var(--s5);
+  background: rgba(4, 4, 6, 0.76);
+  backdrop-filter: blur(10px);
+  align-items: center;
+}
+
+.nf-modal {
+  width: min(920px, 94vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-3);
+}
+
+.nf-modal-close {
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-pill);
+  background: rgba(10, 10, 13, 0.72);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: var(--t-md);
+  backdrop-filter: blur(8px);
+  transition: background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+
+.nf-modal-close:hover,
+.nf-modal-close:focus,
+.nf-modal-close.nf-focus {
+  background: var(--surface-3) !important;
+  color: var(--text) !important;
+  border-color: var(--line-strong) !important;
+  outline: none !important;
+  box-shadow: var(--ring) !important;
+  transform: none !important;
+}
+
+.nf-modal-hero {
+  height: clamp(220px, 34vh, 400px);
+  background-position: center 25%;
+}
+
+.nf-modal-hero-grad {
+  padding: var(--s6) var(--s7) var(--s5);
+  /* Degradado más profundo que el de netflix.css: el póster trae su propio
+     logotipo y el título encima se perdía sobre la imagen. */
+  background: linear-gradient(180deg, rgba(19, 19, 24, 0) 0%, rgba(19, 19, 24, 0.45) 40%, rgba(19, 19, 24, 0.92) 78%, var(--surface-1) 100%);
+}
+
+.nf-modal-title {
+  margin-bottom: var(--s4);
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.nf-modal-body {
+  padding: var(--s5) var(--s7) var(--s6);
+}
+
+.nf-modal-cols {
+  grid-template-columns: minmax(0, 1.7fr) minmax(200px, 1fr);
+  gap: var(--s6);
+  margin-bottom: var(--s5);
+}
+
+.nf-modal-synopsis {
+  font-size: var(--t-md);
+  line-height: 1.65;
+  color: #cfcfd6;
+}
+
+.nf-modal-info {
+  font-size: var(--t-sm);
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.nf-modal-info > div {
+  padding: 7px 0;
+  margin-top: 0 !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.nf-modal-info > div:last-child {
+  border-bottom: none;
+}
+
+.nf-modal-info span {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Episodios */
+.nf-episodes-section {
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+
+.nf-episodes-header {
+  margin-bottom: var(--s4);
+}
+
+.nf-episodes-header h3 {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nf-season-select {
+  height: 34px;
+  padding: 0 32px 0 12px;
+  border-radius: var(--r-sm);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a3a3af' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.nf-season-select.nf-focus,
+.nf-season-select:focus-visible {
+  box-shadow: var(--ring) !important;
+  outline: none !important;
+}
+
+.nf-episodes-list {
+  gap: var(--s2);
+}
+
+.nf-episode-item {
+  gap: var(--s4);
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  transition: background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+
+.nf-episode-item:hover,
+.nf-episode-item.active {
+  background: var(--surface-3);
+  border-color: var(--line);
+  border-left-color: var(--accent);
+  transform: none;
+}
+
+.nf-episode-item.nf-focus,
+.nf-episode-item:focus-visible {
+  background: var(--surface-3) !important;
+  border-color: var(--line-strong) !important;
+  border-left-color: var(--accent) !important;
+  outline: none !important;
+  box-shadow: var(--ring) !important;
+  transform: none !important;
+}
+
+.nf-ep-num {
+  min-width: 26px;
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.nf-ep-thumb {
+  width: 112px;
+  height: 63px;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+}
+
+.nf-ep-title {
+  font-size: var(--t-md);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.nf-ep-desc {
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- Modal de ajustes ---------- */
+
+.nf-options-backdrop {
+  background: rgba(4, 4, 6, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.nf-options-card {
+  width: 460px;
+  padding: var(--s5) var(--s5) var(--s4);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-3);
+}
+
+.nf-options-header {
+  margin-bottom: var(--s4);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+}
+
+.nf-options-header h3 {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nf-opt-group {
+  margin-bottom: var(--s4);
+}
+
+.nf-opt-label {
+  margin-bottom: var(--s2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.nf-opt-buttons {
+  gap: var(--s2);
+}
+
+.nf-opt-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.nf-opt-btn:hover {
+  background: var(--surface-3);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.nf-opt-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.nf-opt-btn:focus-visible,
+.nf-opt-btn.nf-focus {
+  outline: none !important;
+  box-shadow: var(--ring) !important;
+  transform: none !important;
+}
+
+/* ---------- Reproductor ---------- */
+
+.nf-player-controls {
+  padding: var(--s5) var(--s7);
+  background: linear-gradient(180deg, rgba(4, 4, 6, 0.86) 0%, transparent 22%, transparent 74%, rgba(4, 4, 6, 0.94) 100%);
+}
+
+.nf-player-top {
+  gap: var(--s3);
+}
+
+.nf-btn-back {
+  height: 40px;
+  padding: 0 14px 0 10px;
+  gap: var(--s2);
+  border-radius: var(--r-sm);
+  font-size: var(--t-lg);
+  color: var(--text);
+  transition: background var(--dur-1) var(--ease);
+}
+
+.nf-btn-back:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nf-btn-back.nf-focus,
+.nf-btn-back:focus-visible {
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: var(--ring) !important;
+  outline: none !important;
+  transform: none !important;
+}
+
+.nf-player-title {
+  font-size: var(--t-md);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.nf-player-bottom {
+  gap: var(--s3);
+}
+
+/* Barra de progreso */
+.nf-seekbar-wrapper {
+  height: 14px;
+}
+
+.nf-seekbar-track {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.2);
+  transition: height var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
+}
+
+.nf-seekbar-wrapper:hover .nf-seekbar-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.nf-seekbar-progress {
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+
+.nf-seekbar-thumb {
+  width: 13px;
+  height: 13px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.9), var(--shadow-1);
+}
+
+.nf-seekbar-tooltip {
+  bottom: 22px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.nf-seekbar-wrapper.nf-focus,
+.nf-seekbar-wrapper:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.nf-seekbar-wrapper.nf-focus .nf-seekbar-track,
+.nf-seekbar-wrapper:focus-visible .nf-seekbar-track {
+  height: 6px !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.55) !important;
+}
+
+.nf-seekbar-wrapper.nf-focus .nf-seekbar-thumb,
+.nf-seekbar-wrapper:focus-visible .nf-seekbar-thumb {
+  transform: translate(-50%, -50%) scale(1.25) !important;
+  background: #fff !important;
+  border: none !important;
+  box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.85) !important;
+}
+
+.nf-seekbar-wrapper.nf-focus .nf-seekbar-tooltip,
+.nf-seekbar-wrapper:focus-visible .nf-seekbar-tooltip {
+  display: block !important;
+  background: var(--surface-3) !important;
+  border: 1px solid var(--line-strong) !important;
+  font-size: var(--t-xs) !important;
+}
+
+/* Controles */
+.nf-player-buttons-row {
+  gap: var(--s4);
+}
+
+.nf-player-left-btns,
+.nf-player-right-btns {
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.nf-ctrl-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.nf-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  transform: none;
+}
+
+.nf-ctrl-btn.nf-focus,
+.nf-ctrl-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.12) !important;
+  /* Sin tocar el radio: el botón de play/pausa es redondo y el anillo debe
+     seguirlo, no convertirlo en un cuadrado. */
+  box-shadow: var(--ring) !important;
+  outline: none !important;
+  color: var(--text) !important;
+  transform: none !important;
+}
+
+/* El botón de play/pausa es el ancla visual de la fila */
+#nf-btn-playpause {
+  width: 46px;
+  height: 46px;
+  font-size: 22px !important;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-pill);
+}
+
+#nf-btn-playpause:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nf-ctrl-pill {
+  height: 34px;
+  padding: 0 14px;
+  gap: 6px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line-strong);
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.nf-ctrl-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--text);
+}
+
+.nf-ctrl-pill.nf-focus,
+.nf-ctrl-pill:focus-visible {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: transparent !important;
+  color: var(--text) !important;
+  outline: none !important;
+  box-shadow: var(--ring) !important;
+}
+
+.nf-time-display {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.nf-time-display span:first-child {
+  color: var(--text);
+}
+
+.nf-quick-jump-pill {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.nf-quick-jump-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.nf-quick-jump-pill.nf-focus,
+.nf-quick-jump-pill:focus-visible,
+.nf-jump-btn.nf-focus,
+.nf-jump-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: transparent !important;
+  color: var(--text) !important;
+  outline: none !important;
+  box-shadow: var(--ring) !important;
+  transform: none !important;
+}
+
+.nf-jump-widget {
+  gap: 6px;
+  margin-left: 0;
+  padding: 0 6px 0 10px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+}
+
+.nf-jump-label {
+  font-size: var(--t-xs);
+  color: var(--text-dim);
+}
+
+.nf-jump-input {
+  width: 52px;
+  height: 26px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nf-jump-input:focus {
+  border-color: var(--accent);
+}
+
+.nf-jump-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nf-jump-btn:hover {
+  background: var(--accent-hi);
+}
+
+.nf-spinner {
+  width: 46px;
+  height: 46px;
+  border-width: 3px;
+  border-color: rgba(255, 255, 255, 0.16);
+  border-top-color: var(--accent);
+}
+
+.nf-subtitles-text {
+  padding: 5px 14px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.82);
+  border: none;
+  font-size: var(--t-lg);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Guía de canales del reproductor */
+.nf-live-drawer {
+  width: 300px;
+  padding: var(--s4) var(--s3);
+  background: rgba(12, 12, 16, 0.94);
+  backdrop-filter: blur(18px);
+  border-right: 1px solid var(--line);
+  box-shadow: var(--shadow-3);
+}
+
+.nf-live-drawer-header {
+  padding-bottom: var(--s3);
+  margin-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+}
+
+.nf-live-drawer-title {
+  font-size: var(--t-md);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.nf-live-drawer-list {
+  gap: 4px;
+}
+
+.nf-drawer-channel-item {
+  gap: var(--s3);
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  transition: background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+
+.nf-drawer-channel-item:hover,
+.nf-drawer-channel-item.active,
+.nf-drawer-channel-item.nf-focus,
+.nf-drawer-channel-item:focus {
+  background: var(--surface-2);
+  border-color: var(--line);
+  border-left-color: var(--accent);
+  transform: none;
+}
+
+.nf-drawer-channel-num {
+  min-width: 24px;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.nf-drawer-channel-logo {
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--surface-1);
+}
+
+.nf-drawer-channel-name {
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.nf-next-ep-toast {
+  top: var(--s6);
+  right: var(--s6);
+  padding: 12px 18px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+/* ---------- Secciones TV en vivo y radio ---------- */
+
+.nf-section-view {
+  padding: calc(var(--nav-h) + var(--s5)) var(--gutter) 96px;
+}
+
+.nf-section-header {
+  margin-bottom: var(--s5);
+  gap: var(--s4);
+}
+
+.nf-section-title {
+  gap: var(--s3);
+  font-size: var(--t-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nf-live-badge {
+  gap: 6px;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-hi);
+}
+
+.nf-live-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-hi);
+}
+
+.nf-pills-row {
+  gap: var(--s2);
+  margin-bottom: var(--s5);
+  padding-bottom: 4px;
+  /* La fila scrollea en horizontal: el degradado avisa que hay más pastillas
+     en vez de cortar la última a hueso contra el borde. */
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 48px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 48px), transparent 100%);
+}
+
+.nf-pill {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.nf-pill:hover {
+  background: var(--surface-3);
+  border-color: var(--line-strong);
+  color: var(--text);
+  transform: none;
+}
+
+.nf-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: none;
+}
+
+.nf-channels-grid {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--s4);
+}
+
+.nf-channel-card {
+  padding: var(--s4) var(--s3);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  transition: background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+}
+
+.nf-channel-card:hover {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+}
+
+.nf-channel-card.nf-focus,
+.nf-channel-card:focus-visible {
+  background: var(--surface-2) !important;
+  border-color: transparent !important;
+  transform: translateY(-4px) !important;
+  box-shadow: var(--ring), var(--shadow-2) !important;
+}
+
+.nf-channel-logo {
+  width: 84px;
+  height: 84px;
+  margin-bottom: var(--s3);
+  padding: 8px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nf-channel-name {
+  font-size: var(--t-md);
+  font-weight: 600;
+  margin-bottom: var(--s1);
+}
+
+.nf-radio-grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--s3);
+}
+
+.nf-radio-card {
+  gap: var(--s3);
+  min-height: 76px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  transition: background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+}
+
+.nf-radio-card:hover {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
+}
+
+.nf-radio-card.nf-focus,
+.nf-radio-card:focus-visible {
+  background: var(--surface-2) !important;
+  border-color: transparent !important;
+  box-shadow: var(--ring) !important;
+  transform: none !important;
+}
+
+.nf-radio-logo {
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nf-radio-name {
+  font-size: var(--t-md);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.nf-radio-freq {
+  font-size: var(--t-xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.nf-radio-card .nf-btn-play {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  font-size: var(--t-md);
+}
+
+.nf-radio-card:hover .nf-btn-play,
+.nf-radio-card:focus .nf-btn-play {
+  background: var(--accent);
+  color: #fff;
+  transform: none;
+}
+
+/* Barra de radio */
+.nf-radio-bar {
+  height: 74px;
+  padding: 0 var(--gutter);
+  background: rgba(10, 10, 13, 0.92);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.55);
+}
+
+.nf-radio-bar-left {
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.nf-radio-bar-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r-sm);
+}
+
+.nf-radio-bar-name {
+  font-size: var(--t-md);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nf-radio-bar-status {
+  gap: 6px;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.nf-radio-bar-ctrls {
+  gap: var(--s4);
+}
+
+.nf-eq-bars {
+  height: 14px;
+  gap: 2px;
+}
+
+.nf-eq-bar {
+  width: 2px;
+  background: var(--ok);
+}
+
+@keyframes eq-bounce {
+  0% { height: 3px; }
+  100% { height: 14px; }
+}
+
+.nf-radio-vol-wrapper {
+  width: 120px;
+  height: 22px;
+}
+
+.nf-radio-vol-track {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.nf-radio-vol-wrapper:hover .nf-radio-vol-track,
+.nf-radio-vol-wrapper:focus .nf-radio-vol-track,
+.nf-radio-vol-wrapper.nf-focus .nf-radio-vol-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: none;
+}
+
+.nf-radio-vol-progress {
+  border-radius: var(--r-pill);
+  background: var(--text);
+  box-shadow: none;
+}
+
+.nf-radio-vol-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.85);
+}
+
+.nf-radio-vol-wrapper:hover .nf-radio-vol-thumb,
+.nf-radio-vol-wrapper:focus .nf-radio-vol-thumb,
+.nf-radio-vol-wrapper.nf-focus .nf-radio-vol-thumb {
+  transform: translate(-50%, -50%) scale(1.2);
+  box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.95);
+}
+
+.nf-radio-vol-tooltip {
+  bottom: 24px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  font-size: var(--t-xs);
+  box-shadow: var(--shadow-1);
+}
+
+/* ---------- Buscador y filtros ---------- */
+
+.nf-search-overlay {
+  padding: 0 var(--gutter) var(--s7);
+  background: rgba(8, 8, 11, 0.98);
+}
+
+.nf-search-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  gap: var(--s4);
+  margin: 0 calc(var(--gutter) * -1) var(--s4);
+  padding: var(--s4) var(--gutter);
+  background: rgba(8, 8, 11, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nf-search-input-wrap {
+  gap: var(--s2);
+  max-width: 680px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  transition: border-color var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
+}
+
+.nf-search-input-wrap:focus-within {
+  background: var(--surface-3);
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
+.nf-search-input-main {
+  margin-left: var(--s2);
+  font-size: var(--t-lg);
+  font-weight: 500;
+}
+
+.nf-search-input-main::placeholder {
+  color: var(--text-dim);
+}
+
+.nf-search-clear-btn {
+  font-size: var(--t-md);
+  color: var(--text-dim);
+  border-radius: var(--r-sm);
+  padding: 4px 6px;
+}
+
+.nf-search-clear-btn:hover {
+  color: var(--text);
+}
+
+.nf-search-close-btn {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.nf-search-close-btn:hover,
+.nf-search-close-btn:focus,
+.nf-search-close-btn.nf-focus {
+  background: var(--surface-3);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.nf-filter-section {
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+  padding: var(--s4);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+}
+
+.nf-filter-row {
+  gap: var(--s3);
+}
+
+.nf-filter-label {
+  min-width: 72px;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.nf-filter-pills {
+  gap: 6px;
+  padding: 0;
+}
+
+.nf-filter-pill {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.nf-filter-pill:hover,
+.nf-filter-pill:focus,
+.nf-filter-pill.nf-focus {
+  background: var(--surface-3);
+  border-color: var(--line-strong);
+  color: var(--text);
+  transform: none;
+}
+
+.nf-filter-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: none;
+}
+
+.nf-search-summary {
+  margin-bottom: var(--s4);
+  font-size: var(--t-md);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+#nf-search-count {
+  color: var(--text) !important;
+  font-size: var(--t-md) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.nf-search-grid {
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--s4);
+  padding-bottom: var(--s7);
+}
+
+.nf-search-grid .nf-card {
+  height: auto;
+  aspect-ratio: 2 / 3;
+}
+
+/* En los resultados el nombre siempre visible: aquí el póster no basta,
+   el usuario está comparando títulos. */
+.nf-search-grid .nf-card-overlay {
+  opacity: 1;
+}
+
+/* ---------- Aviso de carga inicial ---------- */
+
+.nf-loading {
+  padding: 72px 20px !important;
+  color: var(--text-dim) !important;
+  font-size: var(--t-md) !important;
+}
+
+.nf-empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: 64px 20px;
+  text-align: center;
+}
+
+.nf-empty-state strong {
+  font-size: var(--t-lg);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.nf-empty-state span {
+  font-size: var(--t-sm);
+  color: var(--text-dim);
+}
+
+/* ============================================================
+   Escala compacta (720p / ventanas bajas)
+   Estas reglas repiten el prefijo body.tv-res-720p para tener la
+   misma especificidad que el bloque heredado y ganarle por orden.
+   ============================================================ */
+
+body.tv-res-720p .nf-navbar {
+  height: 64px;
+}
+
+body.tv-res-720p .nf-logo img {
+  height: 30px;
+}
+
+body.tv-res-720p .nf-logo-text {
+  font-size: var(--t-lg);
+}
+
+body.tv-res-720p .nf-nav-link {
+  font-size: var(--t-sm);
+}
+
+body.tv-res-720p .nf-search-box {
+  width: 220px;
+  height: 34px;
+}
+
+body.tv-res-720p .nf-search-input,
+body.tv-res-720p .nf-search-box input {
+  font-size: var(--t-sm);
+}
+
+body.tv-res-720p .nf-badge-vip {
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-billboard {
+  height: clamp(320px, 62vh, 520px);
+}
+
+body.tv-res-720p .nf-billboard-content {
+  max-width: 560px;
+  margin-bottom: clamp(20px, 5vh, 44px);
+}
+
+body.tv-res-720p .nf-billboard-title {
+  font-size: clamp(26px, 3.2vw, 38px);
+  margin-bottom: var(--s2);
+}
+
+body.tv-res-720p .nf-billboard-meta {
+  margin-bottom: var(--s3);
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-billboard-desc {
+  margin-bottom: var(--s4);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  max-width: 52ch;
+}
+
+body.tv-res-720p .nf-btn {
+  height: 40px;
+  padding: 0 18px;
+  font-size: var(--t-sm);
+}
+
+body.tv-res-720p .nf-row-title {
+  font-size: var(--t-lg);
+  margin-bottom: var(--s2);
+}
+
+body.tv-res-720p .nf-card {
+  flex: 0 0 150px;
+  height: 225px;
+  border-radius: var(--r-sm);
+}
+
+body.tv-res-720p .nf-card-overlay {
+  padding: 20px 9px 9px;
+}
+
+body.tv-res-720p .nf-card-title {
+  font-size: var(--t-sm);
+}
+
+body.tv-res-720p .nf-card-meta {
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-modal {
+  width: min(780px, 95vw);
+}
+
+body.tv-res-720p .nf-modal-hero {
+  height: 230px;
+}
+
+body.tv-res-720p .nf-modal-title {
+  font-size: var(--t-2xl);
+}
+
+body.tv-res-720p .nf-modal-body {
+  padding: var(--s4) var(--s5) var(--s5);
+}
+
+body.tv-res-720p .nf-modal-hero-grad {
+  padding: var(--s5) var(--s5) var(--s4);
+}
+
+body.tv-res-720p .nf-modal-info {
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-episode-item {
+  padding: 9px 12px;
+  gap: var(--s3);
+}
+
+body.tv-res-720p .nf-ep-thumb {
+  width: 96px;
+  height: 54px;
+}
+
+body.tv-res-720p .nf-ep-title {
+  font-size: var(--t-sm);
+}
+
+body.tv-res-720p .nf-ep-desc {
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-opt-btn {
+  height: 30px;
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-options-card {
+  width: 420px;
+  padding: var(--s4);
+}
+
+body.tv-res-720p .nf-search-header {
+  padding: 10px var(--gutter);
+}
+
+body.tv-res-720p .nf-search-input-wrap {
+  height: 42px;
+}
+
+body.tv-res-720p .nf-search-input-main {
+  font-size: var(--t-md);
+  height: auto;
+  padding-left: 0;
+}
+
+body.tv-res-720p .nf-filter-label {
+  width: auto;
+  min-width: 64px;
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-filter-section {
+  padding: var(--s3);
+  gap: var(--s2);
+}
+
+body.tv-res-720p .nf-filter-pill {
+  height: 28px;
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-search-grid {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--s3);
+}
+
+body.tv-res-720p .nf-channels-grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--s3);
+}
+
+body.tv-res-720p .nf-channel-logo {
+  width: 68px;
+  height: 68px;
+}
+
+body.tv-res-720p .nf-radio-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--s3);
+}
+
+body.tv-res-720p .nf-radio-bar {
+  height: 62px;
+}
+
+body.tv-res-720p .nf-radio-bar-logo {
+  width: 40px;
+  height: 40px;
+}
+
+body.tv-res-720p .nf-player-controls {
+  padding: var(--s4) var(--s5);
+}
+
+body.tv-res-720p .nf-ctrl-btn {
+  width: 36px;
+  height: 36px;
+  font-size: var(--t-lg);
+}
+
+body.tv-res-720p #nf-btn-playpause {
+  width: 42px;
+  height: 42px;
+  font-size: 20px !important;
+}
+
+body.tv-res-720p .nf-ctrl-pill,
+body.tv-res-720p .nf-quick-jump-pill {
+  height: 30px;
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-jump-widget {
+  height: 30px;
+}
+
+body.tv-res-720p .nf-time-display {
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-player-title {
+  font-size: var(--t-sm);
+}
+
+body.tv-res-720p .nf-radio-vol-wrapper {
+  width: 104px;
+}
+
+body.tv-res-720p .nf-live-drawer {
+  width: 280px;
+}
+
+body.tv-res-720p .nf-drawer-channel-item {
+  height: auto;
+  padding: 7px 9px;
+}
+
+body.tv-res-720p .nf-drawer-channel-logo {
+  width: 30px;
+  height: 30px;
+}
+
+body.tv-res-720p .nf-drawer-channel-name {
+  font-size: var(--t-xs);
+}
+
+body.tv-res-720p .nf-section-view {
+  padding-top: calc(64px + var(--s4));
+}
+
+body.tv-res-720p .nf-section-title {
+  font-size: var(--t-xl);
+}
+
+/* ---------- Preferencias de movimiento ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

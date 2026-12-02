@@ -70,11 +70,15 @@ echo   ================================================================
 set "PROFILE_DIR=%LOCALAPPDATA%\XuperTV\BrowserProfile"
 if not exist "%PROFILE_DIR%" mkdir "%PROFILE_DIR%"
 
-set "XUPER_PROFILE=%PROFILE_DIR%"
+:: Ventana propia: --app quita pestañas y barra de direcciones; el perfil
+:: aislado evita compartir sesión con la navegación normal.
+set "APP_URL=http://127.0.0.1:8910/?service=http://127.0.0.1:8910"
+set "APP_FLAGS=--no-first-run --no-default-browser-check --no-service-autorun --no-pings --disable-session-crashed-bubble --hide-crash-restore-bubble --disable-features=Translate,MediaRouter,GlobalMediaControls --autoplay-policy=no-user-gesture-required"
+
 if defined BROWSER (
-    start "" "%BROWSER%" --app="http://127.0.0.1:8910/?service=http://127.0.0.1:8910" --user-data-dir="%PROFILE_DIR%" --window-size=1280,720
+    start "" "%BROWSER%" --app="%APP_URL%" --user-data-dir="%PROFILE_DIR%" --window-size=1280,760 %APP_FLAGS%
 ) else (
-    start "" "http://127.0.0.1:8910/?service=http://127.0.0.1:8910"
+    start "" "%APP_URL%"
 )
 
 :: Esperar a que aparezca la ventana y seguir vivo hasta que se cierre.

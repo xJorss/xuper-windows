@@ -166,8 +166,26 @@ runtime\node.exe tools\smoke-test.js
 ```
 
 No hay dependencias de npm: solo módulos nativos de Node. Para tocar la interfaz,
-edita `app/js/netflix.js` y `app/css/netflix.css`; recarga la ventana con `Ctrl+R`
+edita `app/js/netflix.js` y `app/css/design.css`; recarga la ventana con `Ctrl+R`
 (o vuelve a abrirla).
+
+`app/css/netflix.css` es la estructura heredada: el JavaScript depende de sus
+clases `nf-*` y no conviene renombrarlas. El aspecto lo manda `app/css/design.css`,
+que se carga después y define los tokens (color, espacio, tipografía, radios),
+la escala compacta para ventanas de 720p y el sistema de foco.
+
+## Ventana de escritorio
+
+`XuperTV.vbs` abre la app con `--app` de Chromium: ventana propia, sin pestañas,
+sin barra de direcciones y con un perfil aislado en
+`%LOCALAPPDATA%\XuperTV\BrowserProfile`, así que no comparte sesión con la
+navegación normal ni hereda las pestañas que quedaron abiertas. Si ya hay una
+ventana abierta, la trae al frente en vez de duplicarla, y apaga el servidor
+cuando se cierra la ventana.
+
+El HTML, el CSS y el JS se sirven con `Cache-Control: no-cache` y las URLs de los
+assets llevan un sello (`?v=...`) que cambia en cada arranque del servidor: una
+actualización se ve al recargar, sin esperar a que caduque la caché del navegador.
 
 El servidor escucha solo en `127.0.0.1`, restringe CORS a su propio origen y bloquea
 destinos de red privada en los proxies de subtítulos y listas M3U. Los endpoints que

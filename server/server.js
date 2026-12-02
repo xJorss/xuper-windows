@@ -102,6 +102,10 @@ function searchCatalogCache(value) {
 // peticiones disparadas desde cualquier pagina web abierta en el navegador.
 const LOCAL_TOKEN = crypto.randomBytes(16).toString('hex');
 
+// Sello de version para las URLs de CSS/JS: cambia en cada arranque, asi que un
+// despliegue nuevo no se queda pegado en la cache del navegador.
+const BUILD_STAMP = Date.now().toString(36);
+
 // El relay comparte el token para proteger /abort.
 relay.setAuthToken(LOCAL_TOKEN);
 
@@ -342,6 +346,15 @@ function fetchLimited(parsed, res, req) {
 // ---------------------------------------------------------------------------
 // Archivos estaticos
 // ---------------------------------------------------------------------------
+// El HTML, el CSS y el JS son texto que cambia con cada version: se sirven con
+// no-cache para que una actualizacion se vea al recargar, no una hora despues.
+// Imagenes y fuentes si se pueden quedar en cache.
+const NO_CACHE_EXT = new Set(['.html', '.css', '.js', '.json', '.webmanifest']);
+
+function assetCacheControl(ext) {
+    return NO_CACHE_EXT.has(ext) ? 'no-cache' : 'public, max-age=3600';
+}
+
 function serveStatic(req, res, pathname) {
     let decoded;
     try {
@@ -367,12 +380,17 @@ function serveStatic(req, res, pathname) {
         const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
         // El token viaja incrustado en el HTML: nunca se sirve el archivo crudo.
+        // El sello de version cambia en cada arranque del servidor y viaja en las
+        // URLs de CSS/JS: asi una actualizacion no se queda una hora en la cache
+        // del navegador con los estilos viejos.
         if (ext === '.html') {
             return fs.readFile(filePath, 'utf8', (readErr, html) => {
                 if (readErr) {
                     return sendBuffer(req, res, 500, 'text/plain; charset=utf-8', Buffer.from('Read Error'));
                 }
-                const out = html.split('__XUPER_TOKEN__').join(LOCAL_TOKEN);
+                const out = html
+                    .split('__XUPER_TOKEN__').join(LOCAL_TOKEN)
+                    .split('__XUPER_BUILD__').join(BUILD_STAMP);
                 sendBuffer(req, res, 200, contentType, Buffer.from(out, 'utf8'));
             });
         }
@@ -384,14 +402,14 @@ function serveStatic(req, res, pathname) {
                 }
                 zlib.gzip(data, (gzErr, gz) => {
                     if (gzErr) {
-                        return sendBuffer(req, res, 200, contentType, data, { 'Cache-Control': 'public, max-age=3600' });
+                        return sendBuffer(req, res, 200, contentType, data, { 'Cache-Control': assetCacheControl(ext) });
                     }
                     setCors(res);
                     res.writeHead(200, {
                         'Content-Type': contentType,
                         'Content-Encoding': 'gzip',
                         'Content-Length': gz.length,
-                        'Cache-Control': 'public, max-age=3600'
+                        'Cache-Control': assetCacheControl(ext)
                     });
                     res.end(gz);
                 });
@@ -402,7 +420,7 @@ function serveStatic(req, res, pathname) {
         res.writeHead(200, {
             'Content-Type': contentType,
             'Content-Length': stats.size,
-            'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600'
+            'Cache-Control': assetCacheControl(ext)
         });
         const stream = fs.createReadStream(filePath);
         stream.on('error', () => { try { res.destroy(); } catch (_) {} });
@@ -486,7 +504,7 @@ proxy.start((err, proxyPort) => {
             return sendJson(req, res, 200, {
                 returnValue: true,
                 service: 'com.webosflux.xuptertv.fidelity.service',
-                version: '1.6.14',
+                version: '1.6.15',
                 proxyPort: proxy.port(),
                 relayAvailable: relay.available(),
                 relayPort: relay.port(),

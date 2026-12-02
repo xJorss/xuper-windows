@@ -2008,9 +2008,9 @@
     searchGrid.innerHTML = '';
     if (!filtered.length) {
       searchGrid.innerHTML = `
-        <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #888; font-size: 18px;">
-          No se encontraron títulos con los filtros seleccionados.<br>
-          <span style="font-size:14px; color:#555;">Prueba cambiando el género, el año o el término de búsqueda.</span>
+        <div class="nf-empty-state">
+          <strong>No se encontraron títulos con esos filtros.</strong>
+          <span>Prueba cambiando el género, el año o el término de búsqueda.</span>
         </div>
       `;
       return;
@@ -2024,6 +2024,9 @@
   async function openSearchOverlay(initialGenre = '', initialYear = '') {
     if (!searchOverlay) return;
     searchOverlay.style.display = 'flex';
+    // El panel conserva el scroll de la vez anterior: si se abre a media
+    // lista, el encabezado tapa la primera fila de resultados.
+    searchOverlay.scrollTop = 0;
     if (initialGenre) selectedFilterGenre = initialGenre;
     if (initialYear) selectedFilterYear = initialYear;
 
